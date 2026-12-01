@@ -1,0 +1,925 @@
+{
+ "_comment": [
+  "The Kontyos Borház case study (2026-12-02) and its card on the Work page."
+ ],
+ "<a href=\"index.html\">Főoldal</a> / <a data-transition=\"case-to-work\" href=\"munkaink.html\">Munkáink</a> / <b>Kontyos Borház</b>": [
+  "<a href=\"index.html\">Home</a> / <a data-transition=\"case-to-work\" href=\"munkaink.html\">Work</a> / <b>Kontyos Borház</b>",
+  "<a href=\"index.html\">Startseite</a> / <a data-transition=\"case-to-work\" href=\"munkaink.html\">Projekte</a> / <b>Kontyos Borház</b>"
+ ],
+ "Kontyos Borház — gyümölcsbor, Klárafalva": [
+  "Kontyos Borház — fruit wine, Klárafalva",
+  "Kontyos Borház — Fruchtwein, Klárafalva"
+ ],
+ "A polcon már ott volt. <span class=\"sig\">Most a saját boltjában is.</span>": [
+  "Already on the shelf. <span class=\"sig\">Now in its own shop too.</span>",
+  "Im Regal war sie schon. <span class=\"sig\">Jetzt auch im eigenen Shop.</span>"
+ ],
+ "A Kontyos gyümölcsborai ott vannak a Lidl, a Spar és az Ecofamily polcán, télen pedig hét adventi vásárban. A saját webshop viszont lemaradt: kevés rendelés, régi szerkezet, a Google-ben szinte csak a márkanévre jött forgalom. Három hónap alatt új webshopot építettünk, két márkaoldalt kötöttünk be saját domainnel, és elindítottunk egy teljes év végi kampánynaptárt keresésben, hirdetésben és hírlevélben.": [
+  "Kontyos fruit wines sit on the shelves of Lidl, Spar and Ecofamily, and in winter at seven Advent markets. Its own webshop had fallen behind: few orders, an old structure, and almost all Google traffic came from the brand name. In three months we built a new webshop, connected two brand pages with their own domains, and launched a full year-end campaign calendar across search, ads and email.",
+  "Die Fruchtweine von Kontyos stehen bei Lidl, Spar und Ecofamily im Regal, im Winter zusätzlich auf sieben Adventsmärkten. Der eigene Webshop hinkte hinterher: wenige Bestellungen, eine veraltete Struktur, und Besucher aus Google kamen fast nur über den Markennamen. In drei Monaten haben wir einen neuen Webshop gebaut, zwei Markenseiten mit eigenen Domains angebunden und einen vollständigen Kampagnenkalender zum Jahresende gestartet: in der Suche, in Anzeigen und im Newsletter."
+ ],
+ "<span>Webshop</span><span>Arculat</span><span>Keresőoptimalizálás</span><span>Google Shopping</span><span>Meta-hirdetések</span><span>E-mail marketing</span><span>Automatizálás</span>": [
+  "<span>Webshop</span><span>Brand design</span><span>SEO</span><span>Google Shopping</span><span>Meta ads</span><span>Email marketing</span><span>Automation</span>",
+  "<span>Webshop</span><span>Erscheinungsbild</span><span>Suchmaschinenoptimierung</span><span>Google Shopping</span><span>Meta-Anzeigen</span><span>E-Mail-Marketing</span><span>Automatisierung</span>"
+ ],
+ "<span><b>Szektor</b> gyümölcsbor-gyártás, webáruház</span> <span><b>Amit szállítottunk</b> webshop, arculat, márkaoldalak, keresőoptimalizálás, Google Shopping, hirdetéskezelés, e-mail marketing, automatizálás</span> <span><b>Időtartam</b> 2026. szeptember óta, folyamatos havi együttműködés</span> <span><b>Platform</b> Shoprenter, egyedi sablonokkal</span> <span><b>Élő cím</b> <a href=\"https://kontyos.hu/\" target=\"_blank\" rel=\"noopener\">kontyos.hu</a></span>": [
+  "<span><b>Sector</b> fruit wine production, online shop</span> <span><b>What we delivered</b> webshop, brand design, brand pages, SEO, Google Shopping, ad management, email marketing, automation</span> <span><b>Duration</b> since September 2026, an ongoing monthly partnership</span> <span><b>Platform</b> Shoprenter, with custom templates</span> <span><b>Live at</b> <a href=\"https://kontyos.hu/\" target=\"_blank\" rel=\"noopener\">kontyos.hu</a></span>",
+  "<span><b>Branche</b> Fruchtweinherstellung, Onlineshop</span> <span><b>Unsere Leistung</b> Webshop, Erscheinungsbild, Markenseiten, Suchmaschinenoptimierung, Google Shopping, Anzeigenbetreuung, E-Mail-Marketing, Automatisierung</span> <span><b>Dauer</b> seit September 2026, laufende monatliche Zusammenarbeit</span> <span><b>Plattform</b> Shoprenter, mit eigenen Templates</span> <span><b>Live unter</b> <a href=\"https://kontyos.hu/\" target=\"_blank\" rel=\"noopener\">kontyos.hu</a></span>"
+ ],
+ "A kontyos.hu karácsonyi nyitóképernyője: sötétzöld alapon arany „Karácsony” felirat, PIRI Mama, Don Cherry és Berry Secco palackkal, alatta a karácsonyi csomagok gombja.": [
+  "The Christmas opening screen of kontyos.hu: gold “Karácsony” (Christmas) lettering on dark green, with PIRI Mama, Don Cherry and Berry Secco bottles and the button to the Christmas gift packs below.",
+  "Der Weihnachts-Startbildschirm von kontyos.hu: goldener Schriftzug „Karácsony“ (Weihnachten) auf Dunkelgrün, mit Flaschen von PIRI Mama, Don Cherry und Berry Secco, darunter der Button zu den Weihnachtspaketen."
+ ],
+ "Nyitóképernyő — kontyos.hu": [
+  "Opening screen — kontyos.hu",
+  "Startbildschirm — kontyos.hu"
+ ],
+ "Erős márka a polcon, <span class=\"sig\">csendes bolt a neten.</span>": [
+  "A strong brand on the shelf, <span class=\"sig\">a quiet shop online.</span>",
+  "Eine starke Marke im Regal, <span class=\"sig\">ein stiller Shop im Netz.</span>"
+ ],
+ "A Kontyos Klárafalván készít gyümölcsbort, forralt bort, vermutot és pálinkát. A termékeit országszerte árulják a láncok, a saját webshop viszont ősszel naponta átlag egy rendelést sem hozott.": [
+  "Kontyos makes fruit wine, mulled wine, vermouth and pálinka in Klárafalva. The chains sell its products nationwide, but in the autumn its own webshop averaged fewer than one order a day.",
+  "Kontyos stellt in Klárafalva Fruchtwein, Glühwein, Wermut und Pálinka her. Die Handelsketten verkaufen die Produkte landesweit, der eigene Webshop brachte im Herbst aber im Schnitt nicht einmal eine Bestellung pro Tag."
+ ],
+ "A Google-ben a márka erős volt, a termékek gyengék: aki rákeresett a Kontyos eperborra, az a viszonteladók oldalára jutott előbb.": [
+  "On Google the brand was strong and the products were weak: anyone searching for Kontyos strawberry wine reached the resellers’ pages first.",
+  "Bei Google war die Marke stark, die Produkte schwach: Wer nach dem Erdbeerwein von Kontyos suchte, landete zuerst bei den Händlern."
+ ],
+ "Közben jött a szezon. A Kontyosnál a december négyszer annyi bevételt hoz, mint az október, így az új boltnak a Black Friday előtt kellett állnia.": [
+  "Then the season arrived. At Kontyos, December brings in four times the revenue of October, so the new shop had to be up before Black Friday.",
+  "Dann kam die Saison. Bei Kontyos bringt der Dezember viermal so viel Umsatz wie der Oktober, also musste der neue Shop vor dem Black Friday stehen."
+ ],
+ "A keresési adatok egy év alatt ezt mutatták": [
+  "A year of search data showed this",
+  "Ein Jahr Suchdaten zeigte Folgendes"
+ ],
+ "<span class=\"proof__k\">Márkás kattintás</span><span class=\"proof__v\">A kattintások 96%-a márkanévre érkezett.</span>": [
+  "<span class=\"proof__k\">Brand clicks</span><span class=\"proof__v\">96% of clicks came from the brand name.</span>",
+  "<span class=\"proof__k\">Markenklicks</span><span class=\"proof__v\">96 % der Klicks kamen über den Markennamen.</span>"
+ ],
+ "<span class=\"proof__k\">„gyümölcsbor”</span><span class=\"proof__v\">Erre a keresésre az oldal a 8–9. helyen állt, és egy év alatt egyetlen kattintást kapott.</span>": [
+  "<span class=\"proof__k\">“gyümölcsbor” (fruit wine)</span><span class=\"proof__v\">For this search the site ranked 8th–9th and received a single click in a year.</span>",
+  "<span class=\"proof__k\">„gyümölcsbor“ (Fruchtwein)</span><span class=\"proof__v\">Bei dieser Suche stand die Seite auf Platz 8–9 und bekam in einem Jahr einen einzigen Klick.</span>"
+ ],
+ "<span class=\"proof__k\">„kontyos eperbor”</span><span class=\"proof__v\">3 815 megjelenésből 0,16%-os átkattintás.</span>": [
+  "<span class=\"proof__k\">“kontyos eperbor”</span><span class=\"proof__v\">A 0.16% click-through rate from 3,815 impressions.</span>",
+  "<span class=\"proof__k\">„kontyos eperbor“</span><span class=\"proof__v\">0,16 % Klickrate aus 3.815 Impressionen.</span>"
+ ],
+ "<span class=\"proof__k\">Google Shopping</span><span class=\"proof__v\">A termékek nem szerepeltek benne, csak a nagykereskedőkéi.</span>": [
+  "<span class=\"proof__k\">Google Shopping</span><span class=\"proof__v\">The products were not listed there, only the wholesalers’ were.</span>",
+  "<span class=\"proof__k\">Google Shopping</span><span class=\"proof__v\">Die Produkte waren dort nicht gelistet, nur die der Großhändler.</span>"
+ ],
+ "Konverzió előbb, dizájn utána": [
+  "Conversion first, design second",
+  "Erst Conversion, dann Design"
+ ],
+ "Először a vásárlási út és a szerkezet készült el. A vizuális megújulás erre épült rá.": [
+  "The purchase path and the structure came first. The visual refresh was built on top of them.",
+  "Zuerst entstanden der Kaufweg und die Struktur. Die visuelle Erneuerung baut darauf auf."
+ ],
+ "A márkanév a legmelegebb vevő": [
+  "The brand name is the warmest buyer",
+  "Der Markenname ist der wärmste Käufer"
+ ],
+ "Aki Kontyosra keres, már döntött. Neki a saját boltot kell először látnia.": [
+  "Someone who searches for Kontyos has already decided. They need to see the brand’s own shop first.",
+  "Wer nach Kontyos sucht, hat sich schon entschieden. Er muss zuerst den eigenen Shop sehen."
+ ],
+ "A szezon nem vár": [
+  "The season does not wait",
+  "Die Saison wartet nicht"
+ ],
+ "Minden átadási dátumot a novemberi és decemberi csúcsból számoltunk vissza.": [
+  "Every delivery date was counted back from the November and December peak.",
+  "Jeder Übergabetermin wurde vom Höhepunkt im November und Dezember zurückgerechnet."
+ ],
+ "Élesbe csak jóváhagyással": [
+  "Nothing goes live without approval",
+  "Live geht nur, was freigegeben ist"
+ ],
+ "A bolt közben is árult. Ami a vásárlóhoz ér, azt előtte a Kontyos látta.": [
+  "The shop kept selling throughout. Whatever reaches a customer, Kontyos saw first.",
+  "Der Shop verkaufte die ganze Zeit weiter. Was beim Kunden ankommt, hat Kontyos vorher gesehen."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">02</span><span class=\"smark__t\">Webshop</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">02</span><span class=\"smark__t\">Webshop</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">02</span><span class=\"smark__t\">Webshop</span>"
+ ],
+ "Előbb demó, <span class=\"sig\">aztán bolt.</span>": [
+  "First a demo, <span class=\"sig\">then the shop.</span>",
+  "Erst die Demo, <span class=\"sig\">dann der Shop.</span>"
+ ],
+ "Az új webshop először egyedileg kódolt demóként készült el, kattintható vásárlási úttal. A Kontyos ebben nézte végig, és ebben kérte a módosításokat is.": [
+  "The new webshop was first built as a custom-coded demo with a clickable purchase path. Kontyos reviewed it there and asked for changes there too.",
+  "Der neue Webshop entstand zuerst als individuell programmierte Demo mit klickbarem Kaufweg. Kontyos hat ihn dort durchgesehen und dort auch die Änderungen angefordert."
+ ],
+ "Amikor a demó végleges lett, oldalról oldalra átépítettük a Shoprenterbe. A fizetés, a szállítás és a vállalatirányítási kapcsolat érintetlen maradt.": [
+  "Once the demo was final, we rebuilt it page by page in Shoprenter. Payment, shipping and the ERP connection were left untouched.",
+  "Als die Demo final war, haben wir sie Seite für Seite in Shoprenter nachgebaut. Zahlung, Versand und die ERP-Anbindung blieben unangetastet."
+ ],
+ "Az Eper édes gyümölcsbor termékoldala narancssárga alapon: ízválasztó, egy-, három- és hatpalackos választó, „Kosárba” gomb és az ingyenes szállításig hátralévő összeget jelző csík.": [
+  "The Eper (strawberry) sweet fruit wine product page on an orange background: flavour selector, one-, three- and six-bottle options, an “Add to cart” button and a bar showing what is left to free shipping.",
+  "Die Produktseite des süßen Erdbeer-Fruchtweins (Eper) auf orangem Grund: Geschmacksauswahl, Auswahl für eine, drei oder sechs Flaschen, „In den Warenkorb“-Button und ein Balken, der den Restbetrag bis zum kostenlosen Versand zeigt."
+ ],
+ "Termékoldal — változatválasztó, palackszám és ingyenes szállítás": [
+  "Product page — variant picker, bottle count and free shipping",
+  "Produktseite — Variantenwahl, Flaschenzahl und kostenloser Versand"
+ ],
+ "Egy demó, amibe bele lehet szólni": [
+  "A demo you can talk back to",
+  "Eine Demo, in die man hineinreden kann"
+ ],
+ "Főoldal, kategóriák, 38 termékoldal és három kampányoldal, a kontyos.hu valódi szövegeivel és értékeléseivel. A visszajelzés közvetlenül az oldalra érkezett, nem egy specifikációba.": [
+  "Home page, categories, 38 product pages and three campaign pages, with the real copy and reviews from kontyos.hu. Feedback arrived on the page itself, not in a specification.",
+  "Startseite, Kategorien, 38 Produktseiten und drei Kampagnenseiten, mit den echten Texten und Bewertungen von kontyos.hu. Das Feedback kam direkt auf der Seite an, nicht in einer Spezifikation."
+ ],
+ "Változatok egy helyen": [
+  "Variants in one place",
+  "Varianten an einem Ort"
+ ],
+ "Az ízek között chipekkel lehet váltani. A palack, a fotó és az ár együtt cserélődik, az oldal nem töltődik újra.": [
+  "Chips switch between flavours. The bottle, the photo and the price change together, without reloading the page.",
+  "Chips wechseln zwischen den Geschmacksrichtungen. Flasche, Foto und Preis wechseln gemeinsam, ohne dass die Seite neu lädt."
+ ],
+ "Egy, három vagy hat palack": [
+  "One, three or six bottles",
+  "Eine, drei oder sechs Flaschen"
+ ],
+ "A választó a valódi mennyiségi árat mutatja. Alatta egy csík jelzi, mennyi hiányzik az ingyenes szállításig.": [
+  "The selector shows the real quantity price. A bar below it shows how much is left to free shipping.",
+  "Die Auswahl zeigt den echten Mengenpreis. Ein Balken darunter zeigt, wie viel bis zum kostenlosen Versand fehlt."
+ ],
+ "Telefonon a gomb mindig kéznél van": [
+  "On a phone the button is always at hand",
+  "Auf dem Handy ist der Button immer greifbar"
+ ],
+ "A vásárlók többsége mobilról jön, ezért a „Kosárba” sáv az oldal alján marad görgetés közben is.": [
+  "Most buyers come from mobile, so the “Add to cart” bar stays at the bottom of the screen while scrolling.",
+  "Die meisten Käufer kommen vom Handy, deshalb bleibt die „In den Warenkorb“-Leiste beim Scrollen unten am Bildschirm."
+ ],
+ "Szezonok naptár szerint": [
+  "Seasons by the calendar",
+  "Saisons nach Kalender"
+ ],
+ "Forralt bor, újbor, Black Friday, karácsony: a főoldal és a csomagok dátum szerint váltanak, kézi átállítás nélkül.": [
+  "Mulled wine, new wine, Black Friday, Christmas: the home page and the packs switch by date, with no manual changeover.",
+  "Glühwein, junger Wein, Black Friday, Weihnachten: Startseite und Pakete wechseln nach Datum, ohne manuelles Umstellen."
+ ],
+ "Kosár, ami visszaszól": [
+  "A cart that answers back",
+  "Ein Warenkorb, der antwortet"
+ ],
+ "Kosárba tétel után felugrik a mini-kosár: a termék, a hátralévő összeg az ingyenes szállításig, és egy ajánlat, ami illik mellé.": [
+  "After adding to cart, a mini cart pops up: the product, the amount left to free shipping, and a suggestion that goes with it.",
+  "Nach dem Hinzufügen öffnet sich ein Mini-Warenkorb: das Produkt, der Restbetrag bis zum kostenlosen Versand und ein passender Vorschlag."
+ ],
+ "Láthatatlan előkészítés": [
+  "Invisible preparation",
+  "Unsichtbare Vorbereitung"
+ ],
+ "A 22 új termék előbb rejtve került fel az éles boltba. Így a Kontyos be tudta írni a gyártói cikkszámokat, és a készlet már az első rendelésnél egyezett.": [
+  "The 22 new products went into the live shop hidden first. That let Kontyos enter the manufacturer item numbers, so stock matched from the very first order.",
+  "Die 22 neuen Produkte kamen zuerst verborgen in den Live-Shop. So konnte Kontyos die Herstellerartikelnummern eintragen, und der Bestand stimmte schon bei der ersten Bestellung."
+ ],
+ "Semmi nem tűnt el": [
+  "Nothing disappeared",
+  "Nichts ist verschwunden"
+ ],
+ "A kifutott 29 terméket kikapcsoltuk, nem töröltük. A régi címek átirányítással az új oldalakra visznek.": [
+  "We switched off the 29 discontinued products rather than deleting them. Old addresses redirect to the new pages.",
+  "Die 29 ausgelaufenen Produkte haben wir deaktiviert, nicht gelöscht. Alte Adressen leiten auf die neuen Seiten weiter."
+ ],
+ "Egy este, 69 oldal": [
+  "One evening, 69 pages",
+  "Ein Abend, 69 Seiten"
+ ],
+ "Az élesítés november 10-én este történt. Utána mind a 69 oldalt végignéztük asztalon és iPhone-on: minden lekérés hibátlan volt, törött belső link nem maradt.": [
+  "The launch took place on the evening of 10 November. Afterwards we went through all 69 pages on desktop and iPhone: every request was clean and no broken internal link remained.",
+  "Der Livegang fand am Abend des 10. November statt. Danach haben wir alle 69 Seiten am Desktop und auf dem iPhone durchgesehen: Jede Anfrage war fehlerfrei, kein interner Link blieb kaputt."
+ ],
+ "Minden kiadásnak van visszaútja": [
+  "Every release has a way back",
+  "Jede Veröffentlichung hat einen Rückweg"
+ ],
+ "Minden változás egy új témamásolatba megy, és kint mérjük le, mielőtt élesedik. Hiba esetén az előző változat egy kattintással visszajön.": [
+  "Every change goes into a new theme copy and is measured live before it goes out. If something breaks, the previous version comes back with one click.",
+  "Jede Änderung geht in eine neue Theme-Kopie und wird live gemessen, bevor sie veröffentlicht wird. Bei einem Fehler ist die vorige Version mit einem Klick zurück."
+ ],
+ "Két telefonos képernyő: bal oldalt az Eper termékoldala az alján rögzített „Kosárba” sávval, jobb oldalt a kosárba tétel után felugró mini-kosár az ingyenes szállításig hátralévő összeggel és három ajánlott termékkel.": [
+  "Two phone screens: on the left the Eper product page with the pinned “Add to cart” bar at the bottom, on the right the mini cart that opens after adding, with the amount left to free shipping and three suggested products.",
+  "Zwei Handy-Bildschirme: links die Eper-Produktseite mit der fixierten „In den Warenkorb“-Leiste unten, rechts der Mini-Warenkorb nach dem Hinzufügen, mit dem Restbetrag bis zum kostenlosen Versand und drei Produktvorschlägen."
+ ],
+ "Telefonon — termékoldal rögzített vásárlósávval és mini-kosárral": [
+  "On a phone — product page with a pinned buy bar and the mini cart",
+  "Auf dem Handy — Produktseite mit fixierter Kaufleiste und Mini-Warenkorb"
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">03</span><span class=\"smark__t\">Arculat</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">03</span><span class=\"smark__t\">Brand design</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">03</span><span class=\"smark__t\">Erscheinungsbild</span>"
+ ],
+ "Négy termékcsalád, négy hangnem, <span class=\"sig\">egy borház.</span>": [
+  "Four product families, four tones, <span class=\"sig\">one winery.</span>",
+  "Vier Produktfamilien, vier Tonlagen, <span class=\"sig\">ein Weinhaus.</span>"
+ ],
+ "A Kontyos kínálata a 2 190 forintos gyümölcsbortól a prémium vermutig terjed. Ha minden termék ugyanúgy néz ki, az olcsó túl komoly lesz, a prémium pedig túl hangos.": [
+  "The Kontyos range runs from a 2,190-forint fruit wine to a premium vermouth. If every product looks the same, the affordable ones look too serious and the premium ones too loud.",
+  "Das Sortiment von Kontyos reicht vom Fruchtwein für 2.190 Forint bis zum Premium-Wermut. Wenn alle Produkte gleich aussehen, wirken die günstigen zu ernst und die Premiumprodukte zu laut."
+ ],
+ "Ezért minden termékcsalád saját hangnemet kapott, a közepe pedig közös maradt: a logó, a betűk és a kosár.": [
+  "So each product family got its own tone, while the core stayed shared: the logo, the typefaces and the cart.",
+  "Deshalb bekam jede Produktfamilie ihre eigene Tonlage, während der Kern gemeinsam blieb: das Logo, die Schriften und der Warenkorb."
+ ],
+ "A főoldal termékcsalád-csempéi: Forralt borok a PIRI Mama palackkal, Don Cherry, FRISS, Klára prémium és 100%-os klasszikusok.": [
+  "The product family tiles on the home page: Mulled wines with the PIRI Mama bottle, Don Cherry, FRISS, Klára premium and the 100% classics.",
+  "Die Produktfamilien-Kacheln auf der Startseite: Glühweine mit der PIRI-Mama-Flasche, Don Cherry, FRISS, Klára Premium und die 100-%-Klassiker."
+ ],
+ "Termékcsaládok a főoldalon — PIRI Mama, Don Cherry, FRISS, Klára": [
+  "Product families on the home page — PIRI Mama, Don Cherry, FRISS, Klára",
+  "Produktfamilien auf der Startseite — PIRI Mama, Don Cherry, FRISS, Klára"
+ ],
+ "FRISS: sok szín, sok kép": [
+  "FRISS: lots of colour, lots of pictures",
+  "FRISS: viel Farbe, viele Bilder"
+ ],
+ "A belépő kategória. Vidám, telt, könnyen választható.": [
+  "The entry category. Cheerful, full, easy to choose from.",
+  "Die Einstiegskategorie. Fröhlich, voll, leicht auszuwählen."
+ ],
+ "PIRI Mama: a kettő között": [
+  "PIRI Mama: in between",
+  "PIRI Mama: dazwischen"
+ ],
+ "Meleg színek, téli hangulat. A forralt bor a szezon főszereplője.": [
+  "Warm colours, a winter mood. Mulled wine is the star of the season.",
+  "Warme Farben, Winterstimmung. Glühwein ist der Star der Saison."
+ ],
+ "Klára és Don Cherry: levegő": [
+  "Klára and Don Cherry: room to breathe",
+  "Klára und Don Cherry: Luft"
+ ],
+ "A prémium vonalak sok üres teret kapnak, és csak a saját színeiket használják.": [
+  "The premium lines get plenty of white space and use only their own colours.",
+  "Die Premiumlinien bekommen viel Weißraum und verwenden nur ihre eigenen Farben."
+ ],
+ "A logó soha nincs keretben": [
+  "The logo is never boxed",
+  "Das Logo steht nie im Rahmen"
+ ],
+ "Sötétkék vagy tiszta fehér, a háttérhez igazítva. Egy kivétel van: a PIRI Mama-oldal sötét fejlécében arany.": [
+  "Navy or clean white, matched to the background. With one exception: gold in the dark header of the PIRI Mama page.",
+  "Dunkelblau oder reines Weiß, passend zum Hintergrund. Mit einer Ausnahme: Gold im dunklen Kopfbereich der PIRI-Mama-Seite."
+ ],
+ "Egy kifejezés, mindenhol": [
+  "One phrase, everywhere",
+  "Ein Ausdruck, überall"
+ ],
+ "Minden felületen ugyanaz a kifejezés szerepel: 100%-os gyümölcsbor.": [
+  "Every surface carries the same phrase: 100% fruit wine.",
+  "Auf jeder Fläche steht derselbe Ausdruck: 100 % Fruchtwein."
+ ],
+ "A történet is helyet kap": [
+  "The story gets room too",
+  "Auch die Geschichte bekommt Platz"
+ ],
+ "A Rólunk oldal saját szakaszt kapott: a 2026-os Magyarország Tortájában a Kontyos ribizlibora is szerepel.": [
+  "The About page got a section of its own: Kontyos redcurrant wine is part of Hungary’s Cake of 2026 (Magyarország Tortája).",
+  "Die Über-uns-Seite bekam einen eigenen Abschnitt: Der Johannisbeerwein von Kontyos ist Teil der ungarischen Torte des Jahres 2026 (Magyarország Tortája)."
+ ],
+ "A kötelező is lehet rendezett": [
+  "The mandatory can be tidy too",
+  "Auch das Pflichtelement kann ordentlich sein"
+ ],
+ "A pályázati jelvény a főoldalon a sarokban áll, minden más oldalon a láblécben, így telefonon sem takarja el a „Kosárba” gombot.": [
+  "The grant badge sits in the corner of the home page and in the footer everywhere else, so on a phone it never covers the “Add to cart” button.",
+  "Das Fördermittel-Logo steht auf der Startseite in der Ecke, auf allen anderen Seiten in der Fußzeile, damit es auf dem Handy nie den „In den Warenkorb“-Button verdeckt."
+ ],
+ "Ugyanaz a borház a közösségi médiában is": [
+  "The same winery on social media",
+  "Dasselbe Weinhaus in den sozialen Medien"
+ ],
+ "Új Facebook-borító és -profilkép, valamint egy „Hol találsz meg minket?” Instagram-történet a vásárokkal és a boltokkal.": [
+  "A new Facebook cover and profile picture, and a “Where to find us” Instagram story with the markets and the shops.",
+  "Ein neues Facebook-Titelbild und Profilbild sowie eine Instagram-Story „Wo Sie uns finden“ mit den Märkten und den Geschäften."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">04</span><span class=\"smark__t\">Márkaoldalak</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">04</span><span class=\"smark__t\">Brand pages</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">04</span><span class=\"smark__t\">Markenseiten</span>"
+ ],
+ "Két kampányoldal, <span class=\"sig\">két saját domain.</span>": [
+  "Two campaign pages, <span class=\"sig\">two domains of their own.</span>",
+  "Zwei Kampagnenseiten, <span class=\"sig\">zwei eigene Domains.</span>"
+ ],
+ "A PIRI Mama forralt bor és a Don Cherry meggyvermut saját kampányoldalt kapott. A látványtervet a Kontyos kreatív ügynöksége, a Graphasel készítette egy online prototípus-eszközben.": [
+  "PIRI Mama mulled wine and Don Cherry cherry vermouth each got a campaign page of their own. The visual design came from Kontyos’s creative agency, Graphasel, in an online prototyping tool.",
+  "Der Glühwein PIRI Mama und der Kirschwermut Don Cherry bekamen jeweils eine eigene Kampagnenseite. Das visuelle Design stammt von der Kreativagentur von Kontyos, Graphasel, erstellt in einem Online-Prototyping-Tool."
+ ],
+ "Mi ebből működő boltrészt építettünk: ugyanaz a látvány, de valódi kosárral, élő árakkal, a webshop saját címén.": [
+  "We turned that into a working part of the shop: the same look, but with a real cart, live prices, at the webshop’s own address.",
+  "Daraus haben wir einen funktionierenden Teil des Shops gebaut: dieselbe Optik, aber mit echtem Warenkorb und Live-Preisen, unter der Adresse des Webshops."
+ ],
+ "A PIRI Mama márkaoldal nyitóképernyője: sötét háttéren arany „PIRI Mama forralt bora” felirat, mögötte a palack, körülötte hópelyhek.": [
+  "The opening screen of the PIRI Mama brand page: gold “PIRI Mama forralt bora” (PIRI Mama mulled wine) lettering on a dark background, the bottle behind it and snowflakes around it.",
+  "Der Startbildschirm der PIRI-Mama-Markenseite: goldener Schriftzug „PIRI Mama forralt bora“ (PIRI Mamas Glühwein) auf dunklem Grund, dahinter die Flasche, ringsum Schneeflocken."
+ ],
+ "PIRI Mama — kontyos.hu/pirimama": [
+  "PIRI Mama — kontyos.hu/pirimama",
+  "PIRI Mama — kontyos.hu/pirimama"
+ ],
+ "A terv marad, a motor cserélődik": [
+  "The design stays, the engine changes",
+  "Das Design bleibt, der Motor wechselt"
+ ],
+ "A prototípust statikus oldallá alakítottuk, a Shoprenter sablonjába építve. Gyors, a kereső jól olvassa, és nem kell hozzá külön szerver.": [
+  "We turned the prototype into a static page built into the Shoprenter template. It is fast, search engines read it well, and it needs no separate server.",
+  "Den Prototyp haben wir in eine statische Seite umgewandelt, eingebaut ins Shoprenter-Template. Sie ist schnell, Suchmaschinen lesen sie gut, und sie braucht keinen eigenen Server."
+ ],
+ "Minden gomb vásárol": [
+  "Every button buys",
+  "Jeder Button kauft"
+ ],
+ "A prototípus a látványt rögzítette, mi a működést tettük alá. Élesben minden kártya valódi terméket tesz a kosárba, a kapcsolati űrlap helyén pedig hírlevél-feliratkozás áll 5% kedvezménnyel.": [
+  "The prototype fixed the look; we put the working parts under it. Live, every card adds a real product to the cart, and a newsletter sign-up with a 5% discount replaces the contact form.",
+  "Der Prototyp legte die Optik fest, wir haben die Funktion darunter gebaut. Live legt jede Karte ein echtes Produkt in den Warenkorb, und statt des Kontaktformulars steht eine Newsletter-Anmeldung mit 5 % Rabatt."
+ ],
+ "A reklámfilm az oldalon fut": [
+  "The commercial plays on the page",
+  "Der Werbefilm läuft auf der Seite"
+ ],
+ "A PIRI Mama-film fekvő változata az oldal közepén indul, amikor odagörgetsz. Némán kezd, egy gombbal hangosítható. Asztalra és telefonra külön méretben töltődik.": [
+  "The landscape version of the PIRI Mama film starts mid-page when you scroll to it. It begins muted and can be unmuted with one button. Desktop and phone load separate sizes.",
+  "Die Querformat-Version des PIRI-Mama-Films startet in der Seitenmitte, sobald man dorthin scrollt. Sie beginnt stumm und lässt sich mit einem Button laut schalten. Desktop und Handy laden jeweils eine eigene Größe."
+ ],
+ "A vásárok élőben": [
+  "The markets, live",
+  "Die Märkte, live"
+ ],
+ "A hét adventi vásár (ebből öt saját stand) dátuma közös adatból jön, a nyitva/zárva státusz magától vált. Ugyanez az adat táplálja a webshop Vásárok oldalát.": [
+  "The dates of the seven Advent markets (five of them own stands) come from shared data, and the open/closed status switches on its own. The same data feeds the webshop’s Markets page.",
+  "Die Termine der sieben Adventsmärkte (davon fünf eigene Stände) kommen aus gemeinsamen Daten, der Status geöffnet/geschlossen wechselt von selbst. Dieselben Daten speisen die Seite „Märkte“ im Webshop."
+ ],
+ "Hó a PIRI-oldalakon": [
+  "Snow on the PIRI pages",
+  "Schnee auf den PIRI-Seiten"
+ ],
+ "A tervezői fájl hópelyheit is átvettük. Nem fogják meg a kattintást, és kikapcsolnak, ha a látogató csökkentett mozgást kért a telefonján.": [
+  "We carried over the snowflakes from the design file too. They never catch a click, and they switch off when the visitor has asked their phone for reduced motion.",
+  "Auch die Schneeflocken aus der Designdatei haben wir übernommen. Sie fangen keinen Klick ab und schalten sich aus, wenn der Besucher auf seinem Handy reduzierte Bewegung eingestellt hat."
+ ],
+ "Koktélsor, ami telefonon is lapoz": [
+  "A cocktail row that swipes on a phone too",
+  "Eine Cocktailreihe, die auch auf dem Handy blättert"
+ ],
+ "A Don Cherry-oldalon négy koktél pörög végtelen sorban, mindegyik mellett a hozzá tartozó koktélcsomag. Ujjal, egérrel és nyilakkal is lapozható; ezt valódi érintéses teszttel mértük, nem egérhúzással.": [
+  "On the Don Cherry page four cocktails rotate in an endless row, each next to its own cocktail pack. It can be paged by finger, mouse and arrow keys; we measured this with a real touch test, not by dragging a mouse.",
+  "Auf der Don-Cherry-Seite drehen sich vier Cocktails in einer endlosen Reihe, jeder neben seinem Cocktailpaket. Man kann mit dem Finger, der Maus und den Pfeiltasten blättern; das haben wir mit einem echten Touch-Test gemessen, nicht per Mausziehen."
+ ],
+ "Két oldal, egy keresés sem dupla": [
+  "Two pages, no search doubled",
+  "Zwei Seiten, keine Suche doppelt"
+ ],
+ "A meglévő Forralt bor oldal az általános keresésekre épít, a /pirimama a márkára és a kampányokra. Saját címet és leírást kapott mindkettő, és egymásra linkelnek.": [
+  "The existing Mulled wine page targets general searches, /pirimama the brand and the campaigns. Each got its own title and description, and they link to each other.",
+  "Die bestehende Glühweinseite zielt auf allgemeine Suchen, /pirimama auf die Marke und die Kampagnen. Beide bekamen eigenen Titel und eigene Beschreibung und verlinken einander."
+ ],
+ "Saját domain, közös bolt": [
+  "Own domain, shared shop",
+  "Eigene Domain, gemeinsamer Shop"
+ ],
+ "A pirimama.hu átirányít a kontyos.hu/pirimama oldalra, a doncherry.hu-ra ugyanez a megoldás készült. A hirdetések követőkódjai az átirányítás után is megmaradnak.": [
+  "pirimama.hu redirects to kontyos.hu/pirimama, and the same setup was built for doncherry.hu. Ad tracking parameters survive the redirect.",
+  "pirimama.hu leitet auf kontyos.hu/pirimama weiter, für doncherry.hu wurde dieselbe Lösung gebaut. Die Tracking-Parameter der Anzeigen bleiben nach der Weiterleitung erhalten."
+ ],
+ "A Don Cherry-oldal koktélsora türkiz alapon: középen a Don Tonic, két oldalt a Donhattan és a Negroni, alatta a recept és a hozzávalók.": [
+  "The cocktail row of the Don Cherry page on turquoise: the Don Tonic in the middle, the Donhattan and the Negroni on either side, the recipe and ingredients below.",
+  "Die Cocktailreihe der Don-Cherry-Seite auf Türkis: in der Mitte der Don Tonic, links und rechts der Donhattan und der Negroni, darunter Rezept und Zutaten."
+ ],
+ "Don Cherry — koktélsor a koktélcsomagokkal": [
+  "Don Cherry — the cocktail row with the cocktail packs",
+  "Don Cherry — Cocktailreihe mit den Cocktailpaketen"
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">05</span><span class=\"smark__t\">Keresés</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">05</span><span class=\"smark__t\">Search</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">05</span><span class=\"smark__t\">Suche</span>"
+ ],
+ "A márkanév már ott volt. <span class=\"sig\">Most a termékek is mellé kerültek.</span>": [
+  "The brand name was already there. <span class=\"sig\">Now the products stand beside it.</span>",
+  "Der Markenname war schon da. <span class=\"sig\">Jetzt stehen die Produkte daneben.</span>"
+ ],
+ "A cél nem az volt, hogy a Kontyos minden borkeresésre első legyen. Az volt a cél, hogy aki a Kontyosra vagy egy konkrét ízére keres, a saját boltot találja meg először, árral és képpel.": [
+  "The goal was not for Kontyos to rank first for every wine search. It was for anyone searching for Kontyos, or for one of its flavours, to find the brand’s own shop first, with price and picture.",
+  "Das Ziel war nicht, dass Kontyos bei jeder Weinsuche vorne steht. Das Ziel war, dass jeder, der nach Kontyos oder einer bestimmten Sorte sucht, zuerst den eigenen Shop findet, mit Preis und Bild."
+ ],
+ "Ehhez három dolog kellett: rendezett oldalak, tiszta indexelés és a termékek a Google Shoppingban.": [
+  "That took three things: tidy pages, clean indexing and the products in Google Shopping.",
+  "Dafür brauchte es drei Dinge: geordnete Seiten, saubere Indexierung und die Produkte in Google Shopping."
+ ],
+ "Minden termék saját címmel": [
+  "A title for every product",
+  "Ein eigener Titel für jedes Produkt"
+ ],
+ "60 termék és 10 kategória kapott egyedi oldalcímet és 130–155 karakteres leírást. A főoldal címe az, amire keresnek: „Kontyos gyümölcsbor webshop”.": [
+  "60 products and 10 categories got their own page title and a 130–155-character description. The home page title is what people search for: “Kontyos gyümölcsbor webshop”.",
+  "60 Produkte und 10 Kategorien bekamen einen eigenen Seitentitel und eine Beschreibung mit 130–155 Zeichen. Der Titel der Startseite ist das, wonach gesucht wird: „Kontyos gyümölcsbor webshop“."
+ ],
+ "A termékek ára, készlete és értékelése géppel olvasható. Ha egy termék elfogy, a kereső is „nincs készleten” jelzést kap.": [
+  "Price, stock and rating of every product are machine-readable. When a product sells out, search engines get an “out of stock” signal too.",
+  "Preis, Bestand und Bewertung jedes Produkts sind maschinenlesbar. Ist ein Produkt ausverkauft, bekommt auch die Suchmaschine das Signal „nicht vorrätig“."
+ ],
+ "A mesterséges intelligencia is olvassa": [
+  "AI reads it too",
+  "Auch die KI liest mit"
+ ],
+ "Egy külön fájl (llms.txt) röviden leírja a bolt kínálatát a cseteszközöknek és az MI-alapú keresőknek.": [
+  "A separate file (llms.txt) briefly describes the shop’s range for chat tools and AI-based search engines.",
+  "Eine eigene Datei (llms.txt) beschreibt das Sortiment des Shops kurz für Chat-Tools und KI-gestützte Suchmaschinen."
+ ],
+ "Tiszta oldaltérkép a szezon előtt": [
+  "A clean sitemap before the season",
+  "Eine saubere Sitemap vor der Saison"
+ ],
+ "December előtt 107 címről 101-re csökkentettük. A régi menüpontok egylépéses átirányítást kaptak, láncok nélkül, és 95 cím hibátlanul indexelhető.": [
+  "Before December we cut it from 107 addresses to 101. Old menu items got single-step redirects without chains, and 95 addresses are cleanly indexable.",
+  "Vor Dezember haben wir sie von 107 auf 101 Adressen reduziert. Alte Menüpunkte bekamen einstufige Weiterleitungen ohne Ketten, und 95 Adressen sind fehlerfrei indexierbar."
+ ],
+ "A védelem nem zárja ki a Google-t": [
+  "Protection that does not lock Google out",
+  "Ein Schutz, der Google nicht aussperrt"
+ ],
+ "A bolt robotszűrője néha ellenőrző képet mutat a gépi látogatóknak. A Search Console-ban ellenőriztük: a Google robotja a valódi oldalt kapja.": [
+  "The shop’s bot filter sometimes shows automated visitors a verification image. We checked in Search Console that Google’s crawler gets the real page.",
+  "Der Bot-Filter des Shops zeigt automatisierten Besuchern manchmal ein Prüfbild. In der Search Console haben wir geprüft: Der Google-Crawler bekommt die echte Seite."
+ ],
+ "Google Shopping a nulláról": [
+  "Google Shopping from zero",
+  "Google Shopping bei null beginnend"
+ ],
+ "Kereskedelmi fiók, szállítási és visszaküldési szabályok az ÁSZF alapján, a bolt napi termékfeedje mint egyetlen forrás. A feedbe került 54 termékből 51-et jóváhagyott a Google.": [
+  "A Merchant Center account, shipping and returns rules based on the terms and conditions, and the shop’s daily product feed as the single source. Google approved 51 of the 54 products in the feed.",
+  "Ein Merchant-Center-Konto, Versand- und Rückgaberegeln auf Basis der AGB und der tägliche Produktfeed des Shops als einzige Quelle. Google hat 51 der 54 Produkte im Feed freigegeben."
+ ],
+ "Ingyenes megjelenés is": [
+  "Free listings too",
+  "Auch kostenlose Einträge"
+ ],
+ "A jóváhagyott termékek a fizetett hirdetések mellett ingyenes termékmegjelenítésként is futnak, kattintásonkénti költség nélkül.": [
+  "Alongside the paid ads, the approved products also run as free product listings, at no cost per click.",
+  "Neben den bezahlten Anzeigen laufen die freigegebenen Produkte auch als kostenlose Produkteinträge, ohne Kosten pro Klick."
+ ],
+ "Fizetett Shopping, mért vásárlással": [
+  "Paid Shopping, with measured purchases",
+  "Bezahltes Shopping, mit gemessenen Käufen"
+ ],
+ "Új Google Ads-fiók, összekötve a cégprofillal, a kereskedelmi fiókkal és a YouTube-csatornával. A Black Week alatt a Shopping-kampány 33 vásárlást hozott, a ráfordítás több mint hétszeresének megfelelő értékben.": [
+  "A new Google Ads account, linked to the Business Profile, the Merchant Center account and the YouTube channel. During Black Week the Shopping campaign brought 33 purchases, worth more than seven times the spend.",
+  "Ein neues Google-Ads-Konto, verbunden mit dem Unternehmensprofil, dem Merchant-Center-Konto und dem YouTube-Kanal. In der Black Week brachte die Shopping-Kampagne 33 Käufe im Wert von mehr als dem Siebenfachen der Ausgaben."
+ ],
+ "Az organikus keresési változás heteket kér, nem napokat. Az összevethető számokat akkor tesszük közzé, ha a negyedév lezárult és ellenőrizhető.": [
+  "Organic search change takes weeks, not days. We will publish comparable figures once the quarter has closed and can be checked.",
+  "Organische Veränderungen in der Suche brauchen Wochen, nicht Tage. Vergleichbare Zahlen veröffentlichen wir, wenn das Quartal abgeschlossen und überprüfbar ist."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">06</span><span class=\"smark__t\">Hirdetések</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">06</span><span class=\"smark__t\">Ads</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">06</span><span class=\"smark__t\">Anzeigen</span>"
+ ],
+ "Egy kampánynaptár, <span class=\"sig\">nem különálló kampányok.</span>": [
+  "One campaign calendar, <span class=\"sig\">not separate campaigns.</span>",
+  "Ein Kampagnenkalender, <span class=\"sig\">keine Einzelkampagnen.</span>"
+ ],
+ "November közepétől januárig minden hétnek megvan a főszereplője: a PIRI Mama-film, a Black Week, a vásárok, a karácsonyi csomagok, végül a szilveszter. A Meta, a Google, a YouTube és a hírlevél ugyanazt a naptárat követi.": [
+  "From mid-November to January every week has its lead: the PIRI Mama film, Black Week, the markets, the Christmas packs, and finally New Year’s Eve. Meta, Google, YouTube and the newsletter follow the same calendar.",
+  "Von Mitte November bis Januar hat jede Woche ihre Hauptrolle: der PIRI-Mama-Film, die Black Week, die Märkte, die Weihnachtspakete und zuletzt Silvester. Meta, Google, YouTube und der Newsletter folgen demselben Kalender."
+ ],
+ "A keret egy szabály szerint mozog: amelyik hirdetés jobban teljesít, többet kap, de a közösen meghatározott határon belül.": [
+  "The budget moves by one rule: the better an ad performs, the more it gets, within a limit agreed together.",
+  "Das Budget folgt einer Regel: Je besser eine Anzeige läuft, desto mehr bekommt sie, innerhalb einer gemeinsam festgelegten Grenze."
+ ],
+ "Film, ami előkészíti a vásárlást": [
+  "A film that prepares the purchase",
+  "Ein Film, der den Kauf vorbereitet"
+ ],
+ "A PIRI Mama-reklámfilm elérési kampányként futott a Metán és a YouTube-on. A Black Week első három napján 365 ezer embert ért el.": [
+  "The PIRI Mama commercial ran as a reach campaign on Meta and YouTube. In the first three days of Black Week it reached 365,000 people.",
+  "Der PIRI-Mama-Werbefilm lief als Reichweitenkampagne auf Meta und YouTube. In den ersten drei Tagen der Black Week erreichte er 365.000 Menschen."
+ ],
+ "Black Week katalógussal és remarketinggel": [
+  "Black Week with a catalogue and remarketing",
+  "Black Week mit Katalog und Remarketing"
+ ],
+ "A csomagajánlatok lapozható és egyképes hirdetésben futottak. A webshopot már megnézők külön közönséget kaptak.": [
+  "The pack offers ran as carousel and single-image ads. People who had already viewed the webshop got an audience of their own.",
+  "Die Paketangebote liefen als Karussell- und Einzelbildanzeigen. Wer den Webshop schon angesehen hatte, bekam eine eigene Zielgruppe."
+ ],
+ "A palackár többet mond, mint a százalék": [
+  "The bottle price says more than the percentage",
+  "Der Flaschenpreis sagt mehr als der Prozentsatz"
+ ],
+ "A Mini csomag hirdetésén a főcím a palackonkénti ár lett: 1 561 Ft. Az első napon egy vásárlás ezzel a hirdetéssel 59%-kal kevesebbe került, mint az eredeti képes változattal. A Mini napi eladása 11-ről 21-re, majd 46-ra nőtt.": [
+  "On the Mini pack ad, the headline became the price per bottle: HUF 1,561. On the first day a purchase through this ad cost 59% less than through the original image version. Daily Mini sales rose from 11 to 21, then to 46.",
+  "In der Anzeige für das Mini-Paket wurde der Preis pro Flasche zur Überschrift: 1.561 Forint. Am ersten Tag kostete ein Kauf über diese Anzeige 59 % weniger als über die ursprüngliche Bildversion. Der tägliche Mini-Absatz stieg von 11 auf 21, dann auf 46."
+ ],
+ "A szűkösség csak igazként működik": [
+  "Scarcity only works when it is true",
+  "Knappheit wirkt nur, wenn sie stimmt"
+ ],
+ "A Mini 200 darabos limittel indult. Amikor fogyni kezdett, és kiderült, hogy van még palack, 300-ra emeltük, és az új számot a webshopon, a hírlevelekben és a hirdetésekben is átvezettük.": [
+  "The Mini launched with a limit of 200. When it started selling and it turned out there were more bottles, we raised it to 300 and carried the new number through to the webshop, the newsletters and the ads.",
+  "Das Mini startete mit einem Limit von 200. Als es sich verkaufte und sich zeigte, dass noch Flaschen da waren, haben wir auf 300 erhöht und die neue Zahl in den Webshop, die Newsletter und die Anzeigen übernommen."
+ ],
+ "Menet közbeni átcsoportosítás": [
+  "Reallocating mid-flight",
+  "Umschichten im laufenden Betrieb"
+ ],
+ "A hét közepén a gyengébb kampányok keretének egy része a Black Friday-hirdetésekhez került, egy alulteljesítő hirdetést pedig leállítottunk.": [
+  "Mid-week, part of the budget of the weaker campaigns moved to the Black Friday ads, and we stopped one underperforming ad.",
+  "Mitte der Woche ging ein Teil des Budgets der schwächeren Kampagnen an die Black-Friday-Anzeigen, und eine schwache Anzeige haben wir gestoppt."
+ ],
+ "Húsz kilométer a standtól": [
+  "Twenty kilometres from the stand",
+  "Zwanzig Kilometer um den Stand"
+ ],
+ "Az öt saját adventi stand köré 20 km-es helyi hirdetések kerültek, amelyek a vásár nyitásától a zárásáig futnak. Szegednél a kör szándékosan nagyobb, 30 km, hogy Makó is beleférjen. Győr és Veszprém saját, helyben forgatott videót is kapott.": [
+  "Local ads with a 20 km radius were placed around the five own Advent stands, running from the market’s opening to its close. In Szeged the radius is deliberately larger, 30 km, so that Makó fits in. Győr and Veszprém also got their own videos, shot on location.",
+  "Um die fünf eigenen Adventsstände liefen lokale Anzeigen im Umkreis von 20 km, von der Eröffnung bis zum Ende des Marktes. In Szeged ist der Radius bewusst größer, 30 km, damit Makó hineinpasst. Győr und Veszprém bekamen zusätzlich eigene, vor Ort gedrehte Videos."
+ ],
+ "Karácsony a katalógusból": [
+  "Christmas from the catalogue",
+  "Weihnachten aus dem Katalog"
+ ],
+ "A karácsonyi csomagok katalógushirdetése addig fut, amíg a csomagok a webshopban kaphatók. A maradék keret a szilveszteri koktélcsomagoké.": [
+  "The catalogue ad for the Christmas packs runs as long as the packs are available in the webshop. The remaining budget goes to the New Year’s Eve cocktail packs.",
+  "Die Katalog-Anzeige für die Weihnachtspakete läuft, solange die Pakete im Webshop erhältlich sind. Das restliche Budget gehört den Cocktailpaketen für Silvester."
+ ],
+ "Organikus posztok minden vásárnyitásra": [
+  "Organic posts for every market opening",
+  "Organische Posts zu jeder Marktöffnung"
+ ],
+ "Hét vásárnyitó poszt készült a Facebookra és az Instagramra, a stand saját fotójával, előre időzítve.": [
+  "Seven market-opening posts were made for Facebook and Instagram, each with the stand’s own photo, scheduled in advance.",
+  "Für Facebook und Instagram entstanden sieben Posts zur Marktöffnung, jeweils mit dem eigenen Foto des Standes und im Voraus geplant."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">07</span><span class=\"smark__t\">Automatizálás</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">07</span><span class=\"smark__t\">Automation</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">07</span><span class=\"smark__t\">Automatisierung</span>"
+ ],
+ "Ami magától megy, <span class=\"sig\">azt nem lehet elfelejteni.</span>": [
+  "What runs by itself <span class=\"sig\">cannot be forgotten.</span>",
+  "Was von selbst läuft, <span class=\"sig\">kann man nicht vergessen.</span>"
+ ],
+ "Decemberben a Kontyos csapata a standokon áll, nem a gép előtt. Ezért a visszatérő feladatokat úgy építettük meg, hogy emberi kattintás nélkül fussanak: a leveleket, a készletfigyelést, a termékadatokat és a szezonváltást.": [
+  "In December the Kontyos team stands at the stalls, not at a computer. So we built the recurring tasks to run without a human click: the emails, stock monitoring, product data and the seasonal switch.",
+  "Im Dezember steht das Team von Kontyos an den Ständen, nicht am Computer. Deshalb haben wir die wiederkehrenden Aufgaben so gebaut, dass sie ohne menschlichen Klick laufen: die E-Mails, die Bestandsüberwachung, die Produktdaten und den Saisonwechsel."
+ ],
+ "Az értékelést kérő levél eleje: sötétkék fejléc a Kontyos logóval, köszönő szöveg, alatta az „Írj véleményt” szakasz egy termékkel, ami a termékoldali értékelő űrlapra visz.": [
+  "The top of the review request email: a navy header with the Kontyos logo, a thank-you message, and below it the “Írj véleményt” (Write a review) section with a product that leads to the review form on the product page.",
+  "Der Anfang der Bewertungs-E-Mail: dunkelblauer Kopf mit dem Kontyos-Logo, ein Dankestext, darunter der Abschnitt „Írj véleményt“ (Schreiben Sie eine Bewertung) mit einem Produkt, das zum Bewertungsformular auf der Produktseite führt."
+ ],
+ "Értékelést kérő levél — új arculat, közvetlen link az űrlapra": [
+  "Review request email — new design, a direct link to the form",
+  "Bewertungs-E-Mail — neues Design, direkter Link zum Formular"
+ ],
+ "Feliratkozás, kód, köszönőlevél": [
+  "Sign-up, code, thank-you email",
+  "Anmeldung, Code, Dankesmail"
+ ],
+ "Aki feliratkozik a hírlevélre, azonnal megkapja az 5%-os kuponkódot az oldalon és e-mailben is. A standnyitásokról külön értesítőre lehet feliratkozni.": [
+  "Whoever signs up for the newsletter gets the 5% coupon code instantly, on the page and by email. There is a separate alert to sign up for stall openings.",
+  "Wer sich für den Newsletter anmeldet, bekommt den 5-%-Gutscheincode sofort, auf der Seite und per E-Mail. Für die Eröffnungen der Stände gibt es eine eigene Benachrichtigung."
+ ],
+ "Egy hét, négy levél, előre időzítve": [
+  "One week, four emails, scheduled ahead",
+  "Eine Woche, vier E-Mails, vorab geplant"
+ ],
+ "A Black Week leveleit előre megírtuk és beütemeztük. Az egyik csak az aktív feliratkozóknak ment ki. Minden linknek saját követőkódja van, így látszik, melyik levél hozta a rendelést.": [
+  "We wrote and scheduled the Black Week emails in advance. One went only to active subscribers. Every link has its own tracking code, so it is clear which email brought the order.",
+  "Die Black-Week-E-Mails haben wir vorab geschrieben und eingeplant. Eine ging nur an aktive Abonnenten. Jeder Link hat einen eigenen Tracking-Code, so ist sichtbar, welche E-Mail die Bestellung gebracht hat."
+ ],
+ "Értékelés, ahol a vásárló keresi": [
+  "Reviews where the buyer looks for them",
+  "Bewertungen dort, wo der Käufer sie sucht"
+ ],
+ "Egy vásárló jelezte, hogy az értékelést kérő levél után nem találta, hol írhatna véleményt. Kiderült, hogy az értékelő űrlap hiányzott. Most minden termékoldalon ott van, csillagokkal és magyar nyelvű hibaüzenetekkel.": [
+  "A customer reported that after the review request email they could not find where to write a review. It turned out the review form was missing. Now it is on every product page, with stars and error messages in Hungarian.",
+  "Ein Kunde meldete, dass er nach der Bewertungs-E-Mail nicht fand, wo er eine Bewertung schreiben könnte. Es stellte sich heraus, dass das Bewertungsformular fehlte. Jetzt steht es auf jeder Produktseite, mit Sternen und ungarischen Fehlermeldungen."
+ ],
+ "A levél is új ruhát kapott": [
+  "The email got new clothes too",
+  "Auch die E-Mail bekam ein neues Kleid"
+ ],
+ "A rendelés után hét nappal induló levél a webshop arculatát kapta. Minden szó a régi maradt, de lett egy saját „Írj véleményt” szakasza, ami egyenesen az űrlapra visz.": [
+  "The email that goes out seven days after an order took on the webshop’s design. Every word stayed as it was, but it gained its own “Írj véleményt” (Write a review) section that leads straight to the form.",
+  "Die E-Mail, die sieben Tage nach einer Bestellung verschickt wird, bekam das Design des Webshops. Jedes Wort blieb, aber sie hat jetzt einen eigenen Abschnitt „Írj véleményt“ (Schreiben Sie eine Bewertung), der direkt zum Formular führt."
+ ],
+ "Reggeli készletfigyelő": [
+  "A morning stock watch",
+  "Bestandsprüfung am Morgen"
+ ],
+ "A Black Week alatt minden reggel automatikus ellenőrzés nézte a kampánycsomagok készletét, és szólt, ha valamelyik 25 darab alá esett.": [
+  "During Black Week an automatic check looked at the campaign packs’ stock every morning and raised an alert if any fell below 25.",
+  "In der Black Week prüfte jeden Morgen eine automatische Kontrolle den Bestand der Kampagnenpakete und meldete sich, wenn einer unter 25 Stück fiel."
+ ],
+ "Egy adat, minden felület": [
+  "One data source, every surface",
+  "Eine Datenquelle, jede Fläche"
+ ],
+ "A termékek egyetlen központi listából épülnek. Ha egy termék elfogy, egy jelző átírásával frissül a termékoldal, a márkaoldal kártyája és a keresőnek szóló adat is.": [
+  "The products are built from a single central list. When a product sells out, flipping one flag updates the product page, the brand page card and the data for search engines.",
+  "Die Produkte entstehen aus einer einzigen zentralen Liste. Ist ein Produkt ausverkauft, aktualisiert das Umstellen eines Kennzeichens die Produktseite, die Karte auf der Markenseite und die Daten für die Suchmaschine."
+ ],
+ "A hirdetések a boltból táplálkoznak": [
+  "The ads feed on the shop",
+  "Die Anzeigen speisen sich aus dem Shop"
+ ],
+ "A Google Shopping és a Meta-katalógus naponta a webshop adataiból frissül. Egy új csomagfotó a hirdetésekbe is magától bekerül.": [
+  "Google Shopping and the Meta catalogue update daily from the webshop’s data. A new pack photo reaches the ads on its own.",
+  "Google Shopping und der Meta-Katalog aktualisieren sich täglich aus den Daten des Webshops. Ein neues Paketfoto landet von selbst in den Anzeigen."
+ ],
+ "Riport, ami a keresőt figyeli": [
+  "A report that watches search",
+  "Ein Bericht, der die Suche beobachtet"
+ ],
+ "A Search Console adataiból a saját riportoló eszközünk készíti a keresési jelentéseket. A vásárlásokat a GA4, a Meta-pixel és a Google Ads minden oldalon méri.": [
+  "Our own reporting tool builds the search reports from Search Console data. GA4, the Meta pixel and Google Ads measure purchases on every page.",
+  "Unser eigenes Reporting-Tool erstellt die Suchberichte aus den Daten der Search Console. GA4, das Meta-Pixel und Google Ads messen die Käufe auf jeder Seite."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">08</span><span class=\"smark__t\">Közös munka</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">08</span><span class=\"smark__t\">Working together</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">08</span><span class=\"smark__t\">Zusammenarbeit</span>"
+ ],
+ "Élesítés november 10-én, <span class=\"sig\">Black Week 13 nappal később.</span>": [
+  "Launch on 10 November, <span class=\"sig\">Black Week 13 days later.</span>",
+  "Livegang am 10. November, <span class=\"sig\">Black Week 13 Tage später.</span>"
+ ],
+ "A munka egy keresőoptimalizálási auditból indult, és havi együttműködéssé nőtt. A dátumokat a szezon diktálta: az új boltnak a Black Week előtt kellett állnia, a márkaoldalaknak a vásárnyitások előtt.": [
+  "The work started with an SEO audit and grew into a monthly partnership. The season set the dates: the new shop had to be up before Black Week, the brand pages before the markets opened.",
+  "Die Arbeit begann mit einem SEO-Audit und wuchs zu einer monatlichen Zusammenarbeit. Die Termine gab die Saison vor: Der neue Shop musste vor der Black Week stehen, die Markenseiten vor der Eröffnung der Märkte."
+ ],
+ "Szeptember — audit": [
+  "September — audit",
+  "September — Audit"
+ ],
+ "Keresőoptimalizálási átvilágítás, országos kulcsszókutatás, 6 és 12 hónapos terv.": [
+  "SEO audit, nationwide keyword research, a 6- and 12-month plan.",
+  "SEO-Audit, landesweite Keyword-Recherche, ein Plan für 6 und 12 Monate."
+ ],
+ "Október 8. — indulás": [
+  "8 October — kick-off",
+  "8. Oktober — Start"
+ ],
+ "Az év végi fókusz: webshop, márkaoldalak, Meta-hirdetések.": [
+  "The year-end focus: webshop, brand pages, Meta ads.",
+  "Der Fokus zum Jahresende: Webshop, Markenseiten, Meta-Anzeigen."
+ ],
+ "Október 30. — demó": [
+  "30 October — demo",
+  "30. Oktober — Demo"
+ ],
+ "Főoldal, 38 termékoldal, kampányoldalak, kosár és pénztár kattinthatóan.": [
+  "Home page, 38 product pages, campaign pages, cart and checkout, all clickable.",
+  "Startseite, 38 Produktseiten, Kampagnenseiten, Warenkorb und Kasse, alles klickbar."
+ ],
+ "November 10. — élesítés": [
+  "10 November — launch",
+  "10. November — Livegang"
+ ],
+ "Az új bolt a Shoprenterben, 22 új termékkel; mind a 69 oldal hibátlan asztalon és telefonon.": [
+  "The new shop on Shoprenter, with 22 new products; all 69 pages clean on desktop and phone.",
+  "Der neue Shop auf Shoprenter, mit 22 neuen Produkten; alle 69 Seiten fehlerfrei am Desktop und auf dem Handy."
+ ],
+ "November 17. — PIRI Mama": [
+  "17 November — PIRI Mama",
+  "17. November — PIRI Mama"
+ ],
+ "A márkaoldal él a kontyos.hu/pirimama címen.": [
+  "The brand page is live at kontyos.hu/pirimama.",
+  "Die Markenseite ist unter kontyos.hu/pirimama live."
+ ],
+ "November 18. — értékelés": [
+  "18 November — reviews",
+  "18. November — Bewertungen"
+ ],
+ "Új értékelő űrlap és átdolgozott értékelést kérő levél.": [
+  "A new review form and a reworked review request email.",
+  "Ein neues Bewertungsformular und eine überarbeitete Bewertungs-E-Mail."
+ ],
+ "November 19. — kampányok": [
+  "19 November — campaigns",
+  "19. November — Kampagnen"
+ ],
+ "A reklámfilm az oldalon, a hirdetések elindulnak.": [
+  "The commercial on the page, the ads go live.",
+  "Der Werbefilm auf der Seite, die Anzeigen starten."
+ ],
+ "November 20. — Google Shopping": [
+  "20 November — Google Shopping",
+  "20. November — Google Shopping"
+ ],
+ "Kereskedelmi fiók, termékfeed, Google Ads-fiók.": [
+  "Merchant Center account, product feed, Google Ads account.",
+  "Merchant-Center-Konto, Produktfeed, Google-Ads-Konto."
+ ],
+ "November 23. — Black Week": [
+  "23 November — Black Week",
+  "23. November — Black Week"
+ ],
+ "Indul a hét; aznap tiszta oldaltérkép és él a pirimama.hu átirányítása.": [
+  "The week begins; the same day, a clean sitemap and the pirimama.hu redirect go live.",
+  "Die Woche beginnt; am selben Tag eine saubere Sitemap, und die Weiterleitung von pirimama.hu geht live."
+ ],
+ "November 24–26. — palackár": [
+  "24–26 November — bottle price",
+  "24.–26. November — Flaschenpreis"
+ ],
+ "Palackáras hirdetések, a Mini limitje 200-ról 300-ra nő.": [
+  "Bottle-price ads, the Mini limit rises from 200 to 300.",
+  "Anzeigen mit Flaschenpreis, das Limit für das Mini steigt von 200 auf 300."
+ ],
+ "November 26. — Don Cherry": [
+  "26 November — Don Cherry",
+  "26. November — Don Cherry"
+ ],
+ "A második márkaoldal él a kontyos.hu/don-cherry címen.": [
+  "The second brand page is live at kontyos.hu/don-cherry.",
+  "Die zweite Markenseite ist unter kontyos.hu/don-cherry live."
+ ],
+ "November 30. — zárás és december": [
+  "30 November — wrap-up and December",
+  "30. November — Abschluss und Dezember"
+ ],
+ "Black Week-kiértékelés, decemberi keretek a vásárokra és a karácsonyra.": [
+  "Black Week review, December budgets for the markets and Christmas.",
+  "Auswertung der Black Week, Dezember-Budgets für die Märkte und Weihnachten."
+ ],
+ "December 1. — karácsonyi csomag": [
+  "1 December — Christmas pack",
+  "1. Dezember — Weihnachtspaket"
+ ],
+ "Elfogyó íz helyett új összeállítás, ugyanazon az áron, minden felületen.": [
+  "A new selection instead of a flavour that was selling out, at the same price, on every surface.",
+  "Statt einer ausgehenden Sorte eine neue Zusammenstellung, zum selben Preis, auf allen Flächen."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">09</span><span class=\"smark__t\">Tanulságok</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">09</span><span class=\"smark__t\">Lessons</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">09</span><span class=\"smark__t\">Erkenntnisse</span>"
+ ],
+ "A demó gyorsabb döntést hoz, mint a specifikáció": [
+  "A demo gets a decision faster than a specification",
+  "Eine Demo bringt schneller eine Entscheidung als eine Spezifikation"
+ ],
+ "Egy kattintható boltról percek alatt születik vélemény. Egy leírásról napok alatt sem.": [
+  "A clickable shop gets an opinion in minutes. A description does not get one in days.",
+  "Zu einem klickbaren Shop gibt es in Minuten eine Meinung. Zu einer Beschreibung nicht einmal in Tagen."
+ ],
+ "Palackár a százalék helyett": [
+  "Bottle price instead of percentage",
+  "Flaschenpreis statt Prozentsatz"
+ ],
+ "A „−29%” számolásra késztet. Az „1 561 Ft/palack” azonnal összevethető azzal, amit a polcon fizetne.": [
+  "“−29%” makes people calculate. “HUF 1,561 per bottle” compares at once with what they would pay on the shelf.",
+  "„−29 %“ bringt die Leute zum Rechnen. „1.561 Forint pro Flasche“ ist sofort vergleichbar mit dem, was man im Regal zahlen würde."
+ ],
+ "Igaz szűkösség": [
+  "True scarcity",
+  "Echte Knappheit"
+ ],
+ "Ha a limit változik, mindenhol változik. Ha a készlet elfogy, a hirdetés leáll.": [
+  "If the limit changes, it changes everywhere. If the stock runs out, the ad stops.",
+  "Ändert sich das Limit, ändert es sich überall. Ist der Bestand aufgebraucht, stoppt die Anzeige."
+ ],
+ "Az elérési kampányt nem a hirdetési felület megtérülési száma méri": [
+  "A reach campaign is not measured by the ad platform’s return figure",
+  "Eine Reichweitenkampagne misst man nicht an der Rendite-Zahl der Werbeplattform"
+ ],
+ "A PIRI Mama-film alig írt jóvá vásárlást, közben a PIRI Mama-bevétel a tavalyi többszörösére nőtt.": [
+  "The PIRI Mama film was credited with hardly any purchases, while PIRI Mama revenue grew to several times last year’s.",
+  "Dem PIRI-Mama-Film wurden kaum Käufe zugeschrieben, während der PIRI-Mama-Umsatz auf ein Mehrfaches des Vorjahres stieg."
+ ],
+ "Egy jó kampány az egész kínálatot húzza": [
+  "A good campaign pulls the whole range",
+  "Eine gute Kampagne zieht das ganze Sortiment mit"
+ ],
+ "A Black Week alatt a kedvezményes csomagok bevétele 40%-kal nőtt, a csomagokon kívüli termékeké (benne a PIRI Mama) több mint a kétszeresére.": [
+  "During Black Week, revenue from the discounted packs rose by 40%, and from the products outside the packs (including PIRI Mama) it more than doubled.",
+  "In der Black Week stieg der Umsatz der rabattierten Pakete um 40 %, der Umsatz der Produkte außerhalb der Pakete (einschließlich PIRI Mama) hat sich mehr als verdoppelt."
+ ],
+ "Élesbe csak az megy, amit kint is lemértünk": [
+  "Only what we have measured live goes live",
+  "Live geht nur, was wir live gemessen haben"
+ ],
+ "Asztalon és telefonon, valódi érintéssel, a vásárló szemével. A „nekem működik” nem mérés.": [
+  "On desktop and phone, with a real touch, through the buyer’s eyes. “It works for me” is not a measurement.",
+  "Am Desktop und auf dem Handy, mit echter Berührung, mit den Augen des Käufers. „Bei mir funktioniert es“ ist keine Messung."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">10</span><span class=\"smark__t\">Eredmény</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">10</span><span class=\"smark__t\">Result</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">10</span><span class=\"smark__t\">Ergebnis</span>"
+ ],
+ "Az új bolt első Black Weekje <span class=\"sig\">62%-kal több bevételt hozott, mint a tavalyi azonos hét.</span>": [
+  "The new shop’s first Black Week <span class=\"sig\">brought in 62% more revenue than the same week last year.</span>",
+  "Die erste Black Week des neuen Shops <span class=\"sig\">brachte 62 % mehr Umsatz als dieselbe Woche im Vorjahr.</span>"
+ ],
+ "<b class=\"metric__v\">+62%</b><span class=\"metric__l\">Bevétel a Black Weeken, a tavalyi azonos héthez képest</span><span class=\"metric__src\">Shoprenter · 2026.11.23–29. és 2025.11.24–30.</span>": [
+  "<b class=\"metric__v\">+62%</b><span class=\"metric__l\">Black Week revenue, compared with the same week last year</span><span class=\"metric__src\">Shoprenter · 23–29 Nov 2026 and 24–30 Nov 2025</span>",
+  "<b class=\"metric__v\">+62%</b><span class=\"metric__l\">Umsatz in der Black Week, verglichen mit derselben Woche im Vorjahr</span><span class=\"metric__src\">Shoprenter · 23.–29.11.2026 und 24.–30.11.2025</span>"
+ ],
+ "<b class=\"metric__v\">+45%</b><span class=\"metric__l\">Rendelés ugyanezen a héten</span><span class=\"metric__src\">Shoprenter · ugyanaz a két hét</span>": [
+  "<b class=\"metric__v\">+45%</b><span class=\"metric__l\">Orders in the same week</span><span class=\"metric__src\">Shoprenter · the same two weeks</span>",
+  "<b class=\"metric__v\">+45%</b><span class=\"metric__l\">Bestellungen in derselben Woche</span><span class=\"metric__src\">Shoprenter · dieselben zwei Wochen</span>"
+ ],
+ "<b class=\"metric__v\">+11,5%</b><span class=\"metric__l\">Átlagos kosárérték</span><span class=\"metric__src\">Shoprenter · ugyanaz a két hét</span>": [
+  "<b class=\"metric__v\">+11,5%</b><span class=\"metric__l\">Average order value</span><span class=\"metric__src\">Shoprenter · the same two weeks</span>",
+  "<b class=\"metric__v\">+11,5%</b><span class=\"metric__l\">Durchschnittlicher Warenkorbwert</span><span class=\"metric__src\">Shoprenter · dieselben zwei Wochen</span>"
+ ],
+ "<b class=\"metric__v\">~15×</b><span class=\"metric__l\">PIRI Mama-bevétel a tavalyi azonos héthez képest</span><span class=\"metric__src\">Shoprenter · ugyanaz a két hét</span>": [
+  "<b class=\"metric__v\">~15×</b><span class=\"metric__l\">PIRI Mama revenue, compared with the same week last year</span><span class=\"metric__src\">Shoprenter · the same two weeks</span>",
+  "<b class=\"metric__v\">~15×</b><span class=\"metric__l\">PIRI-Mama-Umsatz, verglichen mit derselben Woche im Vorjahr</span><span class=\"metric__src\">Shoprenter · dieselben zwei Wochen</span>"
+ ],
+ "<b class=\"metric__v\">5,5×</b><span class=\"metric__l\">Növekményi megtérülés: minden többletként elköltött hirdetési forintra 5,5 forint többletbevétel jutott</span><span class=\"metric__src\">Shoprenter és Meta hirdetéskezelő</span>": [
+  "<b class=\"metric__v\">5,5×</b><span class=\"metric__l\">Incremental return: every extra forint spent on ads brought 5.5 forints of extra revenue</span><span class=\"metric__src\">Shoprenter and Meta Ads Manager</span>",
+  "<b class=\"metric__v\">5,5×</b><span class=\"metric__l\">Inkrementelle Rendite: Jeder zusätzlich in Anzeigen investierte Forint brachte 5,5 Forint Mehrumsatz</span><span class=\"metric__src\">Shoprenter und Meta-Werbeanzeigenmanager</span>"
+ ],
+ "<b class=\"metric__v\">51 / 54</b><span class=\"metric__l\">Termék jóváhagyva a Google Shoppingban</span><span class=\"metric__src\">Google Merchant Center</span>": [
+  "<b class=\"metric__v\">51 / 54</b><span class=\"metric__l\">Products approved in Google Shopping</span><span class=\"metric__src\">Google Merchant Center</span>",
+  "<b class=\"metric__v\">51 / 54</b><span class=\"metric__l\">In Google Shopping freigegebene Produkte</span><span class=\"metric__src\">Google Merchant Center</span>"
+ ],
+ "Egy bolt, ami végre úgy ad el, <span class=\"sig\">ahogy a márka a polcon.</span>": [
+  "A shop that finally sells <span class=\"sig\">the way the brand does on the shelf.</span>",
+  "Ein Shop, der endlich so verkauft, <span class=\"sig\">wie die Marke im Regal.</span>"
+ ],
+ "A Kontyos webshopja ma ugyanazt mondja, mint a palackjai: 100%-os gyümölcsbor, Klárafalváról. A kereső a saját boltot mutatja, a hirdetések a boltból táplálkoznak, a levelek maguk mennek ki. A karácsonyi szezon még tart, a teljes negyedévvel visszatérünk.": [
+  "The Kontyos webshop now says what its bottles say: 100% fruit wine, from Klárafalva. Search shows the brand’s own shop, the ads feed on the shop, and the emails go out by themselves. The Christmas season is still running; we will be back with the full quarter.",
+  "Der Webshop von Kontyos sagt heute dasselbe wie seine Flaschen: 100 % Fruchtwein aus Klárafalva. Die Suche zeigt den eigenen Shop, die Anzeigen speisen sich aus dem Shop, die E-Mails gehen von selbst hinaus. Die Weihnachtssaison läuft noch; mit dem vollständigen Quartal melden wir uns wieder."
+ ],
+ "Az adatok forrása a webshop admin felülete (Shoprenter), valamint a Meta és a Google hirdetési fiókja. Az összevetés a 2026. november 23–29. és a 2025. november 24–30. közötti hétfő–vasárnap hétre vonatkozik; 2025-ben a Black Friday-akció csak csütörtöktől vasárnapig tartott. A bevétel bruttó rendelési érték, nem nyereség. A növekményi megtérülés a bolti bevétel tavalyihoz képesti többlete osztva a Meta-költés tavalyihoz képesti többletével.": [
+  "The data comes from the webshop’s admin (Shoprenter) and from the Meta and Google ad accounts. The comparison covers the Monday-to-Sunday weeks of 23–29 November 2026 and 24–30 November 2025; in 2025 the Black Friday offer ran only from Thursday to Sunday. Revenue is gross order value, not profit. The incremental return is the shop’s revenue increase over last year divided by the increase in Meta spend over last year.",
+  "Die Daten stammen aus dem Admin-Bereich des Webshops (Shoprenter) sowie aus den Werbekonten von Meta und Google. Verglichen werden die Wochen von Montag bis Sonntag vom 23. bis 29. November 2026 und vom 24. bis 30. November 2025; 2025 lief die Black-Friday-Aktion nur von Donnerstag bis Sonntag. Der Umsatz ist der Bruttobestellwert, kein Gewinn. Die inkrementelle Rendite ist der Mehrumsatz des Shops gegenüber dem Vorjahr, geteilt durch die Mehrausgaben für Meta gegenüber dem Vorjahr."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">11</span><span class=\"smark__t\">Hova tovább</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">11</span><span class=\"smark__t\">Where next</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">11</span><span class=\"smark__t\">Wie es weitergeht</span>"
+ ],
+ "<a href=\"keresooptimalizalt-weboldal-keszites.html\"><span><span class=\"related__t\">Keresőoptimalizált weboldal</span><span class=\"related__w\">Előbb a kulcsszavak és a szerkezet, aztán a dizájn.</span></span><span class=\"related__a\">Szolgáltatás</span></a>": [
+  "<a href=\"keresooptimalizalt-weboldal-keszites.html\"><span><span class=\"related__t\">SEO-built website</span><span class=\"related__w\">Keywords and structure first, then the design.</span></span><span class=\"related__a\">Service</span></a>",
+  "<a href=\"keresooptimalizalt-weboldal-keszites.html\"><span><span class=\"related__t\">Suchmaschinenoptimierte Website</span><span class=\"related__w\">Erst Keywords und Struktur, dann das Design.</span></span><span class=\"related__a\">Leistung</span></a>"
+ ],
+ "<a href=\"munka-o2-tanacsado.html\"><span><span class=\"related__t\">O2 Tanácsadó</span><span class=\"related__w\">Egy ígéret, szó szerint.</span></span><span class=\"related__a\">Következő projekt</span></a>": [
+  "<a href=\"munka-o2-tanacsado.html\"><span><span class=\"related__t\">O2 Tanácsadó</span><span class=\"related__w\">One promise, word for word.</span></span><span class=\"related__a\">Next project</span></a>",
+  "<a href=\"munka-o2-tanacsado.html\"><span><span class=\"related__t\">O2 Tanácsadó</span><span class=\"related__w\">Ein Versprechen, Wort für Wort.</span></span><span class=\"related__a\">Nächstes Projekt</span></a>"
+ ],
+ "<a data-transition=\"case-to-work\" href=\"munkaink.html\"><span><span class=\"related__t\">Összes munkánk</span><span class=\"related__w\">Élő oldalak, mindegyikhez esettanulmány.</span></span><span class=\"related__a\">Munkáink</span></a>": [
+  "<a data-transition=\"case-to-work\" href=\"munkaink.html\"><span><span class=\"related__t\">All our work</span><span class=\"related__w\">Live sites, each with a case study.</span></span><span class=\"related__a\">Work</span></a>",
+  "<a data-transition=\"case-to-work\" href=\"munkaink.html\"><span><span class=\"related__t\">Alle Projekte</span><span class=\"related__w\">Live-Seiten, jede mit einer Fallstudie.</span></span><span class=\"related__a\">Projekte</span></a>"
+ ],
+ "Építsük meg a <span class=\"sig\">következő projektet.</span>": [
+  "Let’s build <span class=\"sig\">your next project.</span>",
+  "Bauen wir <span class=\"sig\">Ihr nächstes Projekt.</span>"
+ ],
+ "Írd le röviden, mit árulsz és honnan jönnek ma a vevőid. Egy rövid, ingyenes beszélgetésben megnézzük, mi hozná a legtöbbet.": [
+  "Tell us briefly what you sell and where your customers come from today. In a short, free conversation we will look at what would bring the most.",
+  "Schreiben Sie uns kurz, was Sie verkaufen und woher Ihre Kunden heute kommen. In einem kurzen, kostenlosen Gespräch sehen wir uns an, was am meisten bringen würde."
+ ],
+ "Eredményszámot csak forrással közlünk: ma a Rapidkert és a Kontyos Borház esettanulmányában. A többinél azt írjuk le, amit az élő oldalon te is ellenőrizhetsz.": [
+  "We publish a performance figure only with its source: today, in the Rapidkert and Kontyos Borház case studies. For the rest, we describe what you can check on the live site yourself.",
+  "Ergebniszahlen veröffentlichen wir nur mit Quelle: derzeit in den Fallstudien zu Rapidkert und Kontyos Borház. Bei allen anderen beschreiben wir, was Sie auf der Live-Website selbst überprüfen können."
+ ],
+ "Nyolc projekt, nyolc szerkezet": [
+  "Eight projects, eight structures",
+  "Acht Projekte, acht Strukturen"
+ ],
+ "Kontyos Borház · gyümölcsbor": [
+  "Kontyos Borház · fruit wine",
+  "Kontyos Borház · Fruchtwein"
+ ],
+ "A kontyos.hu karácsonyi nyitóképernyője: sötétzöld alapon arany „Karácsony” felirat, PIRI Mama, Don Cherry és Berry Secco palackkal.": [
+  "The Christmas opening screen of kontyos.hu: gold “Karácsony” (Christmas) lettering on dark green, with PIRI Mama, Don Cherry and Berry Secco bottles.",
+  "Der Weihnachts-Startbildschirm von kontyos.hu: goldener Schriftzug „Karácsony“ (Weihnachten) auf Dunkelgrün, mit Flaschen von PIRI Mama, Don Cherry und Berry Secco."
+ ],
+ "A polcon már ott volt. Most a saját boltjában is.": [
+  "Already on the shelf. Now in its own shop too.",
+  "Im Regal war sie schon. Jetzt auch im eigenen Shop."
+ ],
+ "Új webshop öt hét alatt, két márkaoldal saját domainnel, Google Shopping a nulláról és egy teljes év végi kampánynaptár. Az első Black Week +62% bevételt hozott a tavalyihoz képest.": [
+  "A new webshop in five weeks, two brand pages with their own domains, Google Shopping from zero and a full year-end campaign calendar. The first Black Week brought in 62% more revenue than last year.",
+  "Ein neuer Webshop in fünf Wochen, zwei Markenseiten mit eigenen Domains, Google Shopping bei null beginnend und ein vollständiger Kampagnenkalender zum Jahresende. Die erste Black Week brachte 62 % mehr Umsatz als im Vorjahr."
+ ],
+ "Keresőoptimalizálás és Google Shopping": [
+  "SEO and Google Shopping",
+  "Suchmaschinenoptimierung und Google Shopping"
+ ],
+ "Meta-hirdetések": [
+  "Meta ads",
+  "Meta-Anzeigen"
+ ],
+ "kontyos.hu": [
+  "kontyos.hu",
+  "kontyos.hu"
+ ],
+ "Kontyos Borház — webshop, márkaoldalak, kampányok | Stratos": [
+  "Kontyos Borház — webshop, brand pages, campaigns | Stratos",
+  "Kontyos Borház — Webshop, Markenseiten, Kampagnen | Stratos"
+ ],
+ "+62% bevétel az első Black Weeken: a Kontyos Borház új webshopja, két márkaoldala, Google Shopping és Meta-kampányai.": [
+  "+62% revenue in the first Black Week: Kontyos Borház’s new webshop, two brand pages, Google Shopping and Meta campaigns.",
+  "+62 % Umsatz in der ersten Black Week: der neue Webshop von Kontyos Borház, zwei Markenseiten, Google Shopping und Meta-Kampagnen."
+ ]
+}
