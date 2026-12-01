@@ -100,6 +100,11 @@
    "en": "work-reverb-content.html",
    "de": "projekt-reverb-content.html"
   },
+  "case-kontyos": {
+   "hu": "munka-kontyos.html",
+   "en": "work-kontyos.html",
+   "de": "projekt-kontyos.html"
+  },
   "blog": {
    "hu": "blog.html",
    "en": "blog.html",
@@ -302,6 +307,11 @@
    "en": "/en/work-reverb-content",
    "de": "/de/projekt-reverb-content"
   },
+  "case-kontyos": {
+   "hu": "/munka-kontyos",
+   "en": "/en/work-kontyos",
+   "de": "/de/projekt-kontyos"
+  },
   "blog": {
    "hu": "/blog",
    "en": "/en/blog",
@@ -428,6 +438,7 @@
   "case-honeygarden": "summary",
   "case-o2": "summary",
   "case-reverb": "summary",
+  "case-kontyos": "summary",
   "blog": "full",
   "post-seo": "full",
   "post-arak": "full",
