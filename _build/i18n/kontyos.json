@@ -194,10 +194,6 @@
   "Every change goes into a new theme copy and is measured live before it goes out. If something breaks, the previous version comes back with one click.",
   "Jede Änderung geht in eine neue Theme-Kopie und wird live gemessen, bevor sie veröffentlicht wird. Bei einem Fehler ist die vorige Version mit einem Klick zurück."
  ],
- "Két telefonos képernyő: bal oldalt az Eper termékoldala az alján rögzített „Kosárba” sávval, jobb oldalt a kosárba tétel után felugró mini-kosár az ingyenes szállításig hátralévő összeggel és három ajánlott termékkel.": [
-  "Two phone screens: on the left the Eper product page with the pinned “Add to cart” bar at the bottom, on the right the mini cart that opens after adding, with the amount left to free shipping and three suggested products.",
-  "Zwei Handy-Bildschirme: links die Eper-Produktseite mit der fixierten „In den Warenkorb“-Leiste unten, rechts der Mini-Warenkorb nach dem Hinzufügen, mit dem Restbetrag bis zum kostenlosen Versand und drei Produktvorschlägen."
- ],
  "Telefonon — termékoldal rögzített vásárlósávval és mini-kosárral": [
   "On a phone — product page with a pinned buy bar and the mini cart",
   "Auf dem Handy — Produktseite mit fixierter Kaufleiste und Mini-Warenkorb"
@@ -921,5 +917,9 @@
  "Koktélok — a koktélreceptek és -csomagok a webshopban": [
   "Cocktails — the recipes and cocktail packs in the webshop",
   "Cocktails — Rezepte und Cocktailpakete im Webshop"
+ ],
+ "Két telefonos képernyő: bal oldalt a Don Cherry termékoldala az alján rögzített „Kosárba” sávval, jobb oldalt a kosárba tétel után felugró mini-kosár az ingyenes szállításig hátralévő összeggel és három ajánlott termékkel.": [
+  "Two phone screens: on the left the Don Cherry product page with the pinned “Add to cart” bar at the bottom, on the right the mini cart that opens after adding, with the amount left to free shipping and three suggested products.",
+  "Zwei Handy-Bildschirme: links die Don-Cherry-Produktseite mit der fixierten „In den Warenkorb“-Leiste unten, rechts der Mini-Warenkorb nach dem Hinzufügen, mit dem Restbetrag bis zum kostenlosen Versand und drei Produktvorschlägen."
  ]
 }
