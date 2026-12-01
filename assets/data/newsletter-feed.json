@@ -373,6 +373,18 @@
      "url": "/de/projekt-reverb-content"
     }
    }
+  },
+  {
+   "key": "case-kontyos",
+   "type": "case",
+   "published": null,
+   "langs": {
+    "hu": {
+     "title": "Kontyos Borház — webshop, márkaoldalak, kampányok",
+     "desc": "+62% bevétel az első Black Weeken: a Kontyos Borház új webshopja, két márkaoldala, Google Shopping és Meta-kampányai.",
+     "url": "/munka-kontyos"
+    }
+   }
   }
  ]
 }
