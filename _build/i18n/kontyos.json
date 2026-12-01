@@ -26,10 +26,6 @@
   "<span><b>Sector</b> fruit wine production, online shop</span> <span><b>What we delivered</b> webshop, brand design, brand pages, SEO, Google Shopping, ad management, email marketing, automation</span> <span><b>Duration</b> since September 2026, an ongoing monthly partnership</span> <span><b>Platform</b> Shoprenter, with custom templates</span> <span><b>Live at</b> <a href=\"https://kontyos.hu/\" target=\"_blank\" rel=\"noopener\">kontyos.hu</a></span>",
   "<span><b>Branche</b> Fruchtweinherstellung, Onlineshop</span> <span><b>Unsere Leistung</b> Webshop, Erscheinungsbild, Markenseiten, Suchmaschinenoptimierung, Google Shopping, Anzeigenbetreuung, E-Mail-Marketing, Automatisierung</span> <span><b>Dauer</b> seit September 2026, laufende monatliche Zusammenarbeit</span> <span><b>Plattform</b> Shoprenter, mit eigenen Templates</span> <span><b>Live unter</b> <a href=\"https://kontyos.hu/\" target=\"_blank\" rel=\"noopener\">kontyos.hu</a></span>"
  ],
- "A kontyos.hu karácsonyi nyitóképernyője: sötétzöld alapon arany „Karácsony” felirat, PIRI Mama, Don Cherry és Berry Secco palackkal, alatta a karácsonyi csomagok gombja.": [
-  "The Christmas opening screen of kontyos.hu: gold “Karácsony” (Christmas) lettering on dark green, with PIRI Mama, Don Cherry and Berry Secco bottles and the button to the Christmas gift packs below.",
-  "Der Weihnachts-Startbildschirm von kontyos.hu: goldener Schriftzug „Karácsony“ (Weihnachten) auf Dunkelgrün, mit Flaschen von PIRI Mama, Don Cherry und Berry Secco, darunter der Button zu den Weihnachtspaketen."
- ],
  "Nyitóképernyő — kontyos.hu": [
   "Opening screen — kontyos.hu",
   "Startbildschirm — kontyos.hu"
@@ -117,14 +113,6 @@
  "Amikor a demó végleges lett, oldalról oldalra átépítettük a Shoprenterbe. A fizetés, a szállítás és a vállalatirányítási kapcsolat érintetlen maradt.": [
   "Once the demo was final, we rebuilt it page by page in Shoprenter. Payment, shipping and the ERP connection were left untouched.",
   "Als die Demo final war, haben wir sie Seite für Seite in Shoprenter nachgebaut. Zahlung, Versand und die ERP-Anbindung blieben unangetastet."
- ],
- "Az Eper édes gyümölcsbor termékoldala narancssárga alapon: ízválasztó, egy-, három- és hatpalackos választó, „Kosárba” gomb és az ingyenes szállításig hátralévő összeget jelző csík.": [
-  "The Eper (strawberry) sweet fruit wine product page on an orange background: flavour selector, one-, three- and six-bottle options, an “Add to cart” button and a bar showing what is left to free shipping.",
-  "Die Produktseite des süßen Erdbeer-Fruchtweins (Eper) auf orangem Grund: Geschmacksauswahl, Auswahl für eine, drei oder sechs Flaschen, „In den Warenkorb“-Button und ein Balken, der den Restbetrag bis zum kostenlosen Versand zeigt."
- ],
- "Termékoldal — változatválasztó, palackszám és ingyenes szállítás": [
-  "Product page — variant picker, bottle count and free shipping",
-  "Produktseite — Variantenwahl, Flaschenzahl und kostenloser Versand"
  ],
  "Egy demó, amibe bele lehet szólni": [
   "A demo you can talk back to",
@@ -318,14 +306,6 @@
   "We turned that into a working part of the shop: the same look, but with a real cart, live prices, at the webshop’s own address.",
   "Daraus haben wir einen funktionierenden Teil des Shops gebaut: dieselbe Optik, aber mit echtem Warenkorb und Live-Preisen, unter der Adresse des Webshops."
  ],
- "A PIRI Mama márkaoldal nyitóképernyője: sötét háttéren arany „PIRI Mama forralt bora” felirat, mögötte a palack, körülötte hópelyhek.": [
-  "The opening screen of the PIRI Mama brand page: gold “PIRI Mama forralt bora” (PIRI Mama mulled wine) lettering on a dark background, the bottle behind it and snowflakes around it.",
-  "Der Startbildschirm der PIRI-Mama-Markenseite: goldener Schriftzug „PIRI Mama forralt bora“ (PIRI Mamas Glühwein) auf dunklem Grund, dahinter die Flasche, ringsum Schneeflocken."
- ],
- "PIRI Mama — kontyos.hu/pirimama": [
-  "PIRI Mama — kontyos.hu/pirimama",
-  "PIRI Mama — kontyos.hu/pirimama"
- ],
  "A terv marad, a motor cserélődik": [
   "The design stays, the engine changes",
   "Das Design bleibt, der Motor wechselt"
@@ -389,14 +369,6 @@
  "A pirimama.hu átirányít a kontyos.hu/pirimama oldalra, a doncherry.hu-ra ugyanez a megoldás készült. A hirdetések követőkódjai az átirányítás után is megmaradnak.": [
   "pirimama.hu redirects to kontyos.hu/pirimama, and the same setup was built for doncherry.hu. Ad tracking parameters survive the redirect.",
   "pirimama.hu leitet auf kontyos.hu/pirimama weiter, für doncherry.hu wurde dieselbe Lösung gebaut. Die Tracking-Parameter der Anzeigen bleiben nach der Weiterleitung erhalten."
- ],
- "A Don Cherry-oldal koktélsora türkiz alapon: középen a Don Tonic, két oldalt a Donhattan és a Negroni, alatta a recept és a hozzávalók.": [
-  "The cocktail row of the Don Cherry page on turquoise: the Don Tonic in the middle, the Donhattan and the Negroni on either side, the recipe and ingredients below.",
-  "Die Cocktailreihe der Don-Cherry-Seite auf Türkis: in der Mitte der Don Tonic, links und rechts der Donhattan und der Negroni, darunter Rezept und Zutaten."
- ],
- "Don Cherry — koktélsor a koktélcsomagokkal": [
-  "Don Cherry — the cocktail row with the cocktail packs",
-  "Don Cherry — Cocktailreihe mit den Cocktailpaketen"
  ],
  "<span class=\"smark__n\" aria-hidden=\"true\">05</span><span class=\"smark__t\">Keresés</span>": [
   "<span class=\"smark__n\" aria-hidden=\"true\">05</span><span class=\"smark__t\">Search</span>",
@@ -890,10 +862,6 @@
   "Kontyos Borház · fruit wine",
   "Kontyos Borház · Fruchtwein"
  ],
- "A kontyos.hu karácsonyi nyitóképernyője: sötétzöld alapon arany „Karácsony” felirat, PIRI Mama, Don Cherry és Berry Secco palackkal.": [
-  "The Christmas opening screen of kontyos.hu: gold “Karácsony” (Christmas) lettering on dark green, with PIRI Mama, Don Cherry and Berry Secco bottles.",
-  "Der Weihnachts-Startbildschirm von kontyos.hu: goldener Schriftzug „Karácsony“ (Weihnachten) auf Dunkelgrün, mit Flaschen von PIRI Mama, Don Cherry und Berry Secco."
- ],
  "A polcon már ott volt. Most a saját boltjában is.": [
   "Already on the shelf. Now in its own shop too.",
   "Im Regal war sie schon. Jetzt auch im eigenen Shop."
@@ -921,5 +889,37 @@
  "+62% bevétel az első Black Weeken: a Kontyos Borház új webshopja, két márkaoldala, Google Shopping és Meta-kampányai.": [
   "+62% revenue in the first Black Week: Kontyos Borház’s new webshop, two brand pages, Google Shopping and Meta campaigns.",
   "+62 % Umsatz in der ersten Black Week: der neue Webshop von Kontyos Borház, zwei Markenseiten, Google Shopping und Meta-Kampagnen."
+ ],
+ "A kontyos.hu forralt boros nyitóképernyője: narancssárga alapon sötétkék „Forralt bor” felirat, három PIRI Mama palack, „A tél fűszereivel” felirat és a „PIRI Mama forralt borok” gomb.": [
+  "The mulled-wine opening screen of kontyos.hu: navy “Forralt bor” (mulled wine) lettering on orange, three PIRI Mama bottles, the line “A tél fűszereivel” (with the spices of winter) and the “PIRI Mama forralt borok” button.",
+  "Der Glühwein-Startbildschirm von kontyos.hu: dunkelblauer Schriftzug „Forralt bor“ (Glühwein) auf Orange, drei PIRI-Mama-Flaschen, die Zeile „A tél fűszereivel“ (mit den Gewürzen des Winters) und der Button „PIRI Mama forralt borok“."
+ ],
+ "A kontyos.hu forralt boros nyitóképernyője: narancssárga alapon sötétkék „Forralt bor” felirat és három PIRI Mama palack.": [
+  "The mulled-wine opening screen of kontyos.hu: navy “Forralt bor” (mulled wine) lettering on orange and three PIRI Mama bottles.",
+  "Der Glühwein-Startbildschirm von kontyos.hu: dunkelblauer Schriftzug „Forralt bor“ (Glühwein) auf Orange und drei PIRI-Mama-Flaschen."
+ ],
+ "A Don Cherry édes meggyvermut termékoldala világoskék alapon: változatválasztó, 4 990 Ft-os ár, „Kosárba” gomb, az ingyenes szállításig hátralévő összeget jelző csík és az „Illik mellé” ajánlatok.": [
+  "The Don Cherry sweet cherry vermouth product page on light blue: variant picker, a price of HUF 4,990, an “Add to cart” button, a bar showing what is left to free shipping and the “goes well with” suggestions.",
+  "Die Produktseite des süßen Kirschwermuts Don Cherry auf Hellblau: Variantenwahl, Preis von 4.990 Forint, „In den Warenkorb“-Button, ein Balken mit dem Restbetrag bis zum kostenlosen Versand und die Vorschläge „Passt dazu“."
+ ],
+ "Termékoldal — változatválasztó, ingyenes szállítás és ajánlott termékek": [
+  "Product page — variant picker, free shipping and suggested products",
+  "Produktseite — Variantenwahl, kostenloser Versand und Produktvorschläge"
+ ],
+ "A főoldal adventi vásár-sávja sötétkék alapon: „Találkozzunk az adventi vásárokon!” cím, alatta öt vásár fotóval, dátummal és nyitvatartással.": [
+  "The Advent market strip on the home page, on navy: the heading “Találkozzunk az adventi vásárokon!” (see you at the Advent markets), with five markets below, each with a photo, dates and opening times.",
+  "Der Adventsmarkt-Streifen auf der Startseite, auf Dunkelblau: die Überschrift „Találkozzunk az adventi vásárokon!“ (Wir sehen uns auf den Adventsmärkten), darunter fünf Märkte mit Foto, Terminen und Öffnungszeiten."
+ ],
+ "Adventi vásárok — közös adatból, a webshop főoldalán": [
+  "Advent markets — from shared data, on the webshop’s home page",
+  "Adventsmärkte — aus gemeinsamen Daten, auf der Startseite des Webshops"
+ ],
+ "A webshop Koktélok oldalának nyitóképe: rézszínű bárkellékek, „Gyümölcs a pohár alján, jókedv a tetején” cím, gyümölcsboros és Don Cherry koktélok gombjaival.": [
+  "The opening image of the webshop’s Cocktails page: copper bar tools, the heading “Gyümölcs a pohár alján, jókedv a tetején” (fruit at the bottom of the glass, good spirits on top), with buttons for fruit-wine and Don Cherry cocktails.",
+  "Das Eröffnungsbild der Cocktailseite des Webshops: kupferne Barwerkzeuge, die Überschrift „Gyümölcs a pohár alján, jókedv a tetején“ (Frucht am Glasboden, gute Laune obenauf), mit Buttons für Fruchtwein- und Don-Cherry-Cocktails."
+ ],
+ "Koktélok — a koktélreceptek és -csomagok a webshopban": [
+  "Cocktails — the recipes and cocktail packs in the webshop",
+  "Cocktails — Rezepte und Cocktailpakete im Webshop"
  ]
 }
