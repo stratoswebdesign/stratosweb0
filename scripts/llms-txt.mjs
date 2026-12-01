@@ -55,7 +55,7 @@ const SECTIONS = [
   ['Fő ajánlatok', ['sme', 'seo']],
   ['A cég', ['index', 'about', 'services']],
   ['Szolgáltatások', ['shop', 'ads', 'branding', 'configurator', 'enterprise', 'seo-web']],
-  ['Referenciák', ['work', 'case-rapidkert', 'case-godatafusion', 'case-barbershop', 'case-mentaltrening', 'case-honeygarden', 'case-o2']],
+  ['Referenciák', ['work', 'case-rapidkert', 'case-godatafusion', 'case-barbershop', 'case-mentaltrening', 'case-honeygarden', 'case-o2', 'case-reverb']],
   ['Hol dolgozunk', ['local-hub', 'local-gyor', 'local-budapest', 'local-szeged']],
   ['Kapcsolat', ['contact', 'quote', 'booking']],
   ['Blog', ['blog', 'post-arak', 'post-seo', 'post-seo-alap', 'post-cegprofil',

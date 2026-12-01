@@ -1,0 +1,561 @@
+{
+ "_comment": [
+  "The Reverb Content case study (2026-12-01) and its card on the Work page."
+ ],
+ "<a href=\"index.html\">Főoldal</a> / <a href=\"munkaink.html\" data-transition=\"case-to-work\">Munkáink</a> / <b>Reverb Content</b>": [
+  "<a href=\"index.html\">Home</a> / <a href=\"munkaink.html\" data-transition=\"case-to-work\">Work</a> / <b>Reverb Content</b>",
+  "<a href=\"index.html\">Startseite</a> / <a href=\"munkaink.html\" data-transition=\"case-to-work\">Projekte</a> / <b>Reverb Content</b>"
+ ],
+ "Reverb Content Kft. · videógyártás és kampány": [
+  "Reverb Content Kft. · video production and campaigns",
+  "Reverb Content Kft. · Videoproduktion und Kampagnen"
+ ],
+ "Díszlet helyett <span class=\"sig\">forgatókönyv.</span>": [
+  "A script, <span class=\"sig\">not a stage set.</span>",
+  "Drehbuch statt <span class=\"sig\">Kulisse.</span>"
+ ],
+ "A Reverb Content filmjei nagy márkák kampányaiban futnak, a saját weboldaluk mégis egy megvásárolt sablon díszlete volt. Új pozíciót, új szöveget, kamerára hangolt arculatot és szolgáltatásonként saját, keresőre épített oldalt adtunk nekik.": [
+  "Reverb Content's films run in the campaigns of major brands, yet their own website was the stage set of a bought template. We gave them a new position, new copy, a visual identity tuned to the camera, and a search-built page for every service.",
+  "Die Filme von Reverb Content laufen in Kampagnen großer Marken, die eigene Website war jedoch die Kulisse eines gekauften Templates. Wir haben ihnen eine neue Positionierung, neue Texte, ein auf die Kamera abgestimmtes Erscheinungsbild und für jede Leistung eine eigene, für die Suche gebaute Seite gegeben."
+ ],
+ "<span>Pozicionálás</span><span>Szövegezés</span><span>Webdesign</span><span>Egyedi fejlesztés</span><span>Keresőoptimalizálás</span><span>Interaktív webélmény</span>": [
+  "<span>Positioning</span><span>Copywriting</span><span>Web design</span><span>Custom development</span><span>SEO</span><span>Interactive web experience</span>",
+  "<span>Positionierung</span><span>Texte</span><span>Webdesign</span><span>Individuelle Entwicklung</span><span>Suchmaschinenoptimierung</span><span>Interaktives Weberlebnis</span>"
+ ],
+ "<span><b>Szektor</b> videógyártás, social média, hirdetéskezelés</span> <span><b>Amit készítettünk</b> pozicionálás, szövegezés, weboldal, keresőoptimalizálás</span> <span><b>Nyelv</b> magyar</span> <span><b>Élő cím</b> <a href=\"https://rvbcontent.hu/\" target=\"_blank\" rel=\"noopener\">rvbcontent.hu</a></span>": [
+  "<span><b>Sector</b> video production, social media, ad management</span> <span><b>What we built</b> positioning, copywriting, website, SEO</span> <span><b>Language</b> Hungarian</span> <span><b>Live at</b> <a href=\"https://rvbcontent.hu/\" target=\"_blank\" rel=\"noopener\">rvbcontent.hu</a></span>",
+  "<span><b>Branche</b> Videoproduktion, Social Media, Anzeigenbetreuung</span> <span><b>Unsere Leistung</b> Positionierung, Texte, Website, Suchmaschinenoptimierung</span> <span><b>Sprache</b> Ungarisch</span> <span><b>Live unter</b> <a href=\"https://rvbcontent.hu/\" target=\"_blank\" rel=\"noopener\">rvbcontent.hu</a></span>"
+ ],
+ "Az rvbcontent.hu nyitóképernyője fekete alapon: keresőkeret-sarkok, REC-jel és futó időkód, „Videógyártás, ami a forgatás után is dolgozik.” címsor, mellette a Reverb-promó kis képe és egy mentazöld „Projektindító konzultáció” gomb.": [
+  "The rvbcontent.hu opening screen on black: viewfinder corners, a REC light and a running timecode, the headline “Videógyártás, ami a forgatás után is dolgozik.” (video production that keeps working after the shoot), a small frame of the Reverb promo beside it and a mint-green “Projektindító konzultáció” button.",
+  "Der Startbildschirm von rvbcontent.hu auf Schwarz: Sucherecken, REC-Signal und laufender Timecode, die Überschrift „Videógyártás, ami a forgatás után is dolgozik.“ (Videoproduktion, die auch nach dem Dreh weiterarbeitet), daneben ein kleines Bild des Reverb-Promos und ein mintgrüner Button „Projektindító konzultáció“."
+ ],
+ "Nyitóképernyő · rvbcontent.hu": [
+  "Opening screen · rvbcontent.hu",
+  "Startbildschirm · rvbcontent.hu"
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">01</span><span class=\"smark__t\">Kiinduló helyzet</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">01</span><span class=\"smark__t\">Starting point</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">01</span><span class=\"smark__t\">Ausgangslage</span>"
+ ],
+ "Prémium munkák, <span class=\"sig\">belépő szintű kirakat.</span>": [
+  "Premium work, <span class=\"sig\">an entry-level shop window.</span>",
+  "Premium-Arbeit, <span class=\"sig\">ein Schaufenster der Einstiegsklasse.</span>"
+ ],
+ "A Reverb Content közép- és nagyvállalatoknak gyárt videót, futtat social tartalmat és hirdetést. A weboldaluk ebből semmit nem mutatott: egy megvásárolt WordPress-téma maradványaira épült, és a csapatnak nem volt ideje rendbe tenni. Az első bejárás ezt találta:": [
+  "Reverb Content produces video, runs social content and ads for mid-sized and large companies. Their website showed none of it: it was built on the remains of a bought WordPress theme, and the team had no time to put it right. The first walk-through found this:",
+  "Reverb Content produziert Videos, betreut Social-Media-Inhalte und Anzeigen für mittlere und große Unternehmen. Die Website zeigte davon nichts: Sie stand auf den Resten eines gekauften WordPress-Themes, und dem Team fehlte die Zeit, sie in Ordnung zu bringen. Der erste Rundgang ergab Folgendes:"
+ ],
+ "Demóoldalak a keresőben": [
+  "Demo pages in search",
+  "Demoseiten in der Suche"
+ ],
+ "Kb. 50 indexelhető demó- és helyőrző oldal a sablonból, a keresőben is.": [
+  "About 50 indexable demo and placeholder pages from the template, in search results too.",
+  "Rund 50 indexierbare Demo- und Platzhalterseiten aus dem Template, auch in den Suchergebnissen."
+ ],
+ "Törött linkek": [
+  "Broken links",
+  "Defekte Links"
+ ],
+ "404-re futó linkek már a fejlécben.": [
+  "Links running into a 404 already in the header.",
+  "Links, die schon im Header auf eine 404 führen."
+ ],
+ "Kitalált számok": [
+  "Made-up figures",
+  "Erfundene Zahlen"
+ ],
+ "Kitalált számlálók és oldalanként más-más szolgáltatáslista.": [
+  "Made-up counters and a different list of services on every page.",
+  "Erfundene Zähler und auf jeder Seite eine andere Leistungsliste."
+ ],
+ "Fogyasztói árazás": [
+  "Consumer pricing",
+  "Verbraucherpreise"
+ ],
+ "Fogyasztói árazás és hangnem: egy 200 ezer forintos belépő csomag, miközben a referencialistán országos márkák állnak.": [
+  "Consumer pricing and tone: a 200,000-forint entry package, while the reference list shows national brands.",
+  "Verbraucherpreise und -ton: ein Einstiegspaket für 200.000 Forint, während in der Referenzliste landesweite Marken stehen."
+ ],
+ "A keresőben a helyzet ugyanez volt: 90 nap alatt 92 megjelenés és 22 kattintás, mind márkanévre. Nem márkás keresésre az oldal egyszer sem jelent meg.": [
+  "Search told the same story: 92 impressions and 22 clicks in 90 days, all for the brand name. For non-brand searches the site did not appear once.",
+  "In der Suche dasselbe Bild: 92 Impressionen und 22 Klicks in 90 Tagen, alle auf den Markennamen. Bei Suchen ohne Markennamen erschien die Website kein einziges Mal."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">02</span><span class=\"smark__t\">Pozicionálás és szövegezés</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">02</span><span class=\"smark__t\">Positioning and copywriting</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">02</span><span class=\"smark__t\">Positionierung und Texte</span>"
+ ],
+ "Egy forgatás. <span class=\"sig\">Egy teljes negyedév tartalma.</span>": [
+  "One shoot. <span class=\"sig\">A full quarter of content.</span>",
+  "Ein Dreh. <span class=\"sig\">Ein ganzes Quartal Inhalt.</span>"
+ ],
+ "Az oldal előtt a mondanivalót kellett rendbe tenni. Nem újabb „mindent csinálunk” videós ügynökséget írtunk, hanem videógyártásra épülő tartalomrendszer-partnert: egy forgatásból készül a film, a rövid vágások és a hirdetések, és ugyanaz a csapat futtatja is őket. Ebből lett a fő ígéret, és ehhez igazodik minden oldal szövege.": [
+  "Before the site, the message had to be put right. We did not write yet another “we do everything” video agency, but a content-system partner built on video production: one shoot gives the film, the short cuts and the ads, and the same team runs them too. That became the main promise, and every page's copy follows it.",
+  "Vor der Website musste die Botschaft stimmen. Wir haben keine weitere „Wir machen alles“-Videoagentur geschrieben, sondern einen Content-System-Partner, der auf Videoproduktion aufbaut: Aus einem Dreh entstehen der Film, die kurzen Schnitte und die Anzeigen, und dasselbe Team spielt sie auch aus. Daraus wurde das Hauptversprechen, und jeder Seitentext folgt ihm."
+ ],
+ "Egy állítás, három pillér": [
+  "One claim, three pillars",
+  "Eine Aussage, drei Säulen"
+ ],
+ "Gyártás, formátumok, terjesztés. A főoldaltól az utolsó aloldalig ugyanez a szerkezet, így a látogató bárhol lép be, ugyanazt a céget látja.": [
+  "Production, formats, distribution. The same structure from the homepage to the last subpage, so wherever visitors come in, they see the same company.",
+  "Produktion, Formate, Verbreitung. Von der Startseite bis zur letzten Unterseite dieselbe Struktur, sodass Besucher überall dasselbe Unternehmen sehen, egal wo sie einsteigen."
+ ],
+ "Három beszállító helyett egy csapat": [
+  "One team instead of three suppliers",
+  "Ein Team statt drei Dienstleistern"
+ ],
+ "A szöveg a megrendelő valódi gondjára felel: a gyártó, a social-ügynökség és a hirdetéskezelő külön-külön nem beszél egymással.": [
+  "The copy answers the client's real problem: the producer, the social agency and the ad manager do not talk to each other.",
+  "Der Text beantwortet das echte Problem des Auftraggebers: Produktionsfirma, Social-Agentur und Anzeigenbetreuer sprechen nicht miteinander."
+ ],
+ "Ár, ami szűr": [
+  "A price that filters",
+  "Ein Preis, der filtert"
+ ],
+ "A 200 ezres belépő csomag helyére három konstrukció került: Brand Film 1,5 M Ft-tól, Content System havi 600–900 ezer forintért, Growth Partner havi 1 M Ft-tól plusz médiabüdzsé. Az ár nem rejtőzik, mert aki ennyit nem tud rászánni, annak jobb, ha az oldalon derül ki.": [
+  "Three offers replaced the 200,000-forint entry package: Brand Film from 1.5 M Ft, Content System at 600–900 thousand forints a month, Growth Partner from 1 M Ft a month plus media budget. The price is not hidden, because anyone who cannot spend that much is better off finding out on the site.",
+  "An die Stelle des Einstiegspakets für 200.000 Forint traten drei Angebote: Brand Film ab 1,5 Mio. Ft, Content System für 600–900 Tsd. Forint im Monat, Growth Partner ab 1 Mio. Ft im Monat plus Mediabudget. Der Preis wird nicht versteckt: Wer so viel nicht ausgeben kann, erfährt es besser schon auf der Website."
+ ],
+ "Tegező, közvetlen hang": [
+  "Informal, direct voice",
+  "Ein direkter Ton per Du"
+ ],
+ "Rövid mondatok, kevés jelző. A főoldal szövege szándékosan rövid; a részletet az aloldalak viszik.": [
+  "Short sentences, few adjectives. The homepage copy is short on purpose; the subpages carry the detail.",
+  "Kurze Sätze, wenige Adjektive. Der Text der Startseite ist bewusst kurz; die Details tragen die Unterseiten."
+ ],
+ "„Te / Mi” munkamenet": [
+  "A “You / Us” workflow",
+  "Ein „Du / Wir“-Ablauf"
+ ],
+ "Négy lépés, két sávban: mi a megrendelő dolga, és mi a csapaté. A tanulság a látogatónak: tőle csak döntés kell.": [
+  "Four steps in two lanes: what the client does and what the team does. The lesson for the visitor: all they need to bring is a decision.",
+  "Vier Schritte in zwei Spuren: was der Auftraggeber tut und was das Team tut. Die Botschaft an den Besucher: Von ihm braucht es nur eine Entscheidung."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">03</span><span class=\"smark__t\">Arculat és webélmény</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">03</span><span class=\"smark__t\">Visual identity and web experience</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">03</span><span class=\"smark__t\">Erscheinungsbild und Weberlebnis</span>"
+ ],
+ "Minden elem egy <span class=\"sig\">kamera nyelvén beszél.</span>": [
+  "Every element speaks <span class=\"sig\">the language of a camera.</span>",
+  "Jedes Element spricht <span class=\"sig\">die Sprache einer Kamera.</span>"
+ ],
+ "Egy videós cég oldalán a látogató az első másodpercben eldönti, hogy profikkal van-e dolga. Ezért nem galériát építettünk, hanem a kamera felületét: keresőkeret, időkód, REC-jel, kivágásjelek. Az üzenet mindenhol ugyanaz: itt videósok dolgoznak, akik a forgatás után is gondolkodnak. A megoldás az élő oldalon ellenőrizhető.": [
+  "On a video company's site, visitors decide in the first second whether they are dealing with professionals. So we did not build a gallery but the interface of a camera: viewfinder frame, timecode, REC light, crop marks. The message is the same everywhere: video people work here who keep thinking after the shoot. You can check it on the live site.",
+  "Auf der Website einer Videofirma entscheiden Besucher in der ersten Sekunde, ob sie es mit Profis zu tun haben. Deshalb haben wir keine Galerie gebaut, sondern die Oberfläche einer Kamera: Sucherrahmen, Timecode, REC-Signal, Schnittmarken. Die Botschaft ist überall dieselbe: Hier arbeiten Videoleute, die auch nach dem Dreh weiterdenken. Auf der Live-Website lässt sich das prüfen."
+ ],
+ "A videógyártás-oldal „Négy filmtípus. Mindegyik másra való.” szakasza: balra egy kamerás üzemmódválasztó tárcsa a négy filmtípussal, jobbra keresőkeretben a kiválasztott Termékvideó kártyája izometrikus 3D ikonnal.": [
+  "The “Négy filmtípus. Mindegyik másra való.” (four film types, each for something else) section of the video production page: a camera-style mode dial with the four film types on the left, the selected Product video card with an isometric 3D icon in a viewfinder frame on the right.",
+  "Der Abschnitt „Négy filmtípus. Mindegyik másra való.“ (vier Filmtypen, jeder für etwas anderes) der Videoproduktionsseite: links ein kameraartiges Moduswahlrad mit den vier Filmtypen, rechts im Sucherrahmen die Karte des gewählten Produktvideos mit isometrischem 3D-Icon."
+ ],
+ "Videógyártás-oldal · a „Négy filmtípus” tárcsa": [
+  "Video production page · the “four film types” dial",
+  "Videoproduktionsseite · das Wahlrad „Vier Filmtypen“"
+ ],
+ "Keresőkeret és időkód": [
+  "Viewfinder frame and timecode",
+  "Sucherrahmen und Timecode"
+ ],
+ "A keretsarkok, a REC-jel és a futó időkód az első képernyőn jelzik, hol vagy.": [
+  "The frame corners, the REC light and the running timecode tell you where you are on the very first screen.",
+  "Rahmenecken, REC-Signal und laufender Timecode zeigen schon auf dem ersten Bildschirm, wo man ist."
+ ],
+ "Fekete–menta paletta": [
+  "Black and mint palette",
+  "Palette aus Schwarz und Mint"
+ ],
+ "Mélyfekete alap, egyetlen mentazöld jelszín. Ami menta, arra figyelni kell.": [
+  "A deep black base and a single mint-green signal colour. Whatever is mint deserves attention.",
+  "Ein tiefschwarzer Grund und eine einzige mintgrüne Signalfarbe. Was mint ist, verdient Aufmerksamkeit."
+ ],
+ "Keskeny, magas Big Shoulders Display címsorok, Schibsted Grotesk szövegtest, DM Mono a technikai címkékhez, mint egy kamera kijelzőjén.": [
+  "Narrow, tall Big Shoulders Display headings, Schibsted Grotesk body text and DM Mono for technical labels, like on a camera display.",
+  "Schmale, hohe Überschriften in Big Shoulders Display, Fließtext in Schibsted Grotesk und DM Mono für technische Beschriftungen, wie auf einem Kameradisplay."
+ ],
+ "Promó a nyitóképen": [
+  "A promo on the opening screen",
+  "Promo auf dem Startbildschirm"
+ ],
+ "A 15 másodperces Reverb-promó némítva, ismétlődve fut, csak ha látszik; „Lejátszás hanggal” gombbal.": [
+  "The 15-second Reverb promo plays muted and on a loop, only while it is in view, with a “Lejátszás hanggal” (play with sound) button.",
+  "Das 15-sekündige Reverb-Promo läuft stumm in Schleife und nur, solange es sichtbar ist, mit einem Button „Lejátszás hanggal“ (mit Ton abspielen)."
+ ],
+ "Izometrikus 3D ikonok": [
+  "Isometric 3D icons",
+  "Isometrische 3D-Icons"
+ ],
+ "Mind a nyolc szolgáltatás saját ikont kapott ugyanabban a keresőkeretben: egységes rendszer, mégis felismerhető elemek.": [
+  "All eight services got their own icon in the same viewfinder frame: one consistent system, yet each element recognisable.",
+  "Alle acht Leistungen bekamen ein eigenes Icon im selben Sucherrahmen: ein einheitliches System und doch unverwechselbare Elemente."
+ ],
+ "Mozgás szüneteltetése": [
+  "Pause motion",
+  "Bewegung pausieren"
+ ],
+ "Egy gomb minden futó animációt és videót megállít; csökkentett mozgás beállításnál és JavaScript nélkül az elemek a végső állapotukban látszanak.": [
+  "One button stops every running animation and video; with reduced motion turned on, and without JavaScript, the elements show in their final state.",
+  "Ein Button stoppt alle laufenden Animationen und Videos; bei reduzierter Bewegung und ohne JavaScript erscheinen die Elemente in ihrem Endzustand."
+ ],
+ "Nyolc szolgáltatás, nyolc saját elem": [
+  "Eight services, eight elements of their own",
+  "Acht Leistungen, acht eigene Elemente"
+ ],
+ "Minden szolgáltatásoldal kapott egy interaktív elemet, ami a saját állítását mutatja meg, ahelyett hogy elmondaná.": [
+  "Every service page got an interactive element that shows its own claim instead of telling it.",
+  "Jede Leistungsseite bekam ein interaktives Element, das ihre Aussage zeigt, statt sie zu erzählen."
+ ],
+ "Az imázsfilm-oldal forgatókönyv-eleme: egy jelenet sorai, a céges közhelyek kihúzva, alattuk mentazöld kiemeléssel egyetlen sor marad: „Amiért téged választanak.”": [
+  "The script element of the brand film page: lines of a scene with the corporate clichés struck through, and below them, highlighted in mint, one line remains: “Amiért téged választanak.” (why they choose you).",
+  "Das Drehbuch-Element der Imagefilm-Seite: Zeilen einer Szene, die Unternehmensfloskeln durchgestrichen, darunter bleibt mintgrün hervorgehoben eine Zeile: „Amiért téged választanak.“ (Warum man dich wählt)."
+ ],
+ "Imázsfilm · forgatókönyv": [
+  "Brand film · script",
+  "Imagefilm · Drehbuch"
+ ],
+ "A reklámfilm-oldal: „A reklámfilmet ma görgetés közben nézik.” szöveg mellett egy telefon hírfolyamot görget, időkóddal; a görgetés egy „Nyitókép” jelölésű posztnál áll meg.": [
+  "The commercial page: next to “A reklámfilmet ma görgetés közben nézik.” (commercials are watched while scrolling) a phone scrolls a feed with a timecode; the scroll stops at a post marked “Nyitókép” (opening frame).",
+  "Die Werbefilm-Seite: neben „A reklámfilmet ma görgetés közben nézik.“ (Werbefilme werden heute beim Scrollen gesehen) scrollt ein Smartphone mit Timecode durch einen Feed; das Scrollen stoppt bei einem Beitrag mit der Markierung „Nyitókép“ (Eröffnungsbild)."
+ ],
+ "Reklámfilm · hírfolyam és vágásvonalzó": [
+  "Commercial · feed and cut ruler",
+  "Werbefilm · Feed und Schnittlineal"
+ ],
+ "A termékvideó-oldal forgótányére: egy termékdoboz forog egy fényes korongon, a keret felirata „4:5 Hirdetés”, mellette a három felület – termékoldal, hirdetés, social média – leírása.": [
+  "The turntable of the product video page: a product box turns on a glowing disc, the frame reads “4:5 Hirdetés” (4:5 ad), beside it the three surfaces – product page, ad, social media.",
+  "Der Drehteller der Produktvideo-Seite: Eine Produktbox dreht sich auf einer leuchtenden Scheibe, der Rahmen zeigt „4:5 Hirdetés“ (4:5-Anzeige), daneben die drei Flächen – Produktseite, Anzeige, Social Media."
+ ],
+ "Termékvideó · forgótányér": [
+  "Product video · turntable",
+  "Produktvideo · Drehteller"
+ ],
+ "A toborzó videó oldala: az álláshirdetés közhelyei elmosódnak a háttérben, előtérben élesen a munkahely, a kollégák és egy átlagos nap képkockái, alattuk távolságskálás élességállító.": [
+  "The recruitment video page: the job-ad clichés blur in the background, in front, in sharp focus, frames of the workplace, the colleagues and an ordinary day, with a focus control and distance scale below.",
+  "Die Recruiting-Video-Seite: Die Floskeln der Stellenanzeige verschwimmen im Hintergrund, davor scharf Bilder vom Arbeitsplatz, von den Kollegen und einem gewöhnlichen Tag, darunter ein Fokusregler mit Entfernungsskala."
+ ],
+ "Toborzó videó · élességállítás": [
+  "Recruitment video · focus pull",
+  "Recruiting-Video · Schärfeverlagerung"
+ ],
+ "A social media oldal tartalomnaptára: egy negyedév 13 hete rácsban, „Ha épp jut rá idő” és „Rendszerben” kapcsolóval; rendszerben forgatási napok, Reels-, story- és fotóposztok egyenletes heti ritmusban.": [
+  "The content calendar of the social media page: the 13 weeks of a quarter in a grid with a “Ha épp jut rá idő” (when there's time) and “Rendszerben” (in a system) switch; in the system, shoot days, Reels, story and photo posts follow an even weekly rhythm.",
+  "Der Content-Kalender der Social-Media-Seite: die 13 Wochen eines Quartals im Raster mit einem Schalter „Ha épp jut rá idő“ (wenn gerade Zeit ist) und „Rendszerben“ (im System); im System folgen Drehtage, Reels-, Story- und Fotobeiträge einem gleichmäßigen Wochenrhythmus."
+ ],
+ "Social media · tartalomnaptár": [
+  "Social media · content calendar",
+  "Social Media · Content-Kalender"
+ ],
+ "A hirdetéskezelés-oldal kampányköre: balra „Két csapat” – produkciós cég és hirdetési csapat között ingázó kérések, a kampány áll; jobbra „Egy csapat” – forgatás, hirdetési vágások, teszt, csere zárt körben.": [
+  "The campaign loop of the ad management page: on the left “Két csapat” (two teams) – requests shuttling between a production company and an ad team, the campaign stalled; on the right “Egy csapat” (one team) – shoot, ad cuts, test, swap in a closed loop.",
+  "Der Kampagnenkreislauf der Anzeigenbetreuungs-Seite: links „Két csapat“ (zwei Teams) – Anfragen pendeln zwischen Produktionsfirma und Anzeigenteam, die Kampagne steht; rechts „Egy csapat“ (ein Team) – Dreh, Anzeigenschnitte, Test, Austausch im geschlossenen Kreis."
+ ],
+ "Hirdetéskezelés · kampánykör": [
+  "Ad management · campaign loop",
+  "Anzeigenbetreuung · Kampagnenkreislauf"
+ ],
+ "Videógyártás · üzemmódválasztó tárcsa": [
+  "Video production · mode dial",
+  "Videoproduktion · Moduswahlrad"
+ ],
+ "A négy filmtípus egy csapatnál választás kérdése.": [
+  "With one team, the four film types are a matter of choice.",
+  "Bei einem Team sind die vier Filmtypen eine Frage der Wahl."
+ ],
+ "Görgetésre kihúzódnak a céges közhelyek, csak az „Amiért téged választanak.” marad.": [
+  "On scroll, the corporate clichés are struck through until only “Amiért téged választanak.” (why they choose you) remains.",
+  "Beim Scrollen werden die Unternehmensfloskeln durchgestrichen, bis nur „Amiért téged választanak.“ (Warum man dich wählt) bleibt."
+ ],
+ "A hírfolyam a nyitóképen áll meg; a reklámfilm az első három másodpercen nyer vagy veszt.": [
+  "The feed stops on the opening frame; a commercial wins or loses in its first three seconds.",
+  "Der Feed stoppt beim Eröffnungsbild; ein Werbefilm gewinnt oder verliert in den ersten drei Sekunden."
+ ],
+ "A keret 16:9 → 4:5 → 9:16 arányra vált: egy forgatásból minden felületre jut vágás.": [
+  "The frame switches 16:9 → 4:5 → 9:16: one shoot gives a cut for every surface.",
+  "Der Rahmen wechselt 16:9 → 4:5 → 9:16: Ein Dreh liefert für jede Fläche einen Schnitt."
+ ],
+ "Az élesség a hirdetési közhelyekről a munkahelyre, a kollégákra és egy átlagos napra kerül át.": [
+  "The focus shifts from the job-ad clichés to the workplace, the colleagues and an ordinary day.",
+  "Die Schärfe wandert von den Floskeln der Stellenanzeige zum Arbeitsplatz, zu den Kollegen und zu einem gewöhnlichen Tag."
+ ],
+ "13 hét két állapotban: „ha épp jut rá idő” kontra forgatási napokra épülő heti ritmus.": [
+  "13 weeks in two states: “when there's time” versus a weekly rhythm built on shoot days.",
+  "13 Wochen in zwei Zuständen: „wenn gerade Zeit ist“ gegenüber einem Wochenrhythmus, der auf Drehtagen aufbaut."
+ ],
+ "Két csapat között ingázó üzenetek kontra egy csapat zárt köre: forgatás, vágás, teszt, csere.": [
+  "Messages shuttling between two teams versus one team's closed loop: shoot, cut, test, swap.",
+  "Nachrichten, die zwischen zwei Teams pendeln, gegenüber dem geschlossenen Kreis eines Teams: Dreh, Schnitt, Test, Austausch."
+ ],
+ "Céges fotózás · kontaktlap": [
+  "Corporate photography · contact sheet",
+  "Firmenfotografie · Kontaktbogen"
+ ],
+ "Filmcsík kiválasztó körökkel: a fotó ugyanabban a vizuális világban készül, mint a videó.": [
+  "A film strip with selection circles: the photos are made in the same visual world as the video.",
+  "Ein Filmstreifen mit Auswahlkreisen: Die Fotos entstehen in derselben Bildwelt wie das Video."
+ ],
+ "Minden elem egérrel, billentyűzettel és mobilon is működik; 375 és 390 pixeles szélességen sincs vízszintes görgetés.": [
+  "Every element works with a mouse, a keyboard and on mobile; even at 375 and 390 pixels wide there is no horizontal scrolling.",
+  "Jedes Element funktioniert mit Maus, Tastatur und auf dem Smartphone; auch bei 375 und 390 Pixeln Breite gibt es kein horizontales Scrollen."
+ ],
+ "A céges fotózás oldal kontaktlapja: perforált filmcsík négy kockával – termék, portré, csapat, helyszín –, a kiválasztott kockák körül mentazöld kiválasztó körökkel.": [
+  "The contact sheet of the corporate photography page: a perforated film strip with four frames – product, portrait, team, location – with mint-green selection circles around the chosen frames.",
+  "Der Kontaktbogen der Firmenfotografie-Seite: ein perforierter Filmstreifen mit vier Bildern – Produkt, Porträt, Team, Ort –, die gewählten Bilder mit mintgrünen Auswahlkreisen."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">04</span><span class=\"smark__t\">Keresőoptimalizálás</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">04</span><span class=\"smark__t\">SEO</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">04</span><span class=\"smark__t\">Suchmaschinenoptimierung</span>"
+ ],
+ "Amire nincs oldal, <span class=\"sig\">arra nem lehet rangsorolni.</span>": [
+  "What has no page <span class=\"sig\">cannot rank.</span>",
+  "Wofür es keine Seite gibt, <span class=\"sig\">das kann nicht ranken.</span>"
+ ],
+ "Az új oldal technikailag rendben volt, de a hét szolgáltatás csak egy-egy kártya volt a főoldalon, saját cím nélkül. A keresőnek így nem volt mit rangsorolnia. A megoldás: szolgáltatásonként külön oldal, saját fő kulcsszóval, a keresési szándékhoz írt szöveggel.": [
+  "Technically the new site was sound, but the seven services were only cards on the homepage, without addresses of their own. Search had nothing to rank. The fix: a separate page for every service, with its own main keyword and copy written for the search intent.",
+  "Technisch war die neue Website in Ordnung, doch die sieben Leistungen waren nur Karten auf der Startseite, ohne eigene Adresse. Die Suchmaschine hatte nichts zu ranken. Die Lösung: für jede Leistung eine eigene Seite mit eigenem Hauptkeyword und einem Text, der für die Suchintention geschrieben ist."
+ ],
+ "Szándék, nem volumen": [
+  "Intent, not volume",
+  "Intention statt Volumen"
+ ],
+ "A „videó készítés” típusú fejkifejezések mögött főleg barkácsoló és AI-eszközt kereső szándék áll. Ezeket tudatosan kihagytuk: forgalmat hoznának, ügyfelet nem.": [
+  "Behind head terms like “videó készítés” (making a video) the intent is mostly DIY or looking for an AI tool. We left them out on purpose: they would bring traffic, not clients.",
+  "Hinter Kopfbegriffen wie „videó készítés“ (Video erstellen) steckt meist Do-it-yourself oder die Suche nach einem KI-Tool. Wir haben sie bewusst ausgelassen: Sie brächten Traffic, aber keine Kunden."
+ ],
+ "Egy kulcsszó, egy oldal": [
+  "One keyword, one page",
+  "Ein Keyword, eine Seite"
+ ],
+ "Nincs két oldal ugyanarra a kifejezésre, így az oldalak nem egymással versenyeznek.": [
+  "No two pages target the same phrase, so the pages do not compete with each other.",
+  "Keine zwei Seiten zielen auf denselben Begriff, so konkurrieren die Seiten nicht miteinander."
+ ],
+ "„Mennyibe kerül?” blokk": [
+  "A “How much does it cost?” block",
+  "Ein Block „Was kostet das?“"
+ ],
+ "Szinte minden szolgáltatásra keresnek „árak” változattal. Minden oldalon van őszinte, „-tól” ár: ez egyszerre keresőoptimalizálás és szűrő.": [
+  "Almost every service is searched with a “prices” variant. Every page has an honest “from” price: SEO and a filter at once.",
+  "Fast jede Leistung wird auch mit „Preise“ gesucht. Jede Seite nennt einen ehrlichen „ab“-Preis: Suchmaschinenoptimierung und Filter zugleich."
+ ],
+ "Pillér, aloldal, esettanulmány": [
+  "Pillar, subpage, case study",
+  "Säule, Unterseite, Fallstudie"
+ ],
+ "A videógyártás-pillér alatt négy filmtípus áll háromszintű morzsamenüvel; a menü, a lábléc és a főoldali kártyák mind az aloldalakra visznek.": [
+  "Under the video production pillar sit four film types with a three-level breadcrumb; the menu, the footer and the homepage cards all lead to the subpages.",
+  "Unter der Videoproduktions-Säule stehen vier Filmtypen mit dreistufiger Breadcrumb; Menü, Footer und die Karten der Startseite führen alle zu den Unterseiten."
+ ],
+ "Service, BreadcrumbList, VideoObject és FAQPage, ahol a GYIK-adatot a build az oldalon látható kérdésekből generálja, így a kettő nem csúszhat szét. Ellenőrizve: 0 hiba mind a 16 oldalon.": [
+  "Service, BreadcrumbList, VideoObject and FAQPage, where the build generates the FAQ data from the questions visible on the page, so the two cannot drift apart. Checked: 0 errors on all 16 pages.",
+  "Service, BreadcrumbList, VideoObject und FAQPage, wobei der Build die FAQ-Daten aus den auf der Seite sichtbaren Fragen erzeugt, sodass beides nicht auseinanderlaufen kann. Geprüft: 0 Fehler auf allen 16 Seiten."
+ ],
+ "Régi címek, új oldalak": [
+  "Old addresses, new pages",
+  "Alte Adressen, neue Seiten"
+ ],
+ "A régi WordPress-címek az új oldalakra visznek, a sitemap.xml, a robots.txt és az llms.txt a nyelvi modelleknek is leírja az oldalt.": [
+  "The old WordPress addresses lead to the new pages; sitemap.xml, robots.txt and llms.txt describe the site to language models too.",
+  "Die alten WordPress-Adressen führen auf die neuen Seiten; sitemap.xml, robots.txt und llms.txt beschreiben die Website auch für Sprachmodelle."
+ ],
+ "<b class=\"metric__v\">8 → 16</b><span class=\"metric__l\">Indexelhető oldal a sitemapben</span><span class=\"metric__src\">rvbcontent.hu · sitemap.xml, 2026. november 26.</span>": [
+  "<b class=\"metric__v\">8 → 16</b><span class=\"metric__l\">Indexable pages in the sitemap</span><span class=\"metric__src\">rvbcontent.hu · sitemap.xml, 26 November 2026</span>",
+  "<b class=\"metric__v\">8 → 16</b><span class=\"metric__l\">Indexierbare Seiten in der Sitemap</span><span class=\"metric__src\">rvbcontent.hu · sitemap.xml, 26. November 2026</span>"
+ ],
+ "Oldalanként egy fő kulcsszó": [
+  "One main keyword per page",
+  "Ein Hauptkeyword pro Seite"
+ ],
+ "Céges videó készítés": [
+  "Céges videó készítés",
+  "Céges videó készítés"
+ ],
+ "/videogyartas/ · a pillér": [
+  "/videogyartas/ · the pillar · corporate video production",
+  "/videogyartas/ · die Säule · Unternehmensvideo-Produktion"
+ ],
+ "Imázsfilm készítés": [
+  "Imázsfilm készítés",
+  "Imázsfilm készítés"
+ ],
+ "/videogyartas/imazsfilm/": [
+  "/videogyartas/imazsfilm/ · brand film production",
+  "/videogyartas/imazsfilm/ · Imagefilm-Produktion"
+ ],
+ "Reklámfilm készítés": [
+  "Reklámfilm készítés",
+  "Reklámfilm készítés"
+ ],
+ "/videogyartas/reklamfilm/": [
+  "/videogyartas/reklamfilm/ · commercial production",
+  "/videogyartas/reklamfilm/ · Werbefilm-Produktion"
+ ],
+ "Termékvideó készítés": [
+  "Termékvideó készítés",
+  "Termékvideó készítés"
+ ],
+ "/videogyartas/termekvideo/": [
+  "/videogyartas/termekvideo/ · product video production",
+  "/videogyartas/termekvideo/ · Produktvideo-Produktion"
+ ],
+ "Toborzó videó": [
+  "Toborzó videó",
+  "Toborzó videó"
+ ],
+ "/videogyartas/toborzo-video/": [
+  "/videogyartas/toborzo-video/ · recruitment video",
+  "/videogyartas/toborzo-video/ · Recruiting-Video"
+ ],
+ "Social media tartalomgyártás": [
+  "Social media tartalomgyártás",
+  "Social media tartalomgyártás"
+ ],
+ "/social-media-tartalomgyartas/": [
+  "/social-media-tartalomgyartas/ · social media content production",
+  "/social-media-tartalomgyartas/ · Social-Media-Content-Produktion"
+ ],
+ "Meta, TikTok és Google hirdetéskezelés": [
+  "Meta, TikTok és Google hirdetéskezelés",
+  "Meta, TikTok és Google hirdetéskezelés"
+ ],
+ "/hirdeteskezeles/": [
+  "/hirdeteskezeles/ · Meta, TikTok and Google ad management",
+  "/hirdeteskezeles/ · Meta-, TikTok- und Google-Anzeigenbetreuung"
+ ],
+ "Céges fotózás": [
+  "Céges fotózás",
+  "Céges fotózás"
+ ],
+ "/ceges-fotozas/": [
+  "/ceges-fotozas/ · corporate photography",
+  "/ceges-fotozas/ · Firmenfotografie"
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">05</span><span class=\"smark__t\">Technika és élesítés</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">05</span><span class=\"smark__t\">Technology and launch</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">05</span><span class=\"smark__t\">Technik und Livegang</span>"
+ ],
+ "Gyors, sütimentes, <span class=\"sig\">saját kódból.</span>": [
+  "Fast, cookie-free, <span class=\"sig\">our own code.</span>",
+  "Schnell, ohne Cookies, <span class=\"sig\">aus eigenem Code.</span>"
+ ],
+ "A sablon helyére egyedi, statikus kód került. Nincs bővítmény, amit frissíteni kell, és nincs adatbázis, amit fel lehet törni. Az élesítés 2026. november 17-én volt, a levelezés rekordjaihoz nem nyúltunk, így az zavartalanul működik tovább.": [
+  "Custom static code replaced the template. There is no plugin to update and no database to break into. The launch was on 17 November 2026; we did not touch the mail records, so e-mail kept working without interruption.",
+  "An die Stelle des Templates trat individueller, statischer Code. Es gibt kein Plugin, das aktualisiert werden muss, und keine Datenbank, die man knacken kann. Der Livegang war am 17. November 2026; die Mail-Einträge haben wir nicht angefasst, die E-Mail lief also ohne Unterbrechung weiter."
+ ],
+ "Verziókövetett kód": [
+  "Version-controlled code",
+  "Versionierter Code"
+ ],
+ "Minden változás visszakövethető és visszaállítható; a build saját ellenőrzője minden kiadás előtt végignézi az oldalakat.": [
+  "Every change can be traced and rolled back; the build's own checker goes through the pages before every release.",
+  "Jede Änderung ist nachvollziehbar und lässt sich zurücknehmen; der eigene Prüfer des Builds geht vor jeder Veröffentlichung die Seiten durch."
+ ],
+ "Süti és követőkód nélkül": [
+  "No cookies, no trackers",
+  "Ohne Cookies und Tracker"
+ ],
+ "A betűk és a szkriptek helyben vannak, az oldal futás közben nem tölt be külső forrást. Nincs sütisáv, mert nincs mit elfogadni.": [
+  "Fonts and scripts are hosted locally, and the site loads no external resource at runtime. There is no cookie banner, because there is nothing to accept.",
+  "Schriften und Skripte liegen lokal, die Website lädt zur Laufzeit keine externe Ressource. Es gibt kein Cookie-Banner, weil es nichts zu akzeptieren gibt."
+ ],
+ "Jogilag teljes": [
+  "Legally complete",
+  "Rechtlich vollständig"
+ ],
+ "Impresszum a cégjegyzék adataival, adatkezelési tájékoztató, helyőrző sehol.": [
+  "An imprint with the company register details, a privacy notice, no placeholder anywhere.",
+  "Ein Impressum mit den Handelsregisterdaten, eine Datenschutzerklärung, nirgends ein Platzhalter."
+ ],
+ "Régi linkek, hibaoldal nélkül": [
+  "Old links, no error pages",
+  "Alte Links ohne Fehlerseite"
+ ],
+ "A régi oldal ismert címei az új oldalakra visznek.": [
+  "The known addresses of the old site lead to the new pages.",
+  "Die bekannten Adressen der alten Website führen auf die neuen Seiten."
+ ],
+ "Akadálymentes mozgás": [
+  "Accessible motion",
+  "Barrierearme Bewegung"
+ ],
+ "Billentyűzettel kezelhető interaktív elemek, mozgás szüneteltetése, csökkentett mozgás támogatása.": [
+  "Keyboard-operable interactive elements, a pause for motion, support for reduced motion.",
+  "Per Tastatur bedienbare interaktive Elemente, Bewegung pausierbar, Unterstützung für reduzierte Bewegung."
+ ],
+ "<b class=\"metric__v\">86–99</b><span class=\"metric__l\">Teljesítmény, mobil</span><span class=\"metric__src\">PageSpeed · mért oldalak, 2026. nov. 30.</span>": [
+  "<b class=\"metric__v\">86–99</b><span class=\"metric__l\">Performance, mobile</span><span class=\"metric__src\">PageSpeed · pages measured, 30 Nov 2026</span>",
+  "<b class=\"metric__v\">86–99</b><span class=\"metric__l\">Leistung, mobil</span><span class=\"metric__src\">PageSpeed · gemessene Seiten, 30. Nov. 2026</span>"
+ ],
+ "<b class=\"metric__v\">92–100</b><span class=\"metric__l\">Teljesítmény, asztal</span><span class=\"metric__src\">PageSpeed · mért oldalak, 2026. nov. 30.</span>": [
+  "<b class=\"metric__v\">92–100</b><span class=\"metric__l\">Performance, desktop</span><span class=\"metric__src\">PageSpeed · pages measured, 30 Nov 2026</span>",
+  "<b class=\"metric__v\">92–100</b><span class=\"metric__l\">Leistung, Desktop</span><span class=\"metric__src\">PageSpeed · gemessene Seiten, 30. Nov. 2026</span>"
+ ],
+ "<b class=\"metric__v\">96–100</b><span class=\"metric__l\">Akadálymentesség, mobil és asztal</span><span class=\"metric__src\">PageSpeed · mért oldalak, 2026. nov. 30.</span>": [
+  "<b class=\"metric__v\">96–100</b><span class=\"metric__l\">Accessibility, mobile and desktop</span><span class=\"metric__src\">PageSpeed · pages measured, 30 Nov 2026</span>",
+  "<b class=\"metric__v\">96–100</b><span class=\"metric__l\">Barrierefreiheit, mobil und Desktop</span><span class=\"metric__src\">PageSpeed · gemessene Seiten, 30. Nov. 2026</span>"
+ ],
+ "<b class=\"metric__v\">100</b><span class=\"metric__l\">Bevált módszerek és SEO, mobil és asztal</span><span class=\"metric__src\">PageSpeed · mért oldalak, 2026. nov. 30.</span>": [
+  "<b class=\"metric__v\">100</b><span class=\"metric__l\">Best practices and SEO, mobile and desktop</span><span class=\"metric__src\">PageSpeed · pages measured, 30 Nov 2026</span>",
+  "<b class=\"metric__v\">100</b><span class=\"metric__l\">Empfohlene Vorgehensweisen und SEO, mobil und Desktop</span><span class=\"metric__src\">PageSpeed · gemessene Seiten, 30. Nov. 2026</span>"
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">06</span><span class=\"smark__t\">Ami még nincs itt</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">06</span><span class=\"smark__t\">Not here yet</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">06</span><span class=\"smark__t\">Was noch fehlt</span>"
+ ],
+ "Az új szolgáltatásoldalak 2026. november 26. óta élnek, a keresőnek hetek kellenek a feldolgozásukhoz. Az első mérés december végén, a második január végén lesz, nem márkás megjelenésekre és kattintásokra, oldalanként. Számot akkor teszünk ide, ha megmértük, és a Reverb Content jóváhagyta.": [
+  "The new service pages have been live since 26 November 2026, and search needs weeks to process them. The first measurement is at the end of December, the second at the end of January, for non-brand impressions and clicks, page by page. We will put a figure here once we have measured it and Reverb Content has approved it.",
+  "Die neuen Leistungsseiten sind seit dem 26. November 2026 online, und die Suchmaschine braucht Wochen, um sie zu verarbeiten. Die erste Messung folgt Ende Dezember, die zweite Ende Januar, für Impressionen und Klicks ohne Markennamen, Seite für Seite. Eine Zahl steht hier erst, wenn wir sie gemessen haben und Reverb Content sie freigegeben hat."
+ ],
+ "A Reverb oldalán szereplő esettanulmány-eredmények (például az Olajcserepont social-számai) az ő munkájuk, nem a miénk, ezért itt nem hivatkozunk rájuk.": [
+  "The case study results shown on Reverb's site (for example the Olajcserepont social figures) are their work, not ours, so we do not cite them here.",
+  "Die Ergebnisse der Fallstudien auf der Reverb-Website (etwa die Social-Media-Zahlen von Olajcserepont) sind ihre Arbeit, nicht unsere, deshalb verweisen wir hier nicht darauf."
+ ],
+ "Kevesebb díszlet. Több felvétel.": [
+  "Less stage set. More footage.",
+  "Weniger Kulisse. Mehr Material."
+ ],
+ "Ha a munkád többet ér, mint amit a weboldalad mutat, egy díjmentes igényfelmérő hívásban megnézzük, hol csúszik szét a kettő.": [
+  "If your work is worth more than your website shows, we will look at where the two drift apart in a free discovery call.",
+  "Wenn Ihre Arbeit mehr wert ist, als Ihre Website zeigt, schauen wir uns in einem kostenlosen Erstgespräch an, wo beides auseinanderläuft."
+ ],
+ "Hét projekt, hét szerkezet": [
+  "Seven projects, seven structures",
+  "Sieben Projekte, sieben Strukturen"
+ ],
+ "Reverb Content · videógyártás és kampány": [
+  "Reverb Content · video production and campaigns",
+  "Reverb Content · Videoproduktion und Kampagnen"
+ ],
+ "Az rvbcontent.hu nyitóképernyője fekete alapon: keresőkeret-sarkok, REC-jel és időkód, „Videógyártás, ami a forgatás után is dolgozik.” címsor és egy mentazöld gomb.": [
+  "The rvbcontent.hu opening screen on black: viewfinder corners, a REC light and timecode, the headline “Videógyártás, ami a forgatás után is dolgozik.” (video production that keeps working after the shoot) and a mint-green button.",
+  "Der Startbildschirm von rvbcontent.hu auf Schwarz: Sucherecken, REC-Signal und Timecode, die Überschrift „Videógyártás, ami a forgatás után is dolgozik.“ (Videoproduktion, die auch nach dem Dreh weiterarbeitet) und ein mintgrüner Button."
+ ],
+ "Díszlet helyett forgatókönyv": [
+  "A script, not a stage set",
+  "Drehbuch statt Kulisse"
+ ],
+ "Egy megvásárolt sablon helyett új pozíció, új szöveg, kamerára hangolt arculat, nyolc interaktív szolgáltatásoldal és szolgáltatásonként saját, keresőre épített oldal.": [
+  "Instead of a bought template: a new position, new copy, a visual identity tuned to the camera, eight interactive service pages and a search-built page for every service.",
+  "Statt eines gekauften Templates: eine neue Positionierung, neue Texte, ein auf die Kamera abgestimmtes Erscheinungsbild, acht interaktive Leistungsseiten und für jede Leistung eine eigene, für die Suche gebaute Seite."
+ ],
+ "Pozicionálás és szövegezés": [
+  "Positioning and copywriting",
+  "Positionierung und Texte"
+ ],
+ "Interaktív webélmény": [
+  "Interactive web experience",
+  "Interaktives Weberlebnis"
+ ],
+ "rvbcontent.hu": [
+  "rvbcontent.hu",
+  "rvbcontent.hu"
+ ],
+ "Reverb Content: weboldal egy videós cégnek | Stratos Webdesign": [
+  "Reverb Content: a website for a video company | Stratos Webdesign",
+  "Reverb Content: eine Website für eine Videofirma | Stratos Webdesign"
+ ],
+ "Videógyártó cég új pozíciója, szövegei, kamerára hangolt arculata és szolgáltatásonként saját, keresőre épített oldala. Esettanulmány.": [
+  "A video production company's new position, copy, camera-tuned visual identity and a search-built page for every service. Case study.",
+  "Neue Positionierung, Texte, ein auf die Kamera abgestimmtes Erscheinungsbild und für jede Leistung eine eigene, für die Suche gebaute Seite für eine Videoproduktionsfirma. Fallstudie."
+ ]
+}

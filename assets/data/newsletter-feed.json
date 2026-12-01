@@ -351,6 +351,28 @@
      "url": "/de/projekt-o2-tanacsado"
     }
    }
+  },
+  {
+   "key": "case-reverb",
+   "type": "case",
+   "published": null,
+   "langs": {
+    "hu": {
+     "title": "Reverb Content: weboldal egy videós cégnek | Stratos Webdesign",
+     "desc": "Videógyártó cég új pozíciója, szövegei, kamerára hangolt arculata és szolgáltatásonként saját, keresőre épített oldala. Esettanulmány.",
+     "url": "/munka-reverb-content"
+    },
+    "en": {
+     "title": "Reverb Content: a website for a video company | Stratos Webdesign",
+     "desc": "A video production company's new position, copy, camera-tuned visual identity and a search-built page for every service. Case study.",
+     "url": "/en/work-reverb-content"
+    },
+    "de": {
+     "title": "Reverb Content: eine Website für eine Videofirma | Stratos Webdesign",
+     "desc": "Neue Positionierung, Texte, ein auf die Kamera abgestimmtes Erscheinungsbild und für jede Leistung eine eigene, für die Suche gebaute Seite für eine Videoproduktionsfirma. Fallstudie.",
+     "url": "/de/projekt-reverb-content"
+    }
+   }
   }
  ]
 }

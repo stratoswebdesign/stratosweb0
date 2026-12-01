@@ -95,6 +95,11 @@
    "en": "work-o2-tanacsado.html",
    "de": "projekt-o2-tanacsado.html"
   },
+  "case-reverb": {
+   "hu": "munka-reverb-content.html",
+   "en": "work-reverb-content.html",
+   "de": "projekt-reverb-content.html"
+  },
   "blog": {
    "hu": "blog.html",
    "en": "blog.html",
@@ -292,6 +297,11 @@
    "en": "/en/work-o2-tanacsado",
    "de": "/de/projekt-o2-tanacsado"
   },
+  "case-reverb": {
+   "hu": "/munka-reverb-content",
+   "en": "/en/work-reverb-content",
+   "de": "/de/projekt-reverb-content"
+  },
   "blog": {
    "hu": "/blog",
    "en": "/en/blog",
@@ -417,6 +427,7 @@
   "case-godatafusion": "full",
   "case-honeygarden": "summary",
   "case-o2": "summary",
+  "case-reverb": "summary",
   "blog": "full",
   "post-seo": "full",
   "post-arak": "full",

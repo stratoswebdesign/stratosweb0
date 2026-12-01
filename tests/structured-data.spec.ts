@@ -448,5 +448,6 @@ test('the breadcrumb trail matches the one the page renders', () => {
   // 105 on 2026-10-23: the 3D page, and the questionnaire, which now renders
   // „Főoldal / Ajánlatkérés” (copy pack, G3) — every route but the homepage.
   // 104 on 2026-10-24: the Pest vármegye page went (second copy pack).
-  expect(withTrail, 'every route but the homepage renders a trail').toBe(104);
+  // 107 on 2026-12-01: the Reverb Content case study, in three languages.
+  expect(withTrail, 'every route but the homepage renders a trail').toBe(107);
 });
