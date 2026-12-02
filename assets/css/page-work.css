@@ -1,19 +1,27 @@
 /* ==========================================================================
    /munkaink — the work index (brief §31).
 
-   Three flagships, each the width of the page: one large picture in its own
-   project world, then one idea, one proof where the project has published one,
-   one paragraph. Below them the archive, smaller and quieter. The strongest
-   work sells the company; the chrome stays out of its way.
+   Owner, 2026-12-02: every case is the same card, two side by side — two
+   columns of four, in the owner's order, read row by row (no full-width
+   flagships, no smaller archive below them). One picture in its project
+   world, then one idea, one paragraph. A card's link sits on its foot, so
+   the two cards of a row end on one line however long their copy. One
+   column on a phone.
    ========================================================================== */
-.flags { display: grid; gap: clamp(4rem, 9vw, 8rem); }
-.flag { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); color: inherit; }
+.flags {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3.5rem, 6vw, 5.5rem) clamp(1.5rem, 3vw, 3rem);
+}
+.flag { display: flex; flex-direction: column; gap: clamp(1.25rem, 2vw, 1.75rem); color: inherit; }
+/* The screens are 16:10 captures, shown whole: a taller or wider crop would
+   cut through the client's own headline. */
 .flag__media {
   position: relative;
   display: block;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--r-xl);
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-lg);
   background: var(--c-dark);
   box-shadow: inset 0 0 0 1px rgba(20, 20, 19, 0.06);
 }
@@ -25,48 +33,21 @@
   transition: transform 1200ms var(--ease-out);
 }
 .flag:hover .flag__media img { transform: scale(1.015); }
-.flag__text {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
-  gap: clamp(1.25rem, 3vw, 3rem);
-  align-items: start;
-}
-.flag__text:not(:has(.flag__proof)) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.flag__text { flex: 1; display: flex; flex-direction: column; gap: 0.9rem; }
 .flag__head h3 {
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
   font-family: var(--font-display);
-  font-size: var(--t-title);
+  font-size: clamp(1.25rem, 0.95rem + 1vw, 1.875rem);
   font-weight: 400;
   letter-spacing: 0.01em;
-  line-height: 1.1;
+  line-height: 1.12;
   text-wrap: balance;
   text-transform: uppercase;
 }
-.flag__v {
-  display: block;
-  font-family: var(--font-body);
-  font-size: var(--t-title);
-  font-weight: var(--w-title);
-  letter-spacing: -0.03em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums lining-nums;
+.flag__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.flag__body p { color: var(--c-ink-2); max-width: 52ch; }
+.flag__body .case__meta { align-self: stretch; margin-top: 1rem; }
+.flag__go { margin-top: auto; padding-top: 1.2rem; }
+@media (max-width: 760px) {
+  .flags { grid-template-columns: minmax(0, 1fr); }
 }
-.flag__c { display: block; margin-top: 0.4rem; max-width: 22ch; font-size: var(--t-small); color: var(--c-ink-2); }
-.flag__body p { color: var(--c-ink-2); max-width: 48ch; }
-.flag__body .case__meta { margin-top: 1rem; }
-@media (max-width: 900px) {
-  .flag__text, .flag__text:not(:has(.flag__proof)) { grid-template-columns: 1fr; }
-  /* The screens are 16:10 captures; a taller crop on a phone would cut
-     through the client's own headline, so they are shown whole. */
-  .flag__media { border-radius: var(--r-lg); aspect-ratio: 16 / 10; }
-}
-
-.flags__more { margin-top: clamp(4rem, 9vw, 7rem); padding-top: var(--sp-4); border-top: 1px solid var(--c-line); }
-.archive { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--sp-6); margin-top: var(--sp-5); }
-.arch { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--sp-5); align-items: center; color: inherit; }
-.arch__media { display: block; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--r-md); background: var(--c-bg-recess); }
-.arch__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
-.arch:hover .arch__media img { transform: scale(1.02); }
-.arch h3 { margin: 0.4rem 0 0.5rem; font-family: var(--font-display); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 400; letter-spacing: 0.025em; line-height: 1.2; text-transform: uppercase; }
-.arch p { font-size: var(--t-small); color: var(--c-ink-2); }
-@media (max-width: 560px) { .arch { grid-template-columns: 1fr; } }
