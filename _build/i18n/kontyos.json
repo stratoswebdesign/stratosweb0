@@ -14,10 +14,6 @@
   "Already on the shelf. <span class=\"sig\">Now in its own shop too.</span>",
   "Im Regal war sie schon. <span class=\"sig\">Jetzt auch im eigenen Shop.</span>"
  ],
- "A Kontyos gyümölcsborai ott vannak a Lidl, a Spar és az Ecofamily polcán, télen pedig hét adventi vásárban. A saját webshop viszont lemaradt: kevés rendelés, régi szerkezet, a Google-ben szinte csak a márkanévre jött forgalom. Három hónap alatt új webshopot építettünk, két márkaoldalt kötöttünk be saját domainnel, és elindítottunk egy teljes év végi kampánynaptárt keresésben, hirdetésben és hírlevélben.": [
-  "Kontyos fruit wines sit on the shelves of Lidl, Spar and Ecofamily, and in winter at seven Advent markets. Its own webshop had fallen behind: few orders, an old structure, and almost all Google traffic came from the brand name. In three months we built a new webshop, connected two brand pages with their own domains, and launched a full year-end campaign calendar across search, ads and email.",
-  "Die Fruchtweine von Kontyos stehen bei Lidl, Spar und Ecofamily im Regal, im Winter zusätzlich auf sieben Adventsmärkten. Der eigene Webshop hinkte hinterher: wenige Bestellungen, eine veraltete Struktur, und Besucher aus Google kamen fast nur über den Markennamen. In drei Monaten haben wir einen neuen Webshop gebaut, zwei Markenseiten mit eigenen Domains angebunden und einen vollständigen Kampagnenkalender zum Jahresende gestartet: in der Suche, in Anzeigen und im Newsletter."
- ],
  "<span>Webshop</span><span>Arculat</span><span>Keresőoptimalizálás</span><span>Google Shopping</span><span>Meta-hirdetések</span><span>E-mail marketing</span><span>Automatizálás</span>": [
   "<span>Webshop</span><span>Brand design</span><span>SEO</span><span>Google Shopping</span><span>Meta ads</span><span>Email marketing</span><span>Automation</span>",
   "<span>Webshop</span><span>Erscheinungsbild</span><span>Suchmaschinenoptimierung</span><span>Google Shopping</span><span>Meta-Anzeigen</span><span>E-Mail-Marketing</span><span>Automatisierung</span>"
@@ -862,10 +858,6 @@
   "Already on the shelf. Now in its own shop too.",
   "Im Regal war sie schon. Jetzt auch im eigenen Shop."
  ],
- "Új webshop öt hét alatt, két márkaoldal saját domainnel, Google Shopping a nulláról és egy teljes év végi kampánynaptár. Az első Black Week +62% bevételt hozott a tavalyihoz képest.": [
-  "A new webshop in five weeks, two brand pages with their own domains, Google Shopping from zero and a full year-end campaign calendar. The first Black Week brought in 62% more revenue than last year.",
-  "Ein neuer Webshop in fünf Wochen, zwei Markenseiten mit eigenen Domains, Google Shopping bei null beginnend und ein vollständiger Kampagnenkalender zum Jahresende. Die erste Black Week brachte 62 % mehr Umsatz als im Vorjahr."
- ],
  "Keresőoptimalizálás és Google Shopping": [
   "SEO and Google Shopping",
   "Suchmaschinenoptimierung und Google Shopping"
@@ -921,5 +913,13 @@
  "Két telefonos képernyő: bal oldalt a Don Cherry termékoldala az alján rögzített „Kosárba” sávval, jobb oldalt a kosárba tétel után felugró mini-kosár az ingyenes szállításig hátralévő összeggel és három ajánlott termékkel.": [
   "Two phone screens: on the left the Don Cherry product page with the pinned “Add to cart” bar at the bottom, on the right the mini cart that opens after adding, with the amount left to free shipping and three suggested products.",
   "Zwei Handy-Bildschirme: links die Don-Cherry-Produktseite mit der fixierten „In den Warenkorb“-Leiste unten, rechts der Mini-Warenkorb nach dem Hinzufügen, mit dem Restbetrag bis zum kostenlosen Versand und drei Produktvorschlägen."
+ ],
+ "A Kontyos gyümölcsborai ott vannak a Lidl, a Spar és az Ecofamily polcán, télen pedig hét adventi vásárban. A saját webshop viszont lemaradt: kevés rendelés, régi szerkezet, a Google-ben szinte csak a márkanévre jött forgalom. Egy hét alatt felépítettük az új webshopot, aztán két márkaoldalt kötöttünk be saját domainnel, és elindítottunk egy teljes év végi kampánynaptárt keresésben, hirdetésben és hírlevélben.": [
+  "Kontyos fruit wines sit on the shelves of Lidl, Spar and Ecofamily, and in winter at seven Advent markets. Its own webshop had fallen behind: few orders, an old structure, and almost all Google traffic came from the brand name. We built the new webshop in one week, then connected two brand pages with their own domains and launched a full year-end campaign calendar across search, ads and email.",
+  "Die Fruchtweine von Kontyos stehen bei Lidl, Spar und Ecofamily im Regal, im Winter zusätzlich auf sieben Adventsmärkten. Der eigene Webshop hinkte hinterher: wenige Bestellungen, eine veraltete Struktur, und Besucher aus Google kamen fast nur über den Markennamen. In einer Woche haben wir den neuen Webshop gebaut, danach zwei Markenseiten mit eigenen Domains angebunden und einen vollständigen Kampagnenkalender zum Jahresende gestartet: in der Suche, in Anzeigen und im Newsletter."
+ ],
+ "Új webshop egy hét alatt, két márkaoldal saját domainnel, Google Shopping a nulláról és egy teljes év végi kampánynaptár. Az első Black Week +62% bevételt hozott a tavalyihoz képest.": [
+  "A new webshop in one week, two brand pages with their own domains, Google Shopping from zero and a full year-end campaign calendar. The first Black Week brought in 62% more revenue than last year.",
+  "Ein neuer Webshop in einer Woche, zwei Markenseiten mit eigenen Domains, Google Shopping bei null beginnend und ein vollständiger Kampagnenkalender zum Jahresende. Die erste Black Week brachte 62 % mehr Umsatz als im Vorjahr."
  ]
 }
