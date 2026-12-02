@@ -1839,6 +1839,26 @@ def image_size(src):
     return size
 
 
+# ------------------------------------------------------------- blog covers
+# A blog cover carries its post's title in the picture (scripts/blog-covers.py,
+# owner 2026-12-01), so each language has its own file: blog-<post>-hu.jpg,
+# -en.jpg, -de.jpg. The fragments name the Hungarian one; an English or German
+# page — its body and its share image — gets its own, when the file exists,
+# before the srcset is stamped from the path.
+COVER_RE = re.compile(r"(assets/img/blog-[a-z0-9-]+)-hu\.jpg")
+
+
+def localize_covers(text, lang):
+    if lang == "hu" or not text:
+        return text
+
+    def swap(m):
+        own = f"{m.group(1)}-{lang}.jpg"
+        return own if (ROOT / own).exists() else m.group(0)
+
+    return COVER_RE.sub(swap, text)
+
+
 def stamp_images(html):
     def stamp(m):
         attrs = m.group(1)
@@ -2847,8 +2867,13 @@ def main():
                 body = body.replace("<!--legal-note-->",
                                     note % cross(lang, "hu", key) if note else "")
 
+            body = localize_covers(body, lang)
+            page_meta = meta
+            if lang != "hu" and meta.get("og_image"):
+                page_meta = dict(meta, og_image=localize_covers(meta["og_image"], lang))
+
             show_footer = meta.get("footer", "yes").lower() not in ("no", "false", "0")
-            html = render_v2(lang, key, title, desc, meta, body, table, js,
+            html = render_v2(lang, key, title, desc, page_meta, body, table, js,
                              footer=show_footer)
             html, script = externalise_js(html, key, lang, "/")
             html = stamp_srcset(stamp_images(html))
