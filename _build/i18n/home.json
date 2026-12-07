@@ -99,11 +99,11 @@
   "Rapidkert's interactive 3D landscaping website by Stratos Webdesign, its home page scrolled from top to bottom: the three-dimensional cross-section of the garden and the ground, the gardens built, the services and the quote request.",
   "Die interaktive 3D-Website von Rapidkert Gartenbau, umgesetzt von Stratos Webdesign, die Startseite von oben bis unten gescrollt: der räumliche Querschnitt durch Garten und Boden, die gebauten Gärten, die Leistungen und die Angebotsanfrage."
  ],
- "Weboldal készítés és 3D weboldalak | Stratos Webdesign": [
+ "Weboldal készítés egyedi kódból, 3D weboldalak | Stratos": [
   "Web design and 3D websites | Stratos Webdesign",
   "Webdesign und 3D-Websites | Stratos Webdesign"
  ],
- "Egyedi kódból épített weboldalak, 3D weboldalak és termékkonfigurátorok, keresőoptimalizálás és hirdetés egy kézben, az egész országban.": [
+ "Egy kertépítő cég oldala kb. 110 millió Ft ajánlatkérést hozott keresésből. Egyedi kódból épített weboldal, 3D és SEO egy csapattól. Kérj ajánlatot.": [
   "Websites built in custom code, 3D websites and product configurators, SEO and advertising from one team, across Hungary.",
   "Websites aus individuellem Code, 3D-Websites und Produktkonfiguratoren, Suchmaschinenoptimierung und Werbung aus einer Hand, in ganz Ungarn."
  ],
@@ -1040,5 +1040,9 @@
  "becsült érték, a 2026. július és október között beérkezett ajánlatkérések alapján": [
   "estimated value, based on the quote requests received between July and October 2026",
   "geschätzter Wert, auf Basis der zwischen Juli und Oktober 2026 eingegangenen Angebotsanfragen"
+ ],
+ "<a href=\"weboldal-keszites-gyor.html\">Weboldal készítés Győrben</a>": [
+  "<a href=\"weboldal-keszites-gyor.html\">Website design in Győr</a>",
+  "<a href=\"weboldal-keszites-gyor.html\">Website-Erstellung in Győr</a>"
  ]
 }

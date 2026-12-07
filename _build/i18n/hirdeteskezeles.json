@@ -132,11 +132,11 @@
   "A person in headphones working on a laptop on a dark terrace.",
   "Eine Person mit Kopfhörern arbeitet auf einer dunklen Terrasse am Laptop."
  ],
- "Google Ads és Meta hirdetéskezelés | Stratos Webdesign": [
+ "Hirdetéskezelés: Google Ads és Meta, saját fiókban | Stratos": [
   "Google Ads and Meta ads management | Stratos Webdesign",
   "Google-Ads- und Meta-Werbebetreuung | Stratos Webdesign"
  ],
- "Google Keresés, Shopping, Performance Max, Facebook és Instagram hirdetések a saját fiókodban, méréssel és érthető havi riporttal. Kérj ajánlatot.": [
+ "Egy ügyfelünknél 201 ezer Ft Google Ads költés kb. 9 millió Ft értéket hozott. Google és Meta hirdetéskezelés a saját fiókodban. Kérj ajánlatot.": [
   "Google Search, Shopping, Performance Max, Facebook and Instagram ads in your own account, with measurement and a clear monthly report. Request a quote.",
   "Google-Suche, Shopping, Performance Max, Facebook- und Instagram-Anzeigen in Ihrem eigenen Konto, mit Messung und verständlichem Monatsreport. Fordern Sie ein Angebot an."
  ],
@@ -188,9 +188,9 @@
   "The question is where your clients are. For many businesses, the two together bring the best results.",
   "Die Frage ist, wo Ihre Kunden sind. Vielen Unternehmen bringen beide zusammen das beste Ergebnis."
  ],
- "Google: amikor már keresnek": [
-  "Google: when they are already searching",
-  "Google: wenn schon gesucht wird"
+ "Google keresőhirdetés: amikor már keresnek": [
+  "Google search ads: when they are already searching",
+  "Google-Suchanzeigen: wenn schon gesucht wird"
  ],
  "Aki beírja, hogy „vízszerelő Kecskemét”, az venni akar. Itt ott kell lenni abban a pillanatban, amikor dönt.": [
   "Anyone who types in “plumber Kecskemét” wants to buy. Here you have to be there at the moment they decide.",
@@ -208,9 +208,9 @@
   "For <a class=\"tlink\" href=\"webshop-keszites.html\">online shops</a>: Google Shopping and Performance Max, with a product feed",
   "Für <a class=\"tlink\" href=\"webshop-keszites.html\">Onlineshops</a>: Google Shopping und Performance Max, mit Produktfeed"
  ],
- "Facebook és Instagram: amikor még nem keresnek": [
-  "Facebook and Instagram: when they aren't searching yet",
-  "Facebook und Instagram: wenn noch nicht gesucht wird"
+ "Facebook-hirdetéskezelés: amikor még nem keresnek": [
+  "Facebook ads management: when they aren't searching yet",
+  "Facebook-Werbebetreuung: wenn noch nicht gesucht wird"
  ],
  "Itt te szólítod meg a felhasználót a hírfolyamban, jó ajánlattal és látványos képpel, videóval. Előbb a figyelmet kell megszerezni, utána jön az érdeklődés.": [
   "Here you approach people in their feed, with a good offer and a striking image or video. First you have to win their attention; interest comes after that.",
@@ -552,5 +552,21 @@
  "A <a class=\"tlink\" href=\"munka-rapidkert.html\">Rapidkert</a> kertépítő és öntözéstechnikai cég Google Ads-kampányait is mi kezeltük. 2025 decembere és 2026 áprilisa között nagyjából 201 ezer forint hirdetési költés mintegy 9 millió forint értéket hozott, az ügyfél visszaigazolása szerint. A 9 millió nem nyereség: a kivitelezés költségét is tartalmazza.": [
   "We also ran the Google Ads campaigns for <a class=\"tlink\" href=\"munka-rapidkert.html\">Rapidkert</a>, a landscaping and irrigation company. Between December 2025 and April 2026, roughly 201 thousand HUF in ad spend brought in around 9 million HUF in value, as confirmed by the client. The 9 million is not profit: it includes the cost of carrying out the work.",
   "Auch die Google-Ads-Kampagnen von <a class=\"tlink\" href=\"munka-rapidkert.html\">Rapidkert</a>, einem Unternehmen für Gartenbau und Bewässerungstechnik, haben wir betreut. Zwischen Dezember 2025 und April 2026 brachten rund 201 Tausend HUF Werbeausgaben laut Bestätigung des Kunden etwa 9 Millionen HUF an Wert. Die 9 Millionen sind kein Gewinn: Sie enthalten auch die Kosten der Ausführung."
+ ],
+ "Mekkora hirdetési kerettel érdemes indulni?": [
+  "How big an ad budget should I start with?",
+  "Mit welchem Werbebudget sollte man starten?"
+ ],
+ "Kkv-knál a keret jellemzően havi 80–150 ezer forinttal indul. Ennél kisebb keretből nehéz elég adatot gyűjteni ahhoz, hogy kiderüljön, mi működik.": [
+  "For small businesses the budget typically starts at HUF 80–150 thousand a month. With less, it is hard to collect enough data to see what works.",
+  "Bei KMU beginnt das Budget meist bei 80–150 Tausend HUF im Monat. Mit weniger lassen sich kaum genug Daten sammeln, um zu sehen, was funktioniert."
+ ],
+ "Google-hirdetés vagy Facebook-hirdetés kell nekem?": [
+  "Do I need Google ads or Facebook ads?",
+  "Brauche ich Google- oder Facebook-Anzeigen?"
+ ],
+ "Ha a vevőd már keres, a Google keresőhirdetés. Ha még nem tudja, hogy szüksége van rád, a Facebook és az Instagram. A <a class=\"tlink\" href=\"blog-google-vagy-facebook.html\">kettő összehasonlítását</a> külön cikkben írtuk meg.": [
+  "If your customer is already searching, Google search ads. If they don't yet know they need you, Facebook and Instagram. We compared <a class=\"tlink\" href=\"blog-google-vagy-facebook.html\">the two</a> in a separate article.",
+  "Wenn Ihr Kunde schon sucht, Google-Suchanzeigen. Wenn er noch nicht weiß, dass er Sie braucht, Facebook und Instagram. Den <a class=\"tlink\" href=\"blog-google-vagy-facebook.html\">Vergleich der beiden</a> finden Sie in einem eigenen Artikel."
  ]
 }

@@ -250,3 +250,30 @@ elrendezés       320–3840 px, három nyelv: nincs törött szó, nincs vízsz
 
 `seo-audit-before.md` és `seo-audit-after.md` a két pillanatkép; a `before` a
 `8392683` commitból készült, azonos módszerrel, hogy a diff valódi legyen.
+
+---
+
+# SEO-változások — 2026-12-08 (kattintási arány)
+
+GSC 2026-11-09 → 12-06: több megjelenés, jobb átlagpozíció, kevesebb kattintás.
+Ág: `seo/ctr-2026-12`.
+
+**A diagnózis, ami a tervet megfordította.** „weboldal készítés győr”-re a
+stratosweb.hu az első ~100 organikus találatban nincs benne (Chrome, 2026-12-07).
+A főoldal 4,1-es GSC-pozíciója a Cégprofil kártyájából jön (a profil a főoldalra
+linkel), nem organikus helyezés. Ezért a főoldal title-je NEM kapott Győrt: azt a
+kártya nem is mutatja, és a `seo-ownership` szerint a „weboldal készítés győr” a
+/weboldal-keszites-gyor oldalé.
+
+- **Meta (5 oldal):** új title + description a főoldalon, a győri, a SEO-, a
+  hirdetés- és a keresőoptimalizált-weboldal oldalon. Az EN/DE meta változatlan
+  (a fordítási kulcsok átnevezve, az értékek maradtak).
+- **Belső linkek a győri oldalra:** főoldal („Weboldal készítés Győrben”), /kkv
+  GYIK, /hol-dolgozunk lead, /munka-rapidkert, /blog-google-cegprofil. EN/DE-ben
+  a link nem kerül ki (a győri oldal csak magyar).
+- **/keresooptimalizalas:** „havidíjas SEO” a látható H2-ben, új összehasonlító
+  szakasz (havidíjas SEO / egyszeri javítás / hirdetés), két új GYIK. Ár nincs
+  (az ügyfél döntése). A szakaszok sávszíne újra váltakozik (a GYIK pale lett).
+- **/hirdeteskezeles:** „Google keresőhirdetés” és „Facebook-hirdetéskezelés” a
+  csatorna-H3-akban, két új GYIK (keret, Google vagy Facebook → blogcikk link).
+- Ellenőrzés: `seo-ownership --check` tiszta, `seo-audit --check` 0 hiba.

@@ -171,11 +171,11 @@
   "If your site needs rebuilding too, a <a class=\"tlink\" href=\"keresooptimalizalt-weboldal-keszites.html\">search-optimised website</a> is built as a one-off project, with SEO already in its first version.",
   "Wenn auch Ihre Website neu gebaut werden muss, entsteht eine <a class=\"tlink\" href=\"keresooptimalizalt-weboldal-keszites.html\">suchmaschinenoptimierte Website</a> als einmaliges Projekt, mit SEO bereits in der ersten Version."
  ],
- "Havidíjas keresőoptimalizálás (SEO) | Stratos Webdesign": [
+ "Havidíjas keresőoptimalizálás (SEO) havi riporttal | Stratos": [
   "Monthly SEO services | Stratos Webdesign",
   "Monatliche SEO-Betreuung | Stratos Webdesign"
  ],
- "Havidíjas keresőoptimalizálás (SEO): technikai alap, Google Cégprofil, AI-keresők és érthető havi riport. Hatás általában 3–6 hónap alatt. Kérj ajánlatot.": [
+ "Havidíjas SEO: technikai javítás, Google Cégprofil, AI-keresők és érthető havi riport. Egy ügyfelünknél kb. 110 M Ft ajánlatkérés. Kérj ajánlatot.": [
   "Monthly SEO: a sound technical foundation, Google Business Profile, AI search and a clear monthly report. Results usually start to show within 3–6 months. Request a quote.",
   "Monatliche Suchmaschinenoptimierung (SEO): technische Basis, Google-Unternehmensprofil, KI-Suche und ein verständlicher Monatsreport. Wirkung meist innerhalb von 3–6 Monaten. Angebot anfragen."
  ],
@@ -215,9 +215,9 @@
   "After a while you get used to the idea that whoever finds you comes through a referral. Meanwhile the customers who come from search end up somewhere else, every day.",
   "Mit der Zeit gewöhnen Sie sich daran, dass alle, die Sie finden, über eine Empfehlung kommen. Die Kunden aus der Suche landen derweil woanders, jeden Tag."
  ],
- "Mit kapsz<br>minden hónapban?": [
-  "What do you get<br>every month?",
-  "Was bekommen Sie<br>jeden Monat?"
+ "Mit tartalmaz<br>a havidíjas SEO?": [
+  "What does<br>monthly SEO include?",
+  "Was umfasst<br>die monatliche SEO?"
  ],
  "Betöltési sebesség, mobilnézet, indexelés, címsorszerkezet, strukturált adat, belső linkek. Ezt a réteget a látogató nem látja, a Google viszont ezt látja.": [
   "Loading speed, mobile layout, indexing, heading structure, structured data, internal links. Visitors don't see this layer, but this is the layer Google sees.",
@@ -615,5 +615,65 @@
  "Ha kevés a versenytársad, az alapok egy részét magad is megcsinálhatod, fizetés nélkül: a <a class=\"tlink\" href=\"blog-keresooptimalizalas.html\">keresőoptimalizálásról szóló cikkünkben</a> leírjuk, hogyan.": [
   "If you have few competitors, you can do part of the groundwork yourself, for free: our <a class=\"tlink\" href=\"blog-keresooptimalizalas.html\">article on SEO</a> explains how.",
   "Wenn Sie wenige Wettbewerber haben, können Sie einen Teil der Grundlagen selbst erledigen, kostenlos: Wie, steht in unserem <a class=\"tlink\" href=\"blog-keresooptimalizalas.html\">Artikel über Suchmaschinenoptimierung</a>."
+ ],
+ "Összehasonlítás": [
+  "Comparison",
+  "Vergleich"
+ ],
+ "Havidíjas SEO,<br>egyszeri javítás<br>vagy hirdetés?": [
+  "Monthly SEO,<br>a one-off fix<br>or ads?",
+  "Monatliche SEO,<br>einmalige Korrektur<br>oder Werbung?"
+ ],
+ "Mindhárom hozhat ügyfelet. A különbség az, mikor kezd hozni, és mi marad utána.": [
+  "All three can bring clients. The difference is when they start, and what stays afterwards.",
+  "Alle drei können Kunden bringen. Der Unterschied: wann sie wirken, und was danach bleibt."
+ ],
+ "Havidíjas SEO": [
+  "Monthly SEO",
+  "Monatliche SEO"
+ ],
+ "Lassan indul, megmarad": [
+  "Slow to start, built to last",
+  "Startet langsam, bleibt bestehen"
+ ],
+ "Az első eredmények általában 3–6 hónap után jönnek. Ami elkészül, az oldaladon marad, és akkor is hoz látogatót, amikor nem fizetsz kattintásért.": [
+  "The first results usually come after 3–6 months. What we build stays on your site and keeps bringing visitors when you are not paying per click.",
+  "Die ersten Ergebnisse kommen meist nach 3–6 Monaten. Was entsteht, bleibt auf Ihrer Website und bringt auch dann Besucher, wenn Sie nicht pro Klick zahlen."
+ ],
+ "Egyszeri javítás": [
+  "One-off fix",
+  "Einmalige Korrektur"
+ ],
+ "Rendbe teszi az alapot": [
+  "Fixes the foundation",
+  "Bringt die Basis in Ordnung"
+ ],
+ "Egy technikai javítás gyors elmozdulást hozhat. A versenytársaid viszont nem állnak meg, és ha senki nem foglalkozik az oldallal, a helyezés lassan lecsúszik.": [
+  "A technical fix can bring a quick lift. Your competitors keep moving, though, and if nobody looks after the site, the rankings slowly slip.",
+  "Eine technische Korrektur kann schnell etwas bewegen. Ihre Wettbewerber bleiben aber nicht stehen, und wenn sich niemand um die Website kümmert, rutschen die Rankings langsam ab."
+ ],
+ "Azonnal hoz, amíg fizetsz": [
+  "Works at once, while you pay",
+  "Wirkt sofort, solange Sie zahlen"
+ ],
+ "A <a class=\"tlink\" href=\"hirdeteskezeles.html\">Google Ads</a> az első naptól hozhat érdeklődőt, és leáll, amikor elfogy a keret. Sokszor a kettő együtt működik: a hirdetés most hoz, a keresés később.": [
+  "<a class=\"tlink\" href=\"hirdeteskezeles.html\">Google Ads</a> can bring enquiries from day one, and stops when the budget runs out. Often the two work together: ads bring results now, search later.",
+  "<a class=\"tlink\" href=\"hirdeteskezeles.html\">Google Ads</a> kann ab dem ersten Tag Anfragen bringen und stoppt, wenn das Budget aufgebraucht ist. Oft wirken beide zusammen: Werbung bringt jetzt etwas, die Suche später."
+ ],
+ "Miért havidíjas a keresőoptimalizálás?": [
+  "Why is SEO a monthly service?",
+  "Warum ist SEO eine monatliche Leistung?"
+ ],
+ "Mert a Google és a versenytársaid sem állnak meg. Egy egyszeri javítás rendbe teszi az alapot, a havi munka megtartja és tovább építi a helyezést.": [
+  "Because neither Google nor your competitors stand still. A one-off fix sorts out the foundation; the monthly work holds the rankings and builds on them.",
+  "Weil weder Google noch Ihre Wettbewerber stillstehen. Eine einmalige Korrektur bringt die Basis in Ordnung, die monatliche Arbeit hält die Rankings und baut sie aus."
+ ],
+ "Mi van a havi riportban?": [
+  "What is in the monthly report?",
+  "Was steht im Monatsbericht?"
+ ],
+ "Hol állsz a keresésekben, hányan érkeztek a Google-ből, mit csináltunk a hónapban, és mi a következő lépés. Az is benne van, ami nem mozdult.": [
+  "Where you stand in search, how many visitors came from Google, what we did that month, and what comes next. It also includes what did not move.",
+  "Wo Sie in der Suche stehen, wie viele Besucher über Google kamen, was wir im Monat gemacht haben und was als Nächstes kommt. Auch das, was sich nicht bewegt hat."
  ]
 }
