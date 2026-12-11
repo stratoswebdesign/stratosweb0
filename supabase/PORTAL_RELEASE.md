@@ -1302,3 +1302,18 @@ feladat, munkaidő, új lead. Törölni nem tud; minden írás az activity logba
      Naptárban.
 
 Adatkezelés: a Gmail-piszkozat a jóváhagyó saját Gmailjébe kerül, Jarvis nem küld.
+
+## 40. Számlázz.hu, 1. fázis: a számlázási napló (`supabase/BILLING.md`)
+
+**Sorrend: `BILLING_TOKEN_KEY` a Netlifyba → migráció → deploy → Számlázz.hu → Portál.**
+A lépések pontosan: `supabase/BILLING.md` 2. szakasz.
+
+1. Netlify, Functions scope: `BILLING_TOKEN_KEY` = `openssl rand -base64 32`.
+2. SQL Editor: `supabase/migrations/20261211000100_billing.sql` (újrafuttatható).
+3. Deploy: két új végpont (`/api/szamlazz`, `/api/szamlazz-ipn`) és egy ütemezett függvény
+   (`szamlazz-sync`, 5 percenként).
+4. Számlázz.hu: új Számla Agent kulcs; Portál → Beállítások → Számlázz.hu → összekapcsolás;
+   az IPN-cím bemásolása a Számlázz.hu-ban.
+
+Adatkezelés: a számlákat csak a kibocsátó saját fiókja látja; a tulajdonos delegáltja sem.
+Visszavonás: `checks/billing-rollback.sql`.

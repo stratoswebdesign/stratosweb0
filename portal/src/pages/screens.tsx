@@ -11,6 +11,7 @@ import { getEmailPref, notifyOwnerTest, setEmailPref } from '@/lib/notify';
 import { useGoogleReviewUrl } from '@/lib/clientExperience';
 import { useAutomationSettings, type AutomationSettings } from '@/lib/automations';
 import { connectGoogle, disconnectGoogle, googleReturn, useGoogleAccount } from '@/lib/google';
+import { BillingSettings } from '@/features/billing/BillingSettings';
 import { useLocation } from 'react-router-dom';
 import { isSafeHttpsUrl } from '@/lib/meetings';
 import {
@@ -225,6 +226,9 @@ export function SettingsScreen() {
       <LanguageSettings />
       <NotificationSettings />
       {(profile?.role === 'super_admin' || profile?.role === 'admin') && <GoogleSettings />}
+      {/* Számlázz.hu (20261211000100): this account's own issuer; row security
+          shows it to nobody else, the owner's delegates included. */}
+      {(profile?.role === 'super_admin' || profile?.role === 'admin') && <BillingSettings />}
       {canAccess(profile, 'manage_projects') && <GoogleReviewSettings />}
       {canAccess(profile, 'manage_projects') && <AutomationSettingsPanel />}
       <p className="t-note">

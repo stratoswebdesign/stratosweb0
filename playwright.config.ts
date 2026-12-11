@@ -58,6 +58,8 @@ const NODE_ONLY = [
   /portal-widget\.spec\.ts/,
   // Jarvis (20261019000300): its tables, against a real Postgres (PGlite).
   /portal-jarvis-db\.spec\.ts/,
+  // Számlázz.hu (20261211000100): the ledger and who reads it; PGlite.
+  /portal-billing-db\.spec\.ts/, /szamlazz\.spec\.ts/,
   // Jarvis's chat (netlify/functions/jarvis.mjs), against a mocked Supabase and Claude API.
   /jarvis\.spec\.ts/,
 ];

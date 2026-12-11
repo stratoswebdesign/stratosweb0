@@ -1,0 +1,35 @@
+{
+ "The issuer could not be saved.": {
+  "hu": "A számlakibocsátót nem sikerült menteni.",
+  "de": "Der Rechnungssteller konnte nicht gespeichert werden."
+ },
+ "Invoicing is not set up on the server yet (BILLING_TOKEN_KEY).": {
+  "hu": "A számlázás még nincs beállítva a szerveren (BILLING_TOKEN_KEY).",
+  "de": "Die Rechnungsstellung ist auf dem Server noch nicht eingerichtet (BILLING_TOKEN_KEY)."
+ },
+ "This does not look like a Számla Agent key. Copy it again from Számlázz.hu.": {
+  "hu": "Ez nem tűnik Számla Agent kulcsnak. Másold ki újra a Számlázz.hu-ból.",
+  "en": "This does not look like a Számla Agent key. Copy it again from Számlázz.hu.",
+  "de": "Das sieht nicht wie ein Számla-Agent-Schlüssel aus. Kopiere ihn erneut aus Számlázz.hu."
+ },
+ "Számlázz.hu refused this key: {why}": {
+  "hu": "A Számlázz.hu nem fogadta el ezt a kulcsot: {why}",
+  "en": "Számlázz.hu refused this key: {why}",
+  "de": "Számlázz.hu hat diesen Schlüssel abgelehnt: {why}"
+ },
+ "Connect the Számla Agent key first.": {
+  "hu": "Előbb add meg a Számla Agent kulcsot.",
+  "en": "Connect the Számla Agent key first.",
+  "de": "Verbinde zuerst den Számla-Agent-Schlüssel."
+ },
+ "Számlázz.hu answered with an error: {why}": {
+  "hu": "A Számlázz.hu hibát jelzett: {why}",
+  "en": "Számlázz.hu answered with an error: {why}",
+  "de": "Számlázz.hu hat mit einem Fehler geantwortet: {why}"
+ },
+ "Számlázz.hu could not be reached. Try again.": {
+  "hu": "A Számlázz.hu nem érhető el. Próbáld újra.",
+  "en": "Számlázz.hu could not be reached. Try again.",
+  "de": "Számlázz.hu ist nicht erreichbar. Versuche es erneut."
+ }
+}
