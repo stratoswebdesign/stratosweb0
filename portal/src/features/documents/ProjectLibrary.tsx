@@ -537,7 +537,7 @@ function UploadQueue({
             <div className="h-0.5 w-full overflow-hidden rounded-full bg-flare" role="progressbar"
                  aria-label={t('{name} upload', { name: i.name })} aria-valuemin={0} aria-valuemax={100}
                  aria-valuenow={Math.round((i.phase === 'done' ? 1 : i.progress) * 100)}>
-              <div className={cn('h-full transition-[width]', i.phase === 'failed' ? 'bg-danger' : 'bg-signal')}
+              <div className={cn('h-full transition-[width]', i.phase === 'failed' ? 'bg-danger' : 'bg-data')}
                    style={{ width: `${Math.round((i.phase === 'done' ? 1 : i.progress) * 100)}%` }} />
             </div>
             {i.message && <p role="alert" className="text-[11px] text-danger">{i.message}</p>}

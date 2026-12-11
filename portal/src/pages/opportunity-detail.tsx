@@ -253,7 +253,7 @@ export function OpportunityDetailScreen() {
                   <span
                     className={cn(
                       'mt-1.5 h-1 w-1 shrink-0 rounded-full',
-                      entry.kind === 'stage' || entry.kind === 'money' ? 'bg-signal' : 'bg-chrome/40',
+                      entry.kind === 'stage' || entry.kind === 'money' ? 'bg-warn' : 'bg-chrome/40',
                     )}
                     aria-hidden="true"
                   />

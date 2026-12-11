@@ -34,9 +34,16 @@ execFileSync('npx', ['vite', 'build', '--outDir', BUNDLE, '--emptyOutDir', '--lo
   cwd: join(ROOT, 'portal'), stdio: 'inherit',
   env: { ...process.env, VITE_SUPABASE_URL: MOCK_URL, VITE_SUPABASE_ANON_KEY: 'mock-anon-key-not-shaped-like-one' },
 });
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp' };
 const server = createServer((req, res) => {
-  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/portal/, '');
+  const raw = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  // The site's own fonts and artwork, as production serves them beside the
+  // Portal — without them every check here would measure a fallback face.
+  if (raw.startsWith('/assets/') && !raw.includes('..') && existsSync(join(ROOT, raw))) {
+    res.writeHead(200, { 'content-type': TYPES[extname(raw)] || 'application/octet-stream' });
+    return res.end(readFileSync(join(ROOT, raw)));
+  }
+  const p = raw.replace(/^\/portal/, '');
   const file = join(BUNDLE, p === '/' || p === '' ? 'index.html' : p);
   const target = existsSync(file) && extname(file) ? file : join(BUNDLE, 'index.html');
   res.writeHead(200, { 'content-type': TYPES[extname(target)] || 'application/octet-stream' });

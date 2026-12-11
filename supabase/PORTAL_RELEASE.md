@@ -1344,20 +1344,24 @@ Adatkezelés: az ügyfél a saját, jelenleg hozzá rendelt projektjeinek száml
   kifizetetlen számlák, szűrhető számlalista PDF-fel.
 - Beállítások → Számlázz.hu: további számlaszám-sorozat (például díjbekérő) vehető fel.
 
-## 43. A Portál arculati frissítése — MINTA, jóváhagyásra vár (`design/portal-arculat`)
+## 43. A Portál arculati frissítése (`design/portal-arculat`) — tulajdonos jóváhagyta 2026-12-11
 
-**Csak deploy, adatbázis-változás nincs. Még nincs élesítve és nincs jóváhagyva.**
+**Csak deploy, adatbázis-változás nincs. Még nincs élesítve.**
 
-A Portál a nyilvános oldal arculatát kapja: papírszínű háttér (sötétben az oldal sötét
-sávja), lekerekített felületek, fekete elsődleges gomb, Aboreto a képernyők és szakaszok
-nevében, Archivo minden másban, a bejelentkező oldalon a felhők és a repülő.
+A Portál és az ügyfélportál a nyilvános oldal arculatát viseli: papírszínű háttér (sötétben
+az oldal sötét sávja), lekerekített felületek, fekete elsődleges gomb, Aboreto a képernyők
+és szakaszok nevében, Archivo minden másban, a repülő a STRATOS felirat mellett, a
+bejelentkező oldalon a felhők.
 
-- Központi rétegben készült el: `portal/src/styles.css` (színek, betűlétra),
-  `portal/tailwind.config.ts` (lekerekítés), `portal/src/components/ui/index.tsx`,
-  `components/charts.tsx`, `components/shell/PortalShell.tsx`, `features/auth/pages.tsx`.
-- Átnézett mintaképernyő: **Számlázás** és a **bejelentkezés**. A többi képernyő az alapokat
-  örökli, de képernyőnként még nincs átnézve (egyedi gombok, címkék maradhattak a régi
-  stílusban).
-- A renderelt ellenőrzők (kontraszt mindkét témában, 390 px) átmennek. A
-  `portal-billing-check.mjs` már az oldal valódi betűivel mér; a többi ellenőrző még
-  tartalék betűvel.
+- Központi réteg: `portal/src/styles.css` (színek, betűlétra), `portal/tailwind.config.ts`
+  (lekerekítés, `data` és `warn` szín), `components/ui/index.tsx`, `components/charts.tsx`,
+  `components/shell/PortalShell.tsx`, `features/auth/pages.tsx`.
+- A sárga megmaradt jelzésnek: aktív menüpont, kiválasztott időpont az ügyfél foglalásánál,
+  a jóváhagyásra váró Jarvis-művelet, a sötét téma grafikonjai. Gomb már nem sárga.
+  Világos témában az állapotjelző pontok borostyánszínűek (a sárga papíron nem látszik), a
+  sávok és grafikonok feketék.
+- Mind az öt renderelt ellenőrző (`scripts/portal-*-check.mjs`) az oldal valódi betűivel mér
+  (kiszolgálják az `/assets` mappát), és átmegy: kontraszt mindkét témában, 390 px.
+- Élesítés után érdemes egyszer végigkattintani élő adatokkal: az ellenőrzők próbaadatokkal
+  futnak, nem minden képernyő minden állapota szerepel bennük (például Hírlevél, Analitika
+  élő adatokkal, Rendszer).

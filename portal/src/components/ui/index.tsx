@@ -273,7 +273,7 @@ export function Badge({ tone = 'neutral', children }: { tone?: Tone; children: R
 const PILL_MARK: Record<Tone, string> = {
   neutral: 'bg-chrome/40',
   good: 'bg-good',
-  warn: 'bg-signal',
+  warn: 'bg-warn',
   bad: 'bg-danger/70',
 };
 

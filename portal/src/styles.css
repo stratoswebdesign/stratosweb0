@@ -94,10 +94,10 @@
     min-height: 100dvh;
   }
 
-  /* The site's focus ring, unchanged. Anything that can be reached by keyboard
+  /* The site's focus ring: ink on paper, the signal on dark. Anything that can be reached by keyboard
      shows it — including inside dialogs and the mobile drawer. */
   :focus-visible {
-    outline: 2px solid rgb(var(--c-signal-ink));
+    outline: 2px solid rgb(var(--c-data));
     outline-offset: 2px;
   }
 

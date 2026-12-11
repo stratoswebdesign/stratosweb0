@@ -638,7 +638,7 @@ function LivePanel({ analytics, traffic }: { analytics: AnalyticsState; traffic:
               {/* A dot, not a pulsing animation. The panel is a readout, and
                   something blinking in the corner of an operational screen is a
                   thing you learn to ignore. */}
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-warn" aria-hidden="true" />
               <span className="t-note">{t('last {n} min', { n: rt.minutes })}</span>
             </span>
           ) : null
@@ -1070,7 +1070,7 @@ function Attention({
                 className="flex items-start gap-2.5 px-4 py-2.5 transition-colors hover:bg-flare"
               >
                 <span
-                  className={cn('mt-1 h-1 w-1 shrink-0 rounded-full', item.urgent ? 'bg-signal' : 'bg-chrome/40')}
+                  className={cn('mt-1 h-1 w-1 shrink-0 rounded-full', item.urgent ? 'bg-warn' : 'bg-chrome/40')}
                   aria-hidden="true"
                 />
                 <span className="min-w-0 flex-1">
@@ -1114,7 +1114,7 @@ function SystemLine({
       : problems === 0 ? t('All systems operational')
         : t(problems === 1 ? '{n} system requires attention' : '{n} systems require attention', { n: problems });
 
-  const tone = health.kind !== 'ready' ? 'bg-chrome/40' : problems === 0 ? 'bg-good' : 'bg-signal';
+  const tone = health.kind !== 'ready' ? 'bg-chrome/40' : problems === 0 ? 'bg-good' : 'bg-warn';
 
   return (
     <Panel className="col-span-12 min-w-0 lg:col-span-4">

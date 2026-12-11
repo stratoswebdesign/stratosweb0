@@ -270,7 +270,7 @@ export function JarvisPanel({ open, onClose, pending = 0, onPendingChange }: {
           <Button size="sm" variant="quiet" onClick={showPending} aria-pressed={view === 'pending'}
             aria-label={pending > 0 ? t('Waiting for approval: {n}', { n: pending }) : t('Waiting for approval')} data-jarvis-waiting>
             <ClipboardCheck size={13} aria-hidden="true" />
-            {pending > 0 && <span className="num rounded-sm bg-signal px-1 text-[10px] leading-4 text-black">{pending}</span>}
+            {pending > 0 && <span className="num rounded-full bg-signal px-1.5 text-[10px] leading-4 text-black">{pending}</span>}
           </Button>
           <Button size="sm" variant="quiet" onClick={showHistory} aria-pressed={view === 'history'} aria-label={t('Conversations')}>
             <History size={13} aria-hidden="true" />

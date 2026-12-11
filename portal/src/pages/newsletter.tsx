@@ -278,7 +278,7 @@ function CampaignRow({ c, open, onOpen, onChanged }: { c: Campaign; open: boolea
           <div className="grid gap-1" data-newsletter-progress>
             <div className="h-1 w-full rounded-full bg-flare" role="progressbar" aria-label={t('Sending progress')}
                  aria-valuemin={0} aria-valuemax={c.recipients} aria-valuenow={done}>
-              <div className="h-full rounded-full bg-signal transition-[width]" style={{ width: `${pct}%` }} />
+              <div className="h-full rounded-full bg-data transition-[width]" style={{ width: `${pct}%` }} />
             </div>
             <p className="t-note">
               {t('{sent} of {total} sent', { sent: c.sent, total: c.recipients })}

@@ -275,7 +275,10 @@ export function PortalShell() {
         {/* The mark only. The section name is the command bar's `h1`, which
             sits directly beneath this on a phone, and printing it twice in
             forty pixels of vertical space is two lines saying one thing. */}
-        <span className="font-mark text-[13px] tracking-[0.24em] text-paper">STRATOS</span>
+        <span className="flex items-center gap-2">
+          <img src="/assets/img/plane-cursor.png" alt="" width={20} height={20} className="brand-plane h-5 w-5 shrink-0" />
+          <span className="font-mark text-[13px] tracking-[0.24em] text-paper">STRATOS</span>
+        </span>
         <div className="flex items-center gap-2">
           {jarvis && <JarvisButton open={jarvisOpen} pending={jarvisPending} onClick={() => toggleJarvis()} />}
           <Button size="sm" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="portal-drawer">

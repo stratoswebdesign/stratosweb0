@@ -56,9 +56,12 @@ export function ClientApp() {
     <div className="min-h-dvh" lang={getLang() ?? 'hu'}>
       <header className="border-b border-hairline bg-deck">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="min-w-0">
-            <p className="font-mark text-[15px] leading-none tracking-[0.26em] text-paper">STRATOS</p>
-            <p className="t-note mt-1 truncate">{me.rows[0] ? `${me.rows[0].full_name} · ${me.rows[0].company}` : t('Ügyfélportál')}</p>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <img src="/assets/img/plane-cursor.png" alt="" width={24} height={24} className="brand-plane h-6 w-6 shrink-0" />
+            <div className="min-w-0">
+              <p className="font-mark text-[15px] leading-none tracking-[0.26em] text-paper">STRATOS</p>
+              <p className="t-note mt-1 truncate">{me.rows[0] ? `${me.rows[0].full_name} · ${me.rows[0].company}` : t('Ügyfélportál')}</p>
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <ThemeSwitch lang="hu" />
@@ -159,7 +162,7 @@ function ProjectDemos({ rows, state, feedback, approvals, onChanged }: {
             <ApprovalBadge approval={approvals.find((a) => a.demo_id === d.demo_id)} />
           </div>
           <a href={safeHttpsUrl(d.url)} target="_blank" rel="noopener noreferrer"
-             className={cn('inline-flex items-center gap-1.5 rounded-sm bg-signal px-3 py-2 text-[13px] font-medium text-black hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal', TOUCH)}>
+             className={cn('inline-flex items-center gap-1.5 rounded-sm bg-paper px-3.5 py-2 text-[13px] font-[520] text-ink hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal', TOUCH)}>
             {t('Demó megtekintése')} <ExternalLink size={12} aria-hidden="true" /><span className="sr-only"> {t('(új lapon nyílik)')}</span>
           </a>
           <DemoFeedback demo={d} mine={feedback.filter((f) => f.demo_id === d.demo_id)} onChanged={onChanged} />
@@ -240,7 +243,7 @@ function MeetingCard({ m, highlight = false, inProgress = false, requests, onCha
   return (
     <article className={cn('grid gap-1 rounded-sm border px-4 py-3', highlight ? 'border-paper/40 bg-deck' : 'border-hairline', m.cancelled && 'opacity-70')}
              data-client-meeting={m.meeting_id} data-highlight={highlight || undefined}>
-      <p className="t-head">
+      <p className="t-section">
         {m.cancelled ? <Badge tone="bad">{t('Lemondva')}</Badge> : highlight ? (inProgress ? t('Most zajlik') : t('Következő megbeszélés')) : t('Későbbi időpont')}
       </p>
       <p className={cn('text-[14px] text-paper', m.cancelled && 'line-through')}>{m.title}</p>
@@ -443,7 +446,7 @@ function HuQueue({ items, onRetry, onCancel }: { items: UploadItem[]; onRetry: (
           </div>
           <div className="h-0.5 w-full overflow-hidden rounded-full bg-flare" role="progressbar" aria-label={t('{name} feltöltése', { name: i.name })}
                aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((i.phase === 'done' ? 1 : i.progress) * 100)}>
-            <div className={cn('h-full', i.phase === 'failed' ? 'bg-danger' : 'bg-signal')}
+            <div className={cn('h-full', i.phase === 'failed' ? 'bg-danger' : 'bg-data')}
                  style={{ width: `${Math.round((i.phase === 'done' ? 1 : i.progress) * 100)}%` }} />
           </div>
           {i.message && <p role="alert" className="text-[12px] text-danger">{i.message}</p>}
@@ -731,7 +734,7 @@ function RequestCard({ request: r, project, onChanged }: { request: ClientReques
   return (
     <div className="grid gap-2 text-[13px]" data-client-ask={r.request_id}>
       <div>
-        <p className="t-head">{t('Kérés a Stratostól')} · {project}</p>
+        <p className="t-section">{t('Kérés a Stratostól')} · {project}</p>
         <p className="text-[15px] text-paper">{r.title}</p>
         {r.details && <p className="t-note whitespace-pre-line">{r.details}</p>}
         {r.due_on && <p className={cn('t-note', late && 'text-danger')}>{late ? t('Határidő lejárt: {day}', { day: dayHu(r.due_on) }) : t('Határidő: {day}', { day: dayHu(r.due_on) })}</p>}
@@ -776,7 +779,7 @@ function SurveyCard({ survey, project, onChanged }: { survey: ClientSurvey; proj
             <p className="text-haze">{t('Ha van egy perced, írnál rólunk egy Google-értékelést? Sokat segít, hogy mások is megtaláljanak.')}</p>
             <div className="flex flex-wrap gap-2">
               <a href={safeHttpsUrl(thanks.url)} target="_blank" rel="noopener noreferrer" onClick={() => void surveyGoogleClicked(survey.survey_id)}
-                 className={cn('inline-flex items-center gap-1.5 rounded-sm bg-signal px-3 py-2 text-[13px] font-medium text-black hover:opacity-90', TOUCH)}>
+                 className={cn('inline-flex items-center gap-1.5 rounded-sm bg-paper px-3.5 py-2 text-[13px] font-[520] text-ink hover:opacity-90', TOUCH)}>
                 {t('Google-értékelés írása')} <ExternalLink size={12} aria-hidden="true" /><span className="sr-only"> {t('(új lapon nyílik)')}</span>
               </a>
               <Button size="sm" variant="quiet" className={TOUCH} onClick={onChanged}>{t('Most nem')}</Button>
@@ -791,7 +794,7 @@ function SurveyCard({ survey, project, onChanged }: { survey: ClientSurvey; proj
   return (
     <div className="grid gap-2 text-[13px]" data-survey-open={survey.survey_id}>
       <div>
-        <p className="t-head">{t('Rövid kérdés')} · {project}</p>
+        <p className="t-section">{t('Rövid kérdés')} · {project}</p>
         <p id={`${id}-q`} className="text-[15px] text-paper">{t('Mennyire ajánlanál minket egy ismerősödnek?')}</p>
       </div>
       <div role="radiogroup" aria-labelledby={`${id}-q`} className="flex flex-wrap gap-1">

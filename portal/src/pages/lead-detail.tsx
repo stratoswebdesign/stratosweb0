@@ -387,7 +387,7 @@ const META_LABEL: Record<string, string> = {
 };
 
 const KIND_TONE: Record<TimelineEntry['kind'], string> = {
-  received: 'bg-signal',
+  received: 'bg-warn',
   status: 'bg-chrome',
   note: 'bg-good',
   notified: 'bg-chrome/50',

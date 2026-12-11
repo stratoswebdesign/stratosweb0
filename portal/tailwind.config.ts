@@ -50,6 +50,10 @@ export default {
 
         /** The brand yellow as a FILL. Yellow in both themes. */
         signal: v('signal'),
+        /** A state mark that must be seen on paper too: yellow in dark, amber in light. */
+        warn: v('signal-ink'),
+        /** A quantity (a bar, a meter, a chart): ink on paper, the signal on dark. */
+        data: v('data'),
         chrome: v('chrome'),
         paper: v('paper'),
         haze: v('haze'),
@@ -61,8 +65,8 @@ export default {
       // yellow in dark, a deep amber in light.
       textColor: { signal: v('signal-ink') },
       borderColor: { signal: v('signal-ink') },
-      outlineColor: { signal: v('signal-ink') },
-      accentColor: { signal: v('signal-ink') },
+      outlineColor: { signal: v('data') },
+      accentColor: { signal: v('data') },
 
       // Aboreto and JetBrains Mono are self-hosted and are actually loaded —
       // see the note in index.html. `Instrument Sans` was replaced by Archivo,

@@ -1042,7 +1042,7 @@ export function ProjectDetailScreen() {
               {timeline.map((entry) => (
                 <li key={entry.id} className="flex gap-3 border-b border-hairline px-4 py-2.5 last:border-0">
                   <span className={cn('mt-1.5 h-1 w-1 shrink-0 rounded-full',
-                    entry.kind === 'money' ? 'bg-signal' : 'bg-chrome/40')} aria-hidden="true" />
+                    entry.kind === 'money' ? 'bg-warn' : 'bg-chrome/40')} aria-hidden="true" />
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px] text-paper">{entry.title}</p>
                     {entry.detail && <p className="mt-0.5 break-words text-[11px] text-haze">{entry.detail}</p>}
@@ -1247,7 +1247,7 @@ function ContactsPanel({ contacts, clientId }: { contacts: ClientContact[]; clie
 const STATE_DOT: Record<string, string> = {
   done: 'bg-good',
   blocked: 'bg-danger',
-  waiting_client: 'bg-signal',
+  waiting_client: 'bg-warn',
   in_progress: 'bg-paper',
   pending: 'bg-chrome/30',
 };

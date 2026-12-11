@@ -227,7 +227,7 @@ export function Meter({ value, max, tone = 'chrome' }: { value: number; max: num
   return (
     <span className="mt-1 block h-px w-full bg-hairline" aria-hidden="true">
       <span
-        className={cn('block h-px', tone === 'signal' ? 'bg-signal' : 'bg-chrome/45')}
+        className={cn('block h-px', tone === 'signal' ? 'bg-data' : 'bg-chrome/45')}
         style={{ width: `${(share * 100).toFixed(2)}%` }}
       />
     </span>
@@ -447,7 +447,7 @@ export function Funnel({
             </div>
             <div className="mt-1.5 h-px w-full bg-hairline" aria-hidden="true">
               <div
-                className={cn('h-px', last ? 'bg-signal' : 'bg-chrome/45')}
+                className={cn('h-px', last ? 'bg-data' : 'bg-chrome/45')}
                 // A visible sliver for a non-zero stage that would otherwise
                 // round to nothing: "two leads out of nine hundred sessions" is
                 // a real number and a bar of zero width says it did not happen.
