@@ -7,7 +7,7 @@
 -- Nothing outside the billing_* objects is touched.
 -- =============================================================================
 begin;
-drop view if exists billing_invoice_overview;
+drop function if exists billing_state(billing_invoices);
 drop function if exists billing_store_invoice(uuid, jsonb, text);
 drop table if exists billing_invoice_payments;
 drop table if exists billing_invoices;

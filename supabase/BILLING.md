@@ -28,7 +28,7 @@ A tulajdonos döntései (2026-12-11):
 
 | Fájl | Mit csinál |
 | --- | --- |
-| `migrations/20261211000100_billing.sql` | táblák, hozzáférés, `billing_store_invoice()`, `billing_invoice_overview` |
+| `migrations/20261211000100_billing.sql` | táblák, hozzáférés, `billing_store_invoice()`, `billing_state()` |
 | `checks/billing-rollback.sql` | visszavonás (csak a billing_* objektumok) |
 | `netlify/functions/szamlazz-lib.mjs` | Számla Agent kliens, XML-olvasó, kulcs-titkosítás, sorozatbejárás |
 | `netlify/functions/szamlazz.mjs` | `/api/szamlazz`: összekapcsolás, állapot, szinkron most, PDF |
@@ -48,8 +48,9 @@ A tulajdonos döntései (2026-12-11):
 - `billing_invoices` + `billing_invoice_payments` — a számlák úgy, ahogy a Számlázz.hu-n
   legutóbb kiolvastuk őket, a jóváírásaikkal együtt. A `paid_on` az a nap, amikor a
   befizetések elérték a bruttó összeget.
-- `billing_invoice_overview` — állapot (`open` / `partial` / `paid` / `overdue` /
-  `cancelled` / `settled` / `document`), hátralék, hány nap alatt fizetett, hány nap késéssel.
+- `billing_state(számla)` — állapot (`open` / `partial` / `paid` / `overdue` / `cancelled` /
+  `settled` / `document`), a számlák számított oszlopaként (`select=*,billing_state`). Nem
+  nézet: a Portálban nincs nézet, mert az alapból a tulajdonosa jogaival futna.
 
 ### Ki mit lát
 

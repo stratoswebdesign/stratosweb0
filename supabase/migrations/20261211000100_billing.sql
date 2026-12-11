@@ -23,8 +23,8 @@
 --   4. billing_invoices         one row per Számlázz.hu document, as it last read
 --      billing_invoice_payments  its credit entries (replaced on every read)
 --   5. billing_store_invoice()  the server's one write path, atomic
---   6. billing_invoice_overview state (open / partial / paid / overdue /
---                               cancelled), days to pay, days overdue
+--   6. billing_state()          open / partial / paid / overdue / cancelled,
+--                               as a computed column of billing_invoices
 --
 -- Phase 2 links paid invoices to the project payment schedule (which the
 -- delegates and the client see); nothing here touches it yet.
@@ -298,31 +298,28 @@ comment on function billing_store_invoice is
 
 
 -- ###########################################################################
--- 6. THE OVERVIEW
+-- 6. THE STATE
 -- ###########################################################################
--- security_invoker: the caller's RLS applies, so it shows the issuer's owner
--- their own invoices and everyone else nothing.
+-- A function on the row, not a view: the Portal has no views (a view runs with
+-- its owner's rights by default, and the structure tests keep it that way).
+-- PostgREST offers it as a computed column: select=*,billing_state.
 
-drop view if exists billing_invoice_overview;
-create view billing_invoice_overview with (security_invoker = true) as
-select b.*,
-  case
-    when b.cancelled or b.kind = 'storno'             then 'cancelled'
-    when b.kind in ('proforma', 'delivery_note')       then 'document'
-    when b.gross <= 0                                  then 'settled'
-    when b.paid_on is not null                         then 'paid'
-    when b.due_on is not null and b.due_on < portal_today() then 'overdue'
-    when b.paid > 0                                    then 'partial'
+create or replace function billing_state(b billing_invoices) returns text
+  language sql stable security invoker set search_path = public
+as $$
+  select case
+    when b.cancelled or b.kind = 'storno'                    then 'cancelled'
+    when b.kind in ('proforma', 'delivery_note')              then 'document'
+    when b.gross <= 0                                         then 'settled'
+    when b.paid_on is not null                                then 'paid'
+    when b.due_on is not null and b.due_on < portal_today()   then 'overdue'
+    when b.paid > 0                                           then 'partial'
     else 'open'
-  end as state,
-  greatest(b.gross - b.paid, 0)::numeric(14, 2) as outstanding,
-  case when b.paid_on is not null then b.paid_on - b.issued_on end as days_to_pay,
-  case when b.paid_on is not null and b.due_on is not null then b.paid_on - b.due_on end as days_late,
-  case when b.paid_on is null and not b.cancelled and b.due_on < portal_today() then portal_today() - b.due_on end as days_overdue
-from billing_invoices b;
+  end
+$$;
 
-comment on view billing_invoice_overview is
-  'billing_invoices with state (open/partial/paid/overdue/cancelled/settled/document), outstanding and day counts. Caller''s RLS.';
+comment on function billing_state(billing_invoices) is
+  'open / partial / paid / overdue / cancelled / settled (gross <= 0) / document (pro forma, delivery note).';
 
 
 -- ###########################################################################
@@ -364,7 +361,7 @@ create policy billing_invoice_payments_own_read on billing_invoice_payments for 
 
 do $$
 declare
-  t text := 'billing_issuers, billing_issuer_keys, billing_series, billing_invoices, billing_invoice_payments, billing_invoice_overview';
+  t text := 'billing_issuers, billing_issuer_keys, billing_series, billing_invoices, billing_invoice_payments';
   f text;
 begin
   execute format('revoke all on table %s from public', t);
@@ -373,8 +370,7 @@ begin
   end if;
   if exists (select 1 from pg_roles where rolname = 'authenticated') then
     execute format('revoke all on table %s from authenticated', t);
-    execute 'grant select on table billing_issuers, billing_series, billing_invoices, billing_invoice_payments,
-               billing_invoice_overview to authenticated';
+    execute 'grant select on table billing_issuers, billing_series, billing_invoices, billing_invoice_payments to authenticated';
     execute 'grant insert (name, vat_status, prefixes, first_year), update (name, vat_status, prefixes, first_year)
                on billing_issuers to authenticated';
   end if;

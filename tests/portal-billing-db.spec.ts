@@ -146,7 +146,8 @@ test('the server stores an invoice; payments derive paid and the day it was paid
       { paid_on: '2026-03-05', method: 'átutalás', amount: 100000 },
     ],
   }))]);
-  let [b] = await server(db, `select * from billing_invoice_overview where id = $1`, [inv]);
+  let [b] = await server(db, `select * from (select b.*, billing_state(b) as state, greatest(b.gross - b.paid, 0) as outstanding,
+           b.paid_on - b.issued_on as days_to_pay, b.paid_on - b.due_on as days_late from billing_invoices b) o where id = $1`, [inv]);
   expect(Number(b.paid)).toBe(200000);
   expect(b.paid_on).toBeNull();
   expect(b.kind).toBe('invoice');
@@ -161,7 +162,8 @@ test('the server stores an invoice; payments derive paid and the day it was paid
       { paid_on: '2026-03-20', method: 'készpénz', amount: 100000 },
     ],
   }))]);
-  [b] = await server(db, `select * from billing_invoice_overview where id = $1`, [inv]);
+  [b] = await server(db, `select * from (select b.*, billing_state(b) as state, greatest(b.gross - b.paid, 0) as outstanding,
+           b.paid_on - b.issued_on as days_to_pay, b.paid_on - b.due_on as days_late from billing_invoices b) o where id = $1`, [inv]);
   expect(Number(b.paid)).toBe(300000);
   expect(b.state).toBe('paid');
   expect(new Date(b.paid_on as string).toISOString().slice(0, 10)).toBe('2026-03-20');
@@ -176,7 +178,7 @@ test('a storno reverses its original', async () => {
   await server(db, `select billing_store_invoice($1, $2::jsonb)`, [issuer, JSON.stringify(doc({
     number: 'E-STR-2026-3', tipus: 'SS', ref_number: 'E-STR-2026-2', totals: { net: -300000, vat: 0, gross: -300000 },
   }))]);
-  const rows = await server(db, `select number, state from billing_invoice_overview where number in ('E-STR-2026-2', 'E-STR-2026-3') order by number`);
+  const rows = await server(db, `select number, billing_state(b) as state from billing_invoices b where number in ('E-STR-2026-2', 'E-STR-2026-3') order by number`);
   expect(rows.map((r) => r.state)).toEqual(['cancelled', 'cancelled']);
   // A later read of the original without the flag does not undo it.
   await server(db, `select billing_store_invoice($1, $2::jsonb)`, [issuer, JSON.stringify(doc({ number: 'E-STR-2026-2', cancelled: false }))]);
@@ -187,16 +189,16 @@ test('the issuer\'s own account reads it all; nobody else reads anything', async
   expect((await ok(db, 'owner', `select number from billing_invoices order by number`)).map((r) => r.number))
     .toEqual(['E-STR-2026-1', 'E-STR-2026-2', 'E-STR-2026-3']);
   expect((await ok(db, 'owner', `select count(*)::int as n from billing_invoice_payments`))[0].n).toBe(3);
-  expect((await ok(db, 'owner', `select count(*)::int as n from billing_invoice_overview`))[0].n).toBe(3);
+  expect((await ok(db, 'owner', `select count(*)::int as n from billing_invoices b where billing_state(b) is not null`))[0].n).toBe(3);
   expect((await ok(db, 'owner', `select count(*)::int as n from billing_issuers`))[0].n).toBe(1);
 
   for (const who of ['delegate', 'admin', 'team', 'client'] as const) {
-    for (const t of ['billing_issuers', 'billing_series', 'billing_invoices', 'billing_invoice_payments', 'billing_invoice_overview']) {
+    for (const t of ['billing_issuers', 'billing_series', 'billing_invoices', 'billing_invoice_payments']) {
       const r = await as(db, who, `select * from ${t}`);
       expect(r.error === null ? r.rows : [], `${who} ${t}`).toEqual([]);
     }
   }
-  for (const t of ['billing_issuers', 'billing_invoices', 'billing_invoice_payments', 'billing_invoice_overview']) {
+  for (const t of ['billing_issuers', 'billing_invoices', 'billing_invoice_payments']) {
     expect((await as(db, 'anon', `select * from ${t}`)).error, t).toContain('permission');
   }
 });
