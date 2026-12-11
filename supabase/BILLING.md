@@ -16,8 +16,8 @@ A tulajdonos döntései (2026-12-11):
 
 | Fázis | Tartalom | Állapot |
 | --- | --- | --- |
-| 1. Alapok | kibocsátó, titkosított kulcs, számlák és befizetések beolvasása, IPN, beállítás-kártya | ez a fájl |
-| 2. Szinkron | kifizetett számla → a projekt fizetési ütemterve; ügyfélportál PDF-fel | következik |
+| 1. Alapok | kibocsátó, titkosított kulcs, számlák és befizetések beolvasása, IPN, beállítás-kártya | kész (1. pont) |
+| 2. Szinkron | kifizetett számla → a projekt fizetési ütemterve; ügyfélportál PDF-fel | kész (3. pont) |
 | 3. Dashboard | havi számlázás/befolyás, ügyfelenként, fizetési napok, legnagyobb ügyfelek | |
 | 4. Kiállítás | számla, díjbekérő, sztornó, e-mail, befizetés rögzítése — előnézettel | |
 | 5. Jarvis + csatlakozó | lekérdezés és kiállítás jóváhagyással | |
@@ -122,8 +122,11 @@ számla jóváírásaiból jön, ehhez nem kell külön bekapcsolni semmit.
    Ha ez a kulcs később megváltozik, a tárolt Agent-kulcsok nem nyithatók ki, és az IPN-cím
    is megváltozik: ilyenkor a Beállításokban újra össze kell kapcsolni, és az új IPN-címet
    kell beírni a Számlázz.hu-ban.
-2. **Migráció.** Supabase SQL Editor: `supabase/migrations/20261211000100_billing.sql`.
-   Újrafuttatható. Semmi meglévőhöz nem nyúl.
+2. **Migráció.** Supabase SQL Editor, ebben a sorrendben:
+   `supabase/migrations/20261211000100_billing.sql`, majd
+   `supabase/migrations/20261212000100_billing_projects.sql`. Mindkettő újrafuttatható. Az
+   első semmi meglévőhöz nem nyúl; a második a befizetések táblájához ad egy oszlopot és egy
+   új eredetet (`szamlazz`), a meglévő sorokat nem változtatja.
 3. **Deploy.**
 4. **Számla Agent kulcs.** Számlázz.hu → Beállítások → Számla Agent kulcsok → új kulcs.
    A kulcsot csak te másolod be a Portálba, senki más nem látja.
@@ -137,7 +140,73 @@ számla jóváírásaiból jön, ehhez nem kell külön bekapcsolni semmit.
    minden lezárt év mellett ✓ áll. Ha egy kifizetetlen számlát a Számlázz.hu-ban
    fizetettnek jelölsz, pár percen belül a Portálban is fizetett lesz.
 
+8. **Számla csatolása projekthez.** Projekt → Fizetési ütemterv → a részlet mellett
+   **Számla**. Lásd a 3. pontot.
+
 ### Visszavonás
 
+Előbb `supabase/checks/billing-projects-rollback.sql` (a 2. fázis: a csatolások és a
+Számlázz.hu-ból átvett befizetések törlődnek, a kézzel rögzítettek maradnak), utána
 `supabase/checks/billing-rollback.sql`. A számlák csak másolatok, a következő beolvasás
 újra behozza őket. A titkosított kulcs is törlődik, azt újra meg kell adni.
+
+---
+
+## 3. A 2. fázis: a számlák és a projektek
+
+| Fájl | Mit csinál |
+| --- | --- |
+| `migrations/20261212000100_billing_projects.sql` | csatolás, tükrözés a fizetési ütemtervbe, `client_portal_invoices()` |
+| `checks/billing-projects-rollback.sql` | a 2. fázis visszavonása |
+| `netlify/functions/szamlazz.mjs` | a `pdf` művelet az ügyfélnek is, a saját projektje számlájára |
+| `netlify/functions/szamlazz-sync.mjs` | naponta: az előre dátumozott befizetés a napján kerül át |
+| `portal/src/features/billing/ProjectInvoices.tsx` | a csatolt számla sora és a csatoló ablak |
+| `portal/src/features/payments/PaymentSchedule.tsx` | **Számla** gomb a részleteknél |
+| `portal/src/features/client/ClientApp.tsx` | „Számlák” a projekt alatt az ügyfélportálon |
+
+### Mi megy át, és mi nem
+
+A számlázási napló továbbra is csak a kibocsátó fiókjáé. Ami átmegy, az pontosan az, amit a
+többiek eddig is láttak: **egy befizetés egy részleten**.
+
+- **Csatolás.** Csak az csatolhat, aki a kibocsátó gazdája **és** a projekteket is látja
+  (tulajdonos). Egy számla egy projekthez és — ha kell — annak egy részletéhez köthető.
+  Díjbekérő és sztornó nem csatolható (a díjbekérő befizetése a belőle kiállított számlán
+  újra megjelenik, kétszer számolnánk). Részlethez csak a projekt pénznemével egyező számla
+  köthető. Impact-projekthez semmi.
+- **Tükrözés.** A részlethez kötött számla jóváírásai befizetésként megjelennek a fizetési
+  ütemtervben, a beérkezés napjával, „Számlázz.hu · számlaszám” megjegyzéssel. A részlet
+  „számlázva” lesz a számla keltével. Innentől a projekt fizetési állapota magától követi
+  a Számlázz.hu-t: részfizetés, teljes fizetés, sztornó (a sztornózott számla befizetései
+  kikerülnek).
+- **Nem szerkeszthető itt.** A tükrözött befizetést a Portálban senki nem írja át és nem
+  törli, a tulajdonos sem: a Számlázz.hu-ban kell módosítani, és perceken belül követi.
+  Ha rossz helyre került, a számlát kell leválasztani. Egy részlet, amelyen tükrözött
+  befizetés van, addig nem törölhető, amíg a számlája csatolva van.
+- **A delegált és a csapat** ugyanazt látja, mint bármely más befizetésnél: összeg, nap,
+  megjegyzés (benne a számlaszám). A számlát, a vevőt, a tételeket nem.
+- **Csak projekthez kötve** (részlet nélkül): az ügyfél látja a számlát, de befizetés nem
+  kerül az ütemtervbe. Ez való például más pénznemű számlához.
+
+### Az ügyfél
+
+Az ügyfélportál „Projektjeim” oldalán, a projekt alatt: **Számlák** — számlaszám, kelt,
+fizetési határidő vagy a fizetés napja, bruttó összeg, állapot (Fizetésre vár / Részben
+fizetve / Fizetve / Lejárt / Sztornózva) és **PDF**. A sztornó számla az eredetijével
+együtt megjelenik.
+
+- Az ügyfél csak a **jelenleg hozzá rendelt projektek** számláit látja
+  (`client_has_project`). Visszavont hozzáférés után semmit.
+- A PDF-et a szerver kéri le a Számlázz.hu-ról a kibocsátó kulcsával, **miután** az ügyfél
+  saját munkamenetével megkérdezte az adatbázist, hogy az a számla az övé-e. A kulcs és a
+  napló többi része nem jut el a böngészőig.
+- Egy számla elrejthető az ügyfél elől a szem ikonnal (a befizetése ettől még az
+  ütemtervben marad).
+
+### Amit érdemes tudni
+
+- A csatolás **kézi**: a Portál nem találgat vevőnév alapján. A csatoló ablak előre teszi
+  azt a szabad számlát, amelynek az összege megegyezik a részletével.
+- Az ügyfél a csatolás pillanatától látja a számlát. Értesítő e-mail erről nem megy.
+- Előre dátumozott jóváírás a napján kerül az ütemtervbe (ott egy befizetés nem lehet
+  jövőbeli).

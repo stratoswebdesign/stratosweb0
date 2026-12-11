@@ -7,7 +7,9 @@
 //        Számlázz.hu, stores it SEALED, reads the series' first invoice
 //   POST {op:'disconnect', issuer_id}        → forgets the key (the copies stay)
 //   POST {op:'sync',       issuer_id}        → one bounded import step now
-//   POST {op:'pdf',        invoice_id}       → the invoice's PDF from Számlázz.hu
+//   POST {op:'pdf',        invoice_id}       → the invoice's PDF from Számlázz.hu — for the
+//        issuer's own account, or for a client whose CURRENT project it is linked to
+//        (client_portal_invoices(), 20261212000100)
 //
 // Bearer = the person's Supabase session. Who may: the issuer is read WITH
 // THAT SESSION, so row security decides — the issuer's own account while an
@@ -60,10 +62,18 @@ export default async (req) => {
 
   if (op === 'pdf') {
     if (!UUID.test(String(body.invoice_id ?? ''))) return fail(400, 'INVOICE');
-    // Row security answers for the person: their own issuer's invoice or nothing.
-    const { data: inv, error } = await user.from('billing_invoices').select('number, issuer_id').eq('id', body.invoice_id).maybeSingle();
+    // Row security answers for the person: their own issuer's invoice…
+    let { data: inv, error } = await user.from('billing_invoices').select('number, issuer_id').eq('id', body.invoice_id).maybeSingle();
     if (error) return fail(error.code === 'PGRST301' ? 401 : 502, 'READ');
-    if (!inv) return fail(404, 'NOT_FOUND');
+    if (!inv) {
+      // …or, for a client, one the client API lists for their CURRENT projects
+      // (20261212000100). Only then does the server key read its number.
+      const { data: mine, error: e2 } = await user.rpc('client_portal_invoices');
+      if (e2) return fail(e2.code === 'PGRST301' ? 401 : 404, 'NOT_FOUND');
+      if (!(mine ?? []).some((x) => x.invoice_id === body.invoice_id)) return fail(404, 'NOT_FOUND');
+      ({ data: inv } = await server.from('billing_invoices').select('number, issuer_id').eq('id', body.invoice_id).maybeSingle());
+      if (!inv) return fail(404, 'NOT_FOUND');
+    }
     const key = await issuerKey(server, inv.issuer_id);
     if (!key) return fail(409, 'NOT_CONNECTED');
     const r = await queryXml(key, inv.number, { pdf: true });

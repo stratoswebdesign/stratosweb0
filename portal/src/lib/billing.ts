@@ -94,3 +94,84 @@ export const billingStatus = (issuer_id: string) => call({ op: 'status', issuer_
 export const connectBilling = (issuer_id: string, key: string) => call({ op: 'connect', issuer_id, key });
 export const disconnectBilling = (issuer_id: string) => call({ op: 'disconnect', issuer_id });
 export const syncBilling = (issuer_id: string) => call({ op: 'sync', issuer_id });
+
+/* ------------------------------------------------ phase 2: the projects */
+
+/** An invoice as the project screen shows it (the issuer's own account only — row security). */
+export interface LinkedInvoice {
+  id: string; number: string; kind: string; issued_on: string; due_on: string | null; currency: string;
+  gross: number; paid: number; paid_on: string | null; buyer_name: string; project_id: string | null;
+  instalment_id: string | null; client_visible: boolean; billing_state: string;
+}
+const INVOICE_COLUMNS = 'id, number, kind, issued_on, due_on, currency, gross, paid, paid_on, buyer_name, project_id, instalment_id, client_visible, billing_state';
+const LINKABLE = ['invoice', 'advance', 'final', 'corrective'];
+
+/**
+ * The invoices linked to a project, and those still free to link. Empty — and
+ * `available: false` — for anyone who has no issuer: the delegates see the
+ * mirrored payments in the schedule, never the invoices.
+ */
+export function useProjectInvoices(projectId: string, reloadToken = 0) {
+  const [linked, setLinked] = useState<LinkedInvoice[]>([]);
+  const [free, setFree] = useState<LinkedInvoice[]>([]);
+  const [available, setAvailable] = useState(false);
+  const load = useCallback(async () => {
+    if (!isConfigured) return;
+    const { count, error } = await supabase.from('billing_issuers').select('id', { count: 'exact', head: true });
+    if (error || !count) { setAvailable(false); return; }
+    const [a, b] = await Promise.all([
+      supabase.from('billing_invoices').select(INVOICE_COLUMNS).eq('project_id', projectId).order('issued_on', { ascending: false }),
+      supabase.from('billing_invoices').select(INVOICE_COLUMNS).is('project_id', null).eq('cancelled', false).eq('test', false)
+        .in('kind', LINKABLE).order('issued_on', { ascending: false }).limit(300),
+    ]);
+    if (a.error || b.error) { console.error('[billing_invoices]', a.error?.code ?? b.error?.code); setAvailable(false); return; }
+    const num = (r: Record<string, unknown>) => ({ ...r, gross: Number(r.gross), paid: Number(r.paid) }) as LinkedInvoice;
+    setLinked((a.data ?? []).map(num));
+    setFree((b.data ?? []).map(num));
+    setAvailable(true);
+  }, [projectId]);
+  useEffect(() => { void load(); }, [load, reloadToken]);
+  return { linked, free, available, reload: load };
+}
+
+const LINK_REFUSALS: [RegExp, string][] = [
+  [/billing_link_currency/, 'The invoice and the project are in different currencies.'],
+  [/billing_link_kind/, 'Only invoices can be linked — not a pro forma or a storno.'],
+  [/billing_link_project|foreign key/, 'This project or instalment is not available.'],
+  [/payment_impact_free/, 'An Impact project takes no payment.'],
+];
+async function linkUpdate(id: string, patch: Record<string, unknown>) {
+  const { error } = await supabase.from('billing_invoices').update(patch).eq('id', id);
+  if (!error) return null;
+  console.error('[billing link]', error.code);
+  const hit = LINK_REFUSALS.find(([re]) => re.test(`${error.message} ${error.details ?? ''}`));
+  return t(hit ? hit[1] : 'The invoice could not be linked.');
+}
+export const linkInvoice = (id: string, projectId: string, instalmentId: string | null) => linkUpdate(id, { project_id: projectId, instalment_id: instalmentId });
+export const unlinkInvoice = (id: string) => linkUpdate(id, { project_id: null, instalment_id: null });
+export const setInvoiceClientVisible = (id: string, visible: boolean) => linkUpdate(id, { client_visible: visible });
+
+/** The invoice's PDF from Számlázz.hu, saved as a file. Returns a sentence only on failure. */
+export async function downloadInvoicePdf(id: string, number: string, failText = t('The PDF could not be fetched from Számlázz.hu. Try again.')) {
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) return failText;
+  try {
+    const res = await fetch('/api/szamlazz', {
+      method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+      body: JSON.stringify({ op: 'pdf', invoice_id: id }),
+    });
+    if (!res.ok || res.headers.get('content-type') !== 'application/pdf') return failText;
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${number.replace(/[^A-Za-z0-9._-]/g, '_')}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30_000);
+    return null;
+  } catch {
+    return failText;
+  }
+}

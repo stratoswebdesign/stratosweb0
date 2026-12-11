@@ -236,3 +236,179 @@ test('the store refuses an unknown issuer and a document without number or date'
   await expect(server(db, `select billing_store_invoice($1, $2::jsonb)`, [issuer, JSON.stringify(doc({ number: '' }))])).rejects.toThrow('billing_bad_document');
   await expect(server(db, `select billing_store_invoice($1, $2::jsonb)`, [issuer, JSON.stringify(doc({ issued_on: null }))])).rejects.toThrow('billing_bad_document');
 });
+
+/* ======================================================= phase 2: projects */
+// 20261212000100_billing_projects.sql: the link, the mirror into the payment
+// schedule, the client's view. What crosses over is what the others already
+// see today — a payment on an instalment — and nothing of the ledger itself.
+
+const ORG = { a: id(201), b: id(202) };
+const P = { a: id(301), b: id(302), eur: id(303) };
+let i1 = '';
+let i2 = '';
+let inv1 = '';
+const linkErr = async (who: Who, number: string, project: string | null, instalment: string | null) =>
+  (await as(db, who, `update billing_invoices set project_id = $1, instalment_id = $2 where number = $3`, [project, instalment, number]));
+const mirrored = async (project: string) =>
+  server(db, `select amount::float as amount, paid_on::text as paid_on, note, origin from project_payments where project_id = $1 order by paid_on`, [project]);
+
+test.describe('phase 2', () => {
+  test.beforeAll(async () => {
+    await server(db, `insert into organizations (id, name, slug, status) values ($1, 'Kiss Kft.', 'kiss', 'active'), ($2, 'Nagy Bt.', 'nagy', 'active')`, [ORG.a, ORG.b]);
+    await server(db, `insert into projects (id, organization_id, name, slug, status, value, currency) values
+      ($1, $4, 'Kiss weboldal', 'kiss-web', 'active', 600000, 'HUF'),
+      ($2, $5, 'Nagy arculat', 'nagy-brand', 'active', 400000, 'HUF'),
+      ($3, $4, 'Kiss EU', 'kiss-eu', 'active', 1000, 'EUR')`, [P.a, P.b, P.eur, ORG.a, ORG.b]);
+    [{ id: i1 }, { id: i2 }] = (await ok(db, 'owner', `insert into project_instalments (project_id, label, amount, due_on) values
+      ($1, 'Előleg', 300000, '2026-03-10'), ($1, 'Végszámla', 300000, '2026-04-30') returning id`, [P.a])) as { id: string }[];
+    await ok(db, 'owner', `insert into project_instalments (project_id, label, amount, due_on) values ($1, 'Előleg', 500, '2026-06-01')`, [P.eur]);
+    inv1 = (await server(db, `select id from billing_invoices where number = 'E-STR-2026-1'`))[0].id as string;
+  });
+
+  test('only the issuer\'s owner who also holds the projects links; only the three link columns', async () => {
+    expect((await linkErr('delegate', 'E-STR-2026-1', P.a, i1)).affected).toBe(0);
+    expect((await linkErr('team', 'E-STR-2026-1', P.a, i1)).affected).toBe(0);
+    // The other issuer's owner sees their invoice, but not the projects: no link.
+    expect((await linkErr('admin', 'M-2026-1', P.a, null)).affected).toBe(0);
+    expect((await as(db, 'owner', `update billing_invoices set gross = 1 where id = $1`, [inv1])).error).toContain('permission');
+    expect((await as(db, 'owner', `update billing_invoices set organization_id = $1 where id = $2`, [ORG.b, inv1])).error).toContain('permission');
+
+    // An instalment of another project is refused by the key itself.
+    expect((await linkErr('owner', 'E-STR-2026-1', P.b, i1)).error).toContain('foreign key');
+    // A storno or pro forma is not linked; nor across currencies.
+    expect((await linkErr('owner', 'E-STR-2026-3', P.a, null)).error).toContain('billing_link_kind');
+    const eurInst = (await ok(db, 'owner', `select id from project_instalments where project_id = $1`, [P.eur]))[0].id as string;
+    expect((await linkErr('owner', 'E-STR-2026-1', P.eur, eurInst)).error).toContain('billing_link_currency');
+  });
+
+  test('linked: the payments appear in the schedule with their days, and the instalment is invoiced', async () => {
+    expect((await linkErr('owner', 'E-STR-2026-1', P.a, i1)).affected).toBe(1);
+    expect(await mirrored(P.a)).toEqual([
+      { amount: 100000, paid_on: '2026-03-05', note: 'Számlázz.hu · E-STR-2026-1', origin: 'szamlazz' },
+      { amount: 100000, paid_on: '2026-03-12', note: 'Számlázz.hu · E-STR-2026-1', origin: 'szamlazz' },
+      { amount: 100000, paid_on: '2026-03-20', note: 'Számlázz.hu · E-STR-2026-1', origin: 'szamlazz' },
+    ]);
+    const [inst] = await server(db, `select invoiced, invoiced_on::text as on from project_instalments where id = $1`, [i1]);
+    expect(inst).toEqual({ invoiced: true, on: '2026-03-02' });
+    const [proj] = await server(db, `select payment_state::text as s, paid_amount::float as paid from projects where id = $1`, [P.a]);
+    expect(proj).toEqual({ s: 'partially_paid', paid: 300000 });
+    expect((await server(db, `select organization_id from billing_invoices where id = $1`, [inv1]))[0].organization_id).toBe(ORG.a);
+
+    // The delegate sees the payments, as any schedule — and still nothing of the ledger.
+    expect((await ok(db, 'delegate', `select count(*)::int as n from project_payments where project_id = $1`, [P.a]))[0].n).toBe(3);
+    expect(await ok(db, 'delegate', `select id from billing_invoices`)).toEqual([]);
+  });
+
+  test('a mirrored payment is Számlázz.hu\'s: nobody edits, removes or fakes one', async () => {
+    const [p] = await ok(db, 'owner', `select id from project_payments where project_id = $1 limit 1`, [P.a]);
+    for (const who of ['owner', 'delegate'] as const) {
+      expect((await as(db, who, `update project_payments set amount = 1 where id = $1`, [p.id])).error, who).toContain('payment_from_szamlazz');
+      expect((await as(db, who, `delete from project_payments where id = $1`, [p.id])).error, who).toContain('payment_from_szamlazz');
+      expect((await as(db, who, `insert into project_payments (instalment_id, project_id, amount, paid_on, origin) values ($1, $2, 5, '2026-03-01', 'szamlazz')`, [i2, P.a])).error, who)
+        .toContain('payment_from_szamlazz');
+      expect((await as(db, who, `insert into project_payments (instalment_id, project_id, amount, paid_on, billing_invoice_id) values ($1, $2, 5, '2026-03-01', $3)`, [i2, P.a, inv1])).error, who)
+        .toContain('payment_from_szamlazz');
+    }
+    // A hand-recorded payment is still the owner's to write.
+    const [m] = await ok(db, 'owner', `insert into project_payments (instalment_id, project_id, amount, paid_on) values ($1, $2, 1000, '2026-04-02') returning id`, [i2, P.a]);
+    await ok(db, 'owner', `delete from project_payments where id = $1`, [m.id]);
+  });
+
+  test('every read keeps the schedule in step, without rewriting what did not change', async () => {
+    const logged = async () => (await server(db, `select count(*)::int as n from activity_logs where action like 'project.payment_%' and entity_id = $1`, [P.a]))[0].n as number;
+    const before = await logged();
+    const payments = [
+      { paid_on: '2026-03-05', method: 'átutalás', amount: 100000 },
+      { paid_on: '2026-03-12', method: 'átutalás', amount: 100000 },
+      { paid_on: '2026-03-20', method: 'készpénz', amount: 100000 },
+    ];
+    await server(db, `select billing_store_invoice($1, $2::jsonb)`, [issuer, JSON.stringify(doc({ payments }))]);
+    expect(await logged()).toBe(before);
+
+    // Számlázz.hu now holds two payments: the schedule follows.
+    await server(db, `select billing_store_invoice($1, $2::jsonb, 'ipn')`, [issuer, JSON.stringify(doc({
+      payments: [{ paid_on: '2026-03-05', amount: 150000 }, { paid_on: '2026-03-25', amount: 150000 }],
+    }))]);
+    expect((await mirrored(P.a)).map((r) => [r.paid_on, r.amount])).toEqual([['2026-03-05', 150000], ['2026-03-25', 150000]]);
+    // A payment dated in the future waits for its day.
+    await server(db, `select billing_store_invoice($1, $2::jsonb)`, [issuer, JSON.stringify(doc({
+      payments: [{ paid_on: '2026-03-05', amount: 150000 }, { paid_on: '2099-01-01', amount: 150000 }],
+    }))]);
+    expect((await mirrored(P.a)).map((r) => r.paid_on)).toEqual(['2026-03-05']);
+    // …and enters on it, without a new read: the scheduled sync's catch-up. Nothing to do otherwise.
+    expect((await server(db, `select billing_mirror_due() as n`))[0].n).toBe(0);
+    await server(db, `update billing_invoice_payments set paid_on = '2026-03-28' where paid_on = '2099-01-01'`);
+    expect((await server(db, `select billing_mirror_due() as n`))[0].n).toBe(1);
+    expect((await mirrored(P.a)).map((r) => r.paid_on)).toEqual(['2026-03-05', '2026-03-28']);
+    expect((await as(db, 'owner', `select billing_mirror_due()`)).error).toContain('permission');
+    await server(db, `select billing_store_invoice($1, $2::jsonb)`, [issuer, JSON.stringify(doc({ payments }))]);
+  });
+
+  test('a reversed invoice takes its payments out; the storno follows it into the project', async () => {
+    await server(db, `select billing_store_invoice($1, $2::jsonb)`, [issuer, JSON.stringify(doc({
+      number: 'E-STR-2026-4', due_on: '2026-05-10', payments: [{ paid_on: '2026-05-02', amount: 300000 }],
+    }))]);
+    await ok(db, 'owner', `update billing_invoices set project_id = $1, instalment_id = $2 where number = 'E-STR-2026-4'`, [P.a, i2]);
+    expect((await mirrored(P.a)).length).toBe(4);
+    await server(db, `select billing_store_invoice($1, $2::jsonb)`, [issuer, JSON.stringify(doc({
+      number: 'E-STR-2026-5', tipus: 'SS', ref_number: 'E-STR-2026-4', totals: { net: -300000, vat: 0, gross: -300000 },
+    }))]);
+    expect((await mirrored(P.a)).map((r) => r.note)).toEqual(Array(3).fill('Számlázz.hu · E-STR-2026-1'));
+    const [storno] = await server(db, `select project_id, organization_id from billing_invoices where number = 'E-STR-2026-5'`);
+    expect(storno).toEqual({ project_id: P.a, organization_id: ORG.a });
+  });
+
+  test('the client sees the invoices of their current projects — and nothing else', async () => {
+    const [acct] = await ok(db, 'owner', `select * from client_invite_prepare($1, null, 'Kiss Anna', 'client@a.example', $2::uuid[])`, [ORG.a, [P.a]]);
+    await ok(db, 'owner', `select client_invite_attach($1, $2)`, [acct.account_id, U.client]);
+
+    const seen = await ok(db, 'client', `select number, state, gross::float as gross, paid::float as paid from client_portal_invoices()`);
+    expect(seen).toEqual([
+      { number: 'E-STR-2026-5', state: 'cancelled', gross: -300000, paid: 0 },
+      { number: 'E-STR-2026-4', state: 'cancelled', gross: 300000, paid: 300000 },
+      { number: 'E-STR-2026-1', state: 'paid', gross: 300000, paid: 300000 },
+    ]);
+    // Fixed columns: no buyer data, no items, no issuer.
+    const [cols] = await server(db, `select proargnames[pronargs + 1:] as c from pg_proc where proname = 'client_portal_invoices'`);
+    expect(cols.c).toEqual(['invoice_id', 'project_id', 'number', 'issued_on', 'due_on', 'currency', 'gross', 'paid', 'paid_on', 'state']);
+    // Staff get nothing from it; anon may not call it.
+    for (const who of ['owner', 'delegate', 'team'] as const) expect(await ok(db, who, `select * from client_portal_invoices()`), who).toEqual([]);
+    expect((await as(db, 'anon', `select * from client_portal_invoices()`)).error).toContain('permission');
+    // The ledger itself stays closed to the client.
+    expect(await ok(db, 'client', `select id from billing_invoices`)).toEqual([]);
+
+    // Hidden from the client, or unlinked: gone from their list; unlinked also from the schedule.
+    await ok(db, 'owner', `update billing_invoices set client_visible = false where number = 'E-STR-2026-4'`);
+    expect((await ok(db, 'client', `select number from client_portal_invoices()`)).map((r) => r.number)).toEqual(['E-STR-2026-5', 'E-STR-2026-1']);
+    await ok(db, 'owner', `update billing_invoices set project_id = null where number = 'E-STR-2026-1'`);
+    expect((await ok(db, 'client', `select number from client_portal_invoices()`)).map((r) => r.number)).toEqual(['E-STR-2026-5']);
+    expect(await mirrored(P.a)).toEqual([]);
+    expect((await server(db, `select instalment_id, organization_id from billing_invoices where id = $1`, [inv1]))[0]).toEqual({ instalment_id: null, organization_id: null });
+
+    // Access revoked: nothing.
+    await server(db, `update client_project_access set revoked_at = now() where project_id = $1`, [P.a]);
+    expect(await ok(db, 'client', `select number from client_portal_invoices()`)).toEqual([]);
+  });
+
+  test('no API-reachable definer function of the billing files reads the projects', async () => {
+    const r = await db.query<{ proname: string }>(`
+      select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype
+        and p.proname ~ '^(billing_|client_portal_invoices)' and p.prosrc ~* '\\mprojects\\M'`);
+    expect(r.rows).toEqual([]);
+  });
+});
+
+test('phase 2 rolls back cleanly, then the ledger; both migrations apply again', async () => {
+  const sql = (f: string) => fs.readFileSync(path.join(ROOT, 'supabase', f), 'utf8');
+  await server(db, `update client_project_access set revoked_at = null`).catch(() => null);
+  await db.exec(sql('checks/billing-projects-rollback.sql'));
+  expect((await server(db, `select count(*)::int as n from project_payments where origin = 'szamlazz'`))[0].n).toBe(0);
+  expect((await server(db, `select count(*)::int as n from information_schema.columns where table_name = 'billing_invoices' and column_name in ('project_id', 'instalment_id', 'client_visible')`))[0].n).toBe(0);
+  expect((await server(db, `select count(*)::int as n from billing_invoices`))[0].n).toBeGreaterThan(0);
+  await db.exec(sql('checks/billing-rollback.sql'));
+  expect((await server(db, `select count(*)::int as n from pg_class where relname like 'billing_%'`))[0].n).toBe(0);
+  await db.exec(sql('migrations/20261211000100_billing.sql'));
+  await db.exec(sql('migrations/20261212000100_billing_projects.sql'));
+  await db.exec(sql('migrations/20261212000100_billing_projects.sql'));
+});

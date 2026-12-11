@@ -89,6 +89,14 @@ function freshState(over = {}) {
     approvals: [], asks: [], messages: [], surveys: [], calls: [],
     // Booking (20261018000100): /api/booking and client_portal_bookings.
     bookings: [], bookingCalls: [], bookingOff: false, takenStart: null,
+    // Számlázz.hu (20261212000100): client_portal_invoices and /api/szamlazz op 'pdf'.
+    invoices: [
+      { invoice_id: 'inv-1', project_id: P1, number: 'E-STR-2026-12', issued_on: '2026-11-03', due_on: '2026-11-11', currency: 'HUF',
+        gross: 300000, paid: 300000, paid_on: '2026-11-09', state: 'paid' },
+      { invoice_id: 'inv-2', project_id: P1, number: 'E-STR-2026-19', issued_on: '2026-12-01', due_on: '2026-12-09', currency: 'HUF',
+        gross: 300000, paid: 0, paid_on: null, state: 'overdue' },
+    ],
+    pdfCalls: [], pdfFail: false,
     ...over,
   };
 }
@@ -158,6 +166,12 @@ async function open(browser, { role = 'client', state = freshState(), viewport =
         return json(route, { ok: true, booking: { id: mine.booking_id, start: b.start } });
       }
       return json(route, { ok: false, code: 'ACTION' }, 400);
+    }
+    if (url.includes('/api/szamlazz')) {
+      const b = JSON.parse(req.postData() || '{}');
+      state.pdfCalls.push({ ...b, auth: req.headers().authorization ?? null });
+      if (b.op !== 'pdf' || state.pdfFail || !state.invoices.some((i) => i.invoice_id === b.invoice_id)) return json(route, { ok: false, code: 'NOT_FOUND' }, 404);
+      return route.fulfill({ status: 200, contentType: 'application/pdf', body: readFileSync(join(ROOT, 'scripts', 'fixtures', 'viewer-test.pdf')) });
     }
     if (url.includes('/api/portal-')) return json(route, { ok: false }, 503);
     if (url.startsWith(`http://127.0.0.1:${PORT}/`)) return route.continue();
@@ -230,6 +244,7 @@ async function open(browser, { role = 'client', state = freshState(), viewport =
     if (url.includes('/rest/v1/rpc/client_portal_approvals')) return json(route, role === 'client' ? state.approvals : []);
     if (url.includes('/rest/v1/rpc/client_portal_requests')) return json(route, role === 'client' ? state.asks : []);
     if (url.includes('/rest/v1/rpc/client_portal_messages')) return json(route, role === 'client' ? state.messages : []);
+    if (url.includes('/rest/v1/rpc/client_portal_invoices')) return json(route, role === 'client' ? state.invoices.filter((i) => state.projects.some((p) => p.project_id === i.project_id)) : []);
     if (url.includes('/rest/v1/rpc/client_portal_surveys')) return json(route, role === 'client' ? state.surveys : []);
     for (const fn of ['client_decide_demo', 'client_complete_request', 'client_send_message', 'client_answer_survey', 'client_survey_google']) {
       if (!url.includes(`/rest/v1/rpc/${fn}`)) continue;
@@ -543,6 +558,39 @@ await check('Projektjeim: a published demo is a clear card whose button opens a 
   assert(await page.locator('iframe, object, embed').count() === 0, 'something is embedded');
   assert(await card.getByText('A kezdőlap és a kapcsolat oldal kész.').isVisible(), 'note missing');
   await shot(page, 'projects-demo-meetings');
+  await context.close();
+});
+
+await check('Számlák: the project\'s invoices with state and dates; the PDF is fetched with the client\'s own token', async () => {
+  const state = freshState();
+  const { page, context } = await open(browser, { state });
+  await page.goto(`${BASE}/`);
+  const list = page.locator('[data-client-invoices]');
+  await list.waitFor();
+  const paid = list.locator('[data-client-invoice="E-STR-2026-12"]');
+  await paid.getByText('Fizetve', { exact: true }).waitFor();
+  assert(/fizetve: 2026\. nov\. 9\./.test(await paid.innerText()), `paid date missing: ${await paid.innerText()}`);
+  const late = list.locator('[data-client-invoice="E-STR-2026-19"]');
+  await late.getByText('Lejárt', { exact: true }).waitFor();
+  assert(/fizetési határidő: 2026\. dec\. 9\./.test(await late.innerText()), `due date missing: ${await late.innerText()}`);
+  const download = page.waitForEvent('download');
+  await paid.getByRole('button', { name: 'E-STR-2026-12 letöltése PDF-ben' }).click();
+  assert((await download).suggestedFilename() === 'E-STR-2026-12.pdf', 'wrong file name');
+  assert(state.pdfCalls.length === 1 && state.pdfCalls[0].op === 'pdf' && state.pdfCalls[0].invoice_id === 'inv-1', JSON.stringify(state.pdfCalls));
+  assert(/^Bearer /.test(state.pdfCalls[0].auth ?? ''), 'the PDF request carried no session token');
+  await shot(page, 'projects-invoices');
+  state.pdfFail = true;
+  await late.getByRole('button', { name: 'E-STR-2026-19 letöltése PDF-ben' }).click();
+  await list.getByRole('alert').getByText('A PDF most nem tölthető le. Próbáld újra pár perc múlva.').waitFor();
+  await context.close();
+});
+
+await check('Számlák: access withdrawn or none linked — no invoice section at all', async () => {
+  const { page, context } = await open(browser, { state: freshState({ invoices: [] }) });
+  await page.goto(`${BASE}/`);
+  await page.getByText('Rapidkert weboldal').first().waitFor();
+  await page.waitForLoadState('networkidle');
+  assert(await page.locator('[data-client-invoices]').count() === 0, 'an empty invoice section is shown');
   await context.close();
 });
 

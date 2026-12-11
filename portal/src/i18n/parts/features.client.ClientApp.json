@@ -494,5 +494,61 @@
  "Időpont": {
   "en": "Book a call",
   "de": "Termin"
+ },
+ "A számlák most nem tölthetők be.": {
+  "en": "The invoices cannot be loaded right now.",
+  "de": "Die Rechnungen können gerade nicht geladen werden."
+ },
+ "A PDF most nem tölthető le. Próbáld újra pár perc múlva.": {
+  "en": "The PDF cannot be downloaded right now. Try again in a few minutes.",
+  "de": "Das PDF kann gerade nicht heruntergeladen werden. Versuche es in ein paar Minuten erneut."
+ },
+ "Számlák": {
+  "en": "Invoices",
+  "de": "Rechnungen"
+ },
+ "kelt: {date}": {
+  "en": "issued {date}",
+  "de": "ausgestellt am {date}"
+ },
+ "fizetve: {date}": {
+  "en": "paid on {date}",
+  "de": "bezahlt am {date}"
+ },
+ "fizetési határidő: {date}": {
+  "en": "due {date}",
+  "de": "fällig am {date}"
+ },
+ "{number} letöltése PDF-ben": {
+  "en": "Download {number} as PDF",
+  "de": "{number} als PDF herunterladen"
+ },
+ "Fizetve": {
+  "en": "Paid",
+  "de": "Bezahlt"
+ },
+ "Részben fizetve": {
+  "en": "Partly paid",
+  "de": "Teilweise bezahlt"
+ },
+ "Lejárt": {
+  "en": "Overdue",
+  "de": "Überfällig"
+ },
+ "Fizetésre vár": {
+  "en": "Awaiting payment",
+  "de": "Zahlung ausstehend"
+ },
+ "Sztornózva": {
+  "en": "Cancelled",
+  "de": "Storniert"
+ },
+ "Rendezve": {
+  "en": "Settled",
+  "de": "Ausgeglichen"
+ },
+ "Dokumentum": {
+  "en": "Document",
+  "de": "Dokument"
  }
 }

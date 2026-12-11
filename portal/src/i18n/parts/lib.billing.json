@@ -31,5 +31,30 @@
   "hu": "A Számlázz.hu nem érhető el. Próbáld újra.",
   "en": "Számlázz.hu could not be reached. Try again.",
   "de": "Számlázz.hu ist nicht erreichbar. Versuche es erneut."
+ },
+ "The PDF could not be fetched from Számlázz.hu. Try again.": {
+  "hu": "A PDF-et nem sikerült lekérni a Számlázz.hu-ról. Próbáld újra.",
+  "en": "The PDF could not be fetched from Számlázz.hu. Try again.",
+  "de": "Das PDF konnte nicht von Számlázz.hu abgerufen werden. Versuche es erneut."
+ },
+ "The invoice and the project are in different currencies.": {
+  "hu": "A számla és a projekt pénzneme eltér.",
+  "de": "Rechnung und Projekt haben unterschiedliche Währungen."
+ },
+ "Only invoices can be linked — not a pro forma or a storno.": {
+  "hu": "Csak számla csatolható — díjbekérő vagy sztornó nem.",
+  "de": "Nur Rechnungen lassen sich verknüpfen — keine Proforma und kein Storno."
+ },
+ "This project or instalment is not available.": {
+  "hu": "Ez a projekt vagy részlet nem érhető el.",
+  "de": "Dieses Projekt oder diese Rate ist nicht verfügbar."
+ },
+ "An Impact project takes no payment.": {
+  "hu": "Egy Impact-projekt nem fogad befizetést.",
+  "de": "Ein Impact-Projekt nimmt keine Zahlung an."
+ },
+ "The invoice could not be linked.": {
+  "hu": "A számlát nem sikerült csatolni.",
+  "de": "Die Rechnung konnte nicht verknüpft werden."
  }
 }

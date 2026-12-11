@@ -1,0 +1,104 @@
+{
+ "Part paid": {
+  "hu": "Részben fizetve",
+  "de": "Teilweise bezahlt"
+ },
+ "Open": {
+  "hu": "Nyitott",
+  "de": "Offen"
+ },
+ "Reversed": {
+  "hu": "Sztornózva",
+  "de": "Storniert"
+ },
+ "Settled": {
+  "hu": "Rendezve",
+  "de": "Ausgeglichen"
+ },
+ "Document": {
+  "hu": "Dokumentum",
+  "de": "Dokument"
+ },
+ "Invoice {number}": {
+  "hu": "{number} számla",
+  "de": "Rechnung {number}"
+ },
+ "issued {date}": {
+  "hu": "kelt: {date}",
+  "de": "ausgestellt am {date}"
+ },
+ "paid on {date}": {
+  "hu": "fizetve: {date}",
+  "de": "bezahlt am {date}"
+ },
+ "due {date}": {
+  "hu": "esedékes: {date}",
+  "de": "fällig {date}"
+ },
+ "hidden from the client": {
+  "hu": "az ügyfél nem látja",
+  "de": "für den Kunden ausgeblendet"
+ },
+ "PDF of {number}": {
+  "hu": "{number} PDF-je",
+  "de": "PDF von {number}"
+ },
+ "Hide {number} from the client": {
+  "hu": "{number} elrejtése az ügyfél elől",
+  "de": "{number} vor dem Kunden ausblenden"
+ },
+ "Show {number} to the client": {
+  "hu": "{number} megmutatása az ügyfélnek",
+  "de": "{number} dem Kunden zeigen"
+ },
+ "Unlink {number}": {
+  "hu": "{number} leválasztása",
+  "de": "{number} trennen"
+ },
+ "Unlink {number}? Its payments leave this schedule and the client no longer sees it.": {
+  "hu": "Leválasztod: {number}? A befizetései kikerülnek ebből az ütemtervből, és az ügyfél sem látja többé.",
+  "de": "{number} trennen? Ihre Zahlungen verlassen diesen Zahlungsplan, und der Kunde sieht sie nicht mehr."
+ },
+ "Link a Számlázz.hu invoice": {
+  "hu": "Számlázz.hu-s számla csatolása",
+  "en": "Link a Számlázz.hu invoice",
+  "de": "Számlázz.hu-Rechnung verknüpfen"
+ },
+ "Its payments then appear in this schedule with the day they arrived, and the client sees the invoice with its PDF.": {
+  "hu": "A befizetései ezután a beérkezés napjával megjelennek ebben az ütemtervben, az ügyfél pedig látja a számlát a PDF-fel együtt.",
+  "de": "Ihre Zahlungen erscheinen dann mit dem Eingangstag in diesem Zahlungsplan, und der Kunde sieht die Rechnung samt PDF."
+ },
+ "Instalment": {
+  "hu": "Részlet",
+  "de": "Rate"
+ },
+ "None — the project only (no payment is carried over)": {
+  "hu": "Egyik sem — csak a projekthez (befizetés nem kerül át)",
+  "de": "Keine — nur zum Projekt (keine Zahlung wird übernommen)"
+ },
+ "No free invoice: every invoice read from Számlázz.hu is already linked, or none is read yet.": {
+  "hu": "Nincs szabad számla: minden beolvasott Számlázz.hu-s számla csatolva van már, vagy még egyet sem olvastunk be.",
+  "en": "No free invoice: every invoice read from Számlázz.hu is already linked, or none is read yet.",
+  "de": "Keine freie Rechnung: Jede aus Számlázz.hu gelesene Rechnung ist bereits verknüpft, oder noch keine ist gelesen."
+ },
+ "Invoice": {
+  "hu": "Számla",
+  "de": "Rechnung"
+ },
+ "amount matches": {
+  "hu": "egyező összeg",
+  "de": "Betrag passt"
+ },
+ "The invoice and the project are in different currencies.": {
+  "hu": "A számla és a projekt pénzneme eltér.",
+  "de": "Rechnung und Projekt haben unterschiedliche Währungen."
+ },
+ "Cancel": {
+  "hu": "Mégse",
+  "de": "Abbrechen"
+ },
+ "Link invoice": {
+  "hu": "Csatolás",
+  "de": "Verknüpfen"
+ }
+}

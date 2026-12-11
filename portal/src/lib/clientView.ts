@@ -219,3 +219,13 @@ export async function withdrawMeetingRequest(requestId: string): Promise<string 
   if (error) { console.error('[client.withdraw]', error.code); return clientWriteRefusal(error); }
   return null;
 }
+
+/* -------------------------------------- Számlázz.hu (20261212000100) */
+
+/** An invoice of the client's current project: number, dates, amounts, state. Nothing else. */
+export interface ClientInvoice {
+  invoice_id: string; project_id: string; number: string; issued_on: string; due_on: string | null;
+  currency: string; gross: number; paid: number; paid_on: string | null;
+  state: 'open' | 'partial' | 'paid' | 'overdue' | 'cancelled' | 'settled' | 'document';
+}
+export const useClientInvoices = (t = 0) => useRpc<ClientInvoice>('client_portal_invoices', t);

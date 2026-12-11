@@ -1317,3 +1317,20 @@ A lépések pontosan: `supabase/BILLING.md` 2. szakasz.
 
 Adatkezelés: a számlákat csak a kibocsátó saját fiókja látja; a tulajdonos delegáltja sem.
 Visszavonás: `checks/billing-rollback.sql`.
+
+## 41. Számlázz.hu, 2. fázis: a számlák és a projektek (`supabase/BILLING.md` 3. pont)
+
+**Sorrend: a 40. pont migrációja → ez a migráció → deploy.** Az 1. fázissal együtt is mehet.
+
+1. SQL Editor: `supabase/migrations/20261212000100_billing_projects.sql` (újrafuttatható).
+   A `project_payments` kap egy `billing_invoice_id` oszlopot és egy új eredetet
+   (`szamlazz`); meglévő sor nem változik.
+2. Deploy: a `/api/szamlazz` `pdf` művelete az ügyfelet is kiszolgálja (csak a saját
+   projektjéhez csatolt számlára); a `szamlazz-sync` naponta felzárkóztatja az előre
+   dátumozott jóváírásokat.
+3. Portál: Projekt → Fizetési ütemterv → **Számla** a részletnél. Az ügyfélportálon a
+   projekt alatt megjelenik a **Számlák** rész.
+
+Adatkezelés: az ügyfél a saját, jelenleg hozzá rendelt projektjeinek számláit látja
+(szám, dátumok, összeg, állapot, PDF). A delegált és a csapat csak a befizetést látja az
+ütemtervben, a számlát nem. Visszavonás: `checks/billing-projects-rollback.sql`.

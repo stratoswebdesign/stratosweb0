@@ -11,7 +11,7 @@ import {
   useClientMe, useClientProjects, useClientUploads, useSharedDocuments, type ClientProject, type SharedDocument,
 } from '@/lib/clientPortal';
 import {
-  requestMeetingChange, sendDemoFeedback, useClientDemos, useClientFeedback, useClientHelp, useClientMeetingRequests, useClientMeetings,
+  requestMeetingChange, sendDemoFeedback, useClientDemos, useClientInvoices, type ClientInvoice, useClientFeedback, useClientHelp, useClientMeetingRequests, useClientMeetings,
   withdrawMeetingRequest, type ClientDemo, type ClientFeedback, type ClientMeeting, type ClientMeetingRequest,
 } from '@/lib/clientView';
 import {
@@ -24,6 +24,8 @@ import { BookingPage } from '@/features/client/ClientBooking';
 import { ThemeSwitch } from '@/components/ThemeSwitch';
 import { LanguageSwitch } from '@/features/i18n/LanguageGate';
 import { getLang, intlLocale, t } from '@/lib/i18n';
+import { downloadInvoicePdf } from '@/lib/billing';
+import { money } from '@/lib/money';
 
 /**
  * THE CLIENT PORTAL — what a client account sees, in Hungarian.
@@ -99,6 +101,7 @@ function ProjectsPage() {
   const asks = useClientRequestsMine(tick);
   const messages = useClientMessages(tick);
   const surveys = useClientSurveys(tick);
+  const invoices = useClientInvoices(tick);
   const names = new Map(projects.rows.map((p) => [p.project_id, p.project_name]));
   return (
     <>
@@ -130,6 +133,7 @@ function ProjectsPage() {
                   feedback={feedback.rows} approvals={approvals.rows} onChanged={refresh} />
                 <ProjectMessages projectId={p.project_id} rows={messages.rows.filter((m) => m.project_id === p.project_id)}
                   state={messages.state} onChanged={refresh} />
+                <ProjectInvoices rows={invoices.rows.filter((i) => i.project_id === p.project_id)} state={invoices.state} />
               </li>
             ))}
           </ul>
@@ -161,6 +165,53 @@ function ProjectDemos({ rows, state, feedback, approvals, onChanged }: {
           <DemoFeedback demo={d} mine={feedback.filter((f) => f.demo_id === d.demo_id)} onChanged={onChanged} />
         </article>
       ))}
+    </section>
+  );
+}
+
+const INVOICE_HU: Record<ClientInvoice['state'], [string, 'good' | 'warn' | 'bad' | 'neutral']> = {
+  paid: ['Fizetve', 'good'], partial: ['Részben fizetve', 'warn'], overdue: ['Lejárt', 'bad'], open: ['Fizetésre vár', 'neutral'],
+  cancelled: ['Sztornózva', 'neutral'], settled: ['Rendezve', 'neutral'], document: ['Dokumentum', 'neutral'],
+};
+const day = (d: string | null) => (d ? new Date(`${d}T12:00:00`).toLocaleDateString(intlLocale('hu-HU'), { dateStyle: 'medium' }) : '—');
+
+/** The invoices of this project (Számlázz.hu, 20261212000100): state, dates, the PDF. */
+function ProjectInvoices({ rows, state }: { rows: ClientInvoice[]; state: string }) {
+  const [busy, setBusy] = useState<string | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  if (state === 'error') return <p className="t-note">{t('A számlák most nem tölthetők be.')}</p>;
+  if (rows.length === 0) return null;
+  const pdf = async (i: ClientInvoice) => {
+    setBusy(i.invoice_id);
+    setProblem(await downloadInvoicePdf(i.invoice_id, i.number, t('A PDF most nem tölthető le. Próbáld újra pár perc múlva.')));
+    setBusy(null);
+  };
+  return (
+    <section aria-label={t('Számlák')} className="grid gap-2" data-client-invoices>
+      <p className="t-section">{t('Számlák')}</p>
+      <ul className="grid gap-1.5">
+        {rows.map((i) => {
+          const [label, tone] = INVOICE_HU[i.state] ?? [i.state, 'neutral'];
+          return (
+            <li key={i.invoice_id} className="flex flex-wrap items-center justify-between gap-2 rounded-sm border border-hairline px-3 py-2" data-client-invoice={i.number}>
+              <div className="min-w-0 text-[13px]">
+                <p className="text-paper">{i.number} <Badge tone={tone}>{t(label)}</Badge></p>
+                <p className="t-note">
+                  <span className="num">{money(Number(i.gross), i.currency)}</span>
+                  {' · '}{t('kelt: {date}', { date: day(i.issued_on) })}
+                  {i.state === 'paid' && i.paid_on ? ` · ${t('fizetve: {date}', { date: day(i.paid_on) })}`
+                    : i.due_on && i.state !== 'cancelled' ? ` · ${t('fizetési határidő: {date}', { date: day(i.due_on) })}` : ''}
+                </p>
+              </div>
+              <Button size="sm" variant="quiet" className={TOUCH} disabled={busy === i.invoice_id} onClick={() => void pdf(i)}
+                      aria-label={t('{number} letöltése PDF-ben', { number: i.number })}>
+                <Download size={12} aria-hidden="true" /> PDF
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+      {problem && <p role="alert" className="text-xs text-danger">{problem}</p>}
     </section>
   );
 }

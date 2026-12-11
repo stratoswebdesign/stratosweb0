@@ -8,6 +8,8 @@
 //                 next number is asked for at most once a day
 //   2. the net    unpaid invoices not read for a day are read again, in case
 //                 a payment notice (szamlazz-ipn.mjs) was missed
+//   3. the day    a linked invoice's payment dated ahead enters the project's
+//                 payment schedule on its day (billing_mirror_due)
 // Nothing personal and no key is logged: counts only.
 // =============================================================================
 import { createClient } from '@supabase/supabase-js';
@@ -30,6 +32,9 @@ export async function run(db, { now = new Date(), budgetMs = BUDGET_MS } = {}) {
     refreshed += r.refreshed;
     if (r.error) console.error('[szamlazz-sync] issuer step failed');
   }
+  // Phase 2 (20261212000100): a payment dated ahead enters the project's
+  // schedule on its day. Absent before that migration — then nothing to do.
+  await db.rpc('billing_mirror_due').then(() => null, () => null);
   console.log('[szamlazz-sync]', JSON.stringify({ issuers: issuers?.length ?? 0, read, refreshed }));
   return { issuers: issuers?.length ?? 0, read, refreshed };
 }

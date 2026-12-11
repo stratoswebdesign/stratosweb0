@@ -351,5 +351,26 @@
  "Partly paid": {
   "hu": "Részben fizetve",
   "de": "Teilweise bezahlt"
+ },
+ "Link an invoice to {label}": {
+  "hu": "Számla csatolása ehhez: {label}",
+  "de": "Rechnung mit {label} verknüpfen"
+ },
+ "Invoice": {
+  "hu": "Számla",
+  "de": "Rechnung"
+ },
+ "Invoices for {label}": {
+  "hu": "Számlák ehhez: {label}",
+  "de": "Rechnungen zu {label}"
+ },
+ "Invoices for the project": {
+  "hu": "A projekt számlái",
+  "de": "Rechnungen des Projekts"
+ },
+ "Link a Számlázz.hu invoice": {
+  "hu": "Számlázz.hu-s számla csatolása",
+  "en": "Link a Számlázz.hu invoice",
+  "de": "Számlázz.hu-Rechnung verknüpfen"
  }
 }

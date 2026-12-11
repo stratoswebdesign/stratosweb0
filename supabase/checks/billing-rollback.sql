@@ -4,7 +4,8 @@
 -- DESTRUCTIVE for the copies only: every invoice here is a copy of what
 -- Számlázz.hu holds and is read again on the next import. The sealed Agent
 -- keys are deleted too; enter them again in Settings after re-applying.
--- Nothing outside the billing_* objects is touched.
+-- Nothing outside the billing_* objects is touched. If phase 2 is applied
+-- (20261212000100), run billing-projects-rollback.sql first.
 -- =============================================================================
 begin;
 drop function if exists billing_state(billing_invoices);

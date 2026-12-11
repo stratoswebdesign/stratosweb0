@@ -134,5 +134,10 @@
  "The payment could not be saved. Check that this account is the portal owner, then try again.": {
   "hu": "A befizetést nem sikerült menteni. Ellenőrizd, hogy ez a fiók a portál tulajdonosa, majd próbáld újra.",
   "de": "Die Zahlung konnte nicht gespeichert werden. Prüfen Sie, ob dieses Konto der Portal-Inhaber ist, und versuchen Sie es erneut."
+ },
+ "This payment comes from Számlázz.hu. Change it there; it follows within minutes.": {
+  "hu": "Ez a befizetés a Számlázz.hu-ból jön. Ott módosítsd; perceken belül ide is átkerül.",
+  "en": "This payment comes from Számlázz.hu. Change it there; it follows within minutes.",
+  "de": "Diese Zahlung stammt aus Számlázz.hu. Ändere sie dort; sie folgt innerhalb von Minuten."
  }
 }

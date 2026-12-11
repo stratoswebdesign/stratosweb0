@@ -58,7 +58,7 @@ function agent(invoices: Record<string, string>, opts: { refuse?: boolean } = {}
 
 type Row = Record<string, unknown>;
 /** Enough of supabase-js for the billing code: filters, order, limit, update, upsert, delete, rpc. */
-function fakeDb(tables: Record<string, Row[]>, opts: { userSees?: (t: string, r: Row) => boolean } = {}) {
+function fakeDb(tables: Record<string, Row[]>, opts: { userSees?: (t: string, r: Row) => boolean; clientInvoices?: Row[] } = {}) {
   const stored: { issuer: string; doc: Row; source: string }[] = [];
   function q(table: string) {
     const rows = (tables[table] ??= []);
@@ -103,6 +103,7 @@ function fakeDb(tables: Record<string, Row[]>, opts: { userSees?: (t: string, r:
     tables,
     from: q,
     rpc: async (fn: string, args: { p_issuer: string; p_doc: Row; p_source: string }) => {
+      if (fn === 'client_portal_invoices' && opts.clientInvoices) return { data: opts.clientInvoices, error: null };
       if (fn !== 'billing_store_invoice') return { error: { code: '42883' } };
       stored.push({ issuer: args.p_issuer, doc: args.p_doc, source: args.p_source });
       const inv = (tables.billing_invoices ??= []);
@@ -247,10 +248,10 @@ const post = (body: unknown, token = 'session') => new Request('https://stratosw
   method: 'POST', headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify(body),
 });
 
-function wire(tables: Record<string, Row[]>, mine: boolean) {
+function wire(tables: Record<string, Row[]>, mine: boolean, clientInvoices?: Row[]) {
   const server = fakeDb(tables);
   // The person's session sees the issuer only when row security says it is theirs.
-  const user = fakeDb(tables, { userSees: () => mine });
+  const user = fakeDb(tables, { userSees: () => mine, clientInvoices });
   apiClients.user = () => user as never;
   apiClients.server = () => server as never;
   return server;
@@ -310,6 +311,25 @@ test('/api/szamlazz pdf: the person\'s own invoice, straight from Számlázz.hu'
   expect(res.headers.get('content-type')).toBe('application/pdf');
   expect(Buffer.from(await res.arrayBuffer()).toString('utf8')).toBe('%PDF-1.4');
   expect(asked[0].pdf).toBe(true);
+});
+
+test('/api/szamlazz pdf for a client: only an invoice their client API lists', async () => {
+  const INV = '00000000-0000-4000-8000-000000000201';
+  const tables: Record<string, Row[]> = {
+    billing_issuers: [{ id: ISSUER, prefixes: ['E-STR'], first_year: 2026 }],
+    billing_issuer_keys: [{ issuer_id: ISSUER, key_enc: lib.sealKey(KEY) }],
+    billing_invoices: [{ id: INV, issuer_id: ISSUER, number: 'E-STR-2026-1' }, { id: '00000000-0000-4000-8000-000000000202', issuer_id: ISSUER, number: 'E-STR-2026-2' }],
+  };
+  // Row security hides the ledger from the client; their function lists one invoice.
+  wire(tables, false, [{ invoice_id: INV, number: 'E-STR-2026-1' }]);
+  const asked = agent({ 'E-STR-2026-1': szamla('E-STR-2026-1'), 'E-STR-2026-2': szamla('E-STR-2026-2') });
+  const res = await handler(post({ op: 'pdf', invoice_id: INV }));
+  expect(res.status).toBe(200);
+  expect(res.headers.get('content-type')).toBe('application/pdf');
+  expect((await handler(post({ op: 'pdf', invoice_id: '00000000-0000-4000-8000-000000000202' }))).status).toBe(404);
+  expect(asked.map((a) => a.number)).toEqual(['E-STR-2026-1']);
+  // A client never reaches the issuer's operations.
+  expect((await handler(post({ op: 'sync', issuer_id: ISSUER }))).status).toBe(404);
 });
 
 /* ---------------------------------------------------- the payment notice */
