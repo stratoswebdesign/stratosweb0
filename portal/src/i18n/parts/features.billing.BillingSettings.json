@@ -139,5 +139,46 @@
  "Disconnected. The invoices read so far stay; nothing new is read.": {
   "hu": "Kapcsolat bontva. Az eddig beolvasott számlák megmaradnak; újat nem olvasunk be.",
   "de": "Getrennt. Die bisher gelesenen Rechnungen bleiben; Neues wird nicht gelesen."
+ },
+ "That does not look like an invoice number. Paste one from the series, like D-ABC-2026-3.": {
+  "hu": "Ez nem tűnik számlaszámnak. Másolj be egyet a sorozatból, például: D-ABC-2026-3.",
+  "de": "Das sieht nicht wie eine Rechnungsnummer aus. Füge eine aus der Serie ein, etwa D-ABC-2026-3."
+ },
+ "The series {prefix} is already read.": {
+  "hu": "A(z) {prefix} sorozatot már olvassuk.",
+  "de": "Die Serie {prefix} wird bereits gelesen."
+ },
+ "Series {prefix} added. It is read from {year} on, in the background.": {
+  "hu": "A(z) {prefix} sorozat felvéve. {year}-től olvassuk be, a háttérben.",
+  "de": "Serie {prefix} hinzugefügt. Sie wird ab {year} im Hintergrund gelesen."
+ },
+ "Stop reading the series {prefix}? The invoices read so far stay.": {
+  "hu": "Leállítod a(z) {prefix} sorozat olvasását? Az eddig beolvasott számlák megmaradnak.",
+  "de": "Lesen der Serie {prefix} beenden? Die bisher gelesenen Rechnungen bleiben."
+ },
+ "The series {prefix} is no longer read.": {
+  "hu": "A(z) {prefix} sorozatot már nem olvassuk.",
+  "de": "Die Serie {prefix} wird nicht mehr gelesen."
+ },
+ "Number series read": {
+  "hu": "Beolvasott számlaszám-sorozatok",
+  "de": "Gelesene Nummernserien"
+ },
+ "Stop reading the series {prefix}": {
+  "hu": "A(z) {prefix} sorozat olvasásának leállítása",
+  "de": "Lesen der Serie {prefix} beenden"
+ },
+ "Another series": {
+  "hu": "További sorozat",
+  "de": "Weitere Serie"
+ },
+ "For pro formas (díjbekérő) or a second invoice book: paste any number from it.": {
+  "hu": "Díjbekérőkhöz vagy második számlatömbhöz: másolj be belőle bármelyik számot.",
+  "de": "Für Proformas (díjbekérő) oder ein zweites Rechnungsbuch: füge eine beliebige Nummer daraus ein.",
+  "en": "For pro formas (díjbekérő) or a second invoice book: paste any number from it."
+ },
+ "Add series": {
+  "hu": "Sorozat felvétele",
+  "de": "Serie hinzufügen"
  }
 }

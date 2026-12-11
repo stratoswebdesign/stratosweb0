@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 import { Badge, Button, Field, Input, Panel, SectionHeader, Select, Skeleton } from '@/components/ui';
 import { intlLocale, t } from '@/lib/i18n';
 import {
-  billingStatus, connectBilling, createIssuer, disconnectBilling, prefixOf, syncBilling, useBillingIssuers,
+  billingStatus, connectBilling, createIssuer, disconnectBilling, prefixOf, syncBilling, updateIssuer, useBillingIssuers,
   type BillingIssuer, type BillingSeries,
 } from '@/lib/billing';
 
@@ -112,6 +113,25 @@ function Issuer({ issuer, series, count, onChange }: {
     onChange(r.error ? { ok: false, text: r.error } : { ok: true, text: ok(r) });
   };
   const reading = series.some((s) => !s.complete && s.last_n === 0 && !s.probed_at);
+  // More series: a pro forma (díjbekérő) or a second invoice book has its own prefix.
+  const [sample, setSample] = useState('');
+  const addSeries = async () => {
+    const p = prefixOf(sample);
+    if (!p) return onChange({ ok: false, text: t('That does not look like an invoice number. Paste one from the series, like D-ABC-2026-3.') });
+    if (issuer.prefixes.some((x) => x.toLowerCase() === p.toLowerCase())) return onChange({ ok: false, text: t('The series {prefix} is already read.', { prefix: p }) });
+    setBusy(true);
+    const problem = await updateIssuer(issuer.id, { prefixes: [...issuer.prefixes, p] });
+    setBusy(false);
+    if (!problem) setSample('');
+    onChange(problem ? { ok: false, text: problem } : { ok: true, text: t('Series {prefix} added. It is read from {year} on, in the background.', { prefix: p, year: issuer.first_year }) });
+  };
+  const removeSeries = async (p: string) => {
+    if (!window.confirm(t('Stop reading the series {prefix}? The invoices read so far stay.', { prefix: p }))) return;
+    setBusy(true);
+    const problem = await updateIssuer(issuer.id, { prefixes: issuer.prefixes.filter((x) => x !== p) });
+    setBusy(false);
+    onChange(problem ? { ok: false, text: problem } : { ok: true, text: t('The series {prefix} is no longer read.', { prefix: p }) });
+  };
 
   return (
     <div className="grid gap-2" data-billing-issuer={connected ? 'connected' : 'off'}>
@@ -128,6 +148,30 @@ function Issuer({ issuer, series, count, onChange }: {
             <p className="t-note">{series.map((s) => `${s.prefix}-${s.year}: ${s.last_n}${s.complete ? ' ✓' : ''}`).join(' · ')}</p>
           )}
           {reading && <p className="t-note">{t('The first import is running: a few dozen invoices every five minutes.')}</p>}
+          <div className="grid gap-1" data-billing-series>
+            <p className="label">{t('Number series read')}</p>
+            <ul className="flex flex-wrap gap-1.5">
+              {issuer.prefixes.map((p) => (
+                <li key={p} className="inline-flex items-center gap-1 rounded-sm border border-hair px-2 py-0.5 font-data text-[12px] text-paper">
+                  {p}
+                  {issuer.prefixes.length > 1 && (
+                    <button type="button" disabled={busy} aria-label={t('Stop reading the series {prefix}', { prefix: p })} onClick={() => void removeSeries(p)}
+                            className="text-haze hover:text-paper focus-visible:outline-2 focus-visible:outline-signal">
+                      <X size={11} aria-hidden="true" />
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {issuer.prefixes.length < 10 && (
+              <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); if (sample.trim() && !busy) void addSeries(); }}>
+                <Field id={`billing-series-${issuer.id}`} label={t('Another series')} hint={t('For pro formas (díjbekérő) or a second invoice book: paste any number from it.')}>
+                  <Input id={`billing-series-${issuer.id}`} value={sample} onChange={(e) => setSample(e.target.value)} placeholder="D-ABC-2026-3" spellCheck={false} className="w-56" />
+                </Field>
+                <Button type="submit" size="sm" disabled={!sample.trim() || busy}>{t('Add series')}</Button>
+              </form>
+            )}
+          </div>
           {issuer.last_error && <p className="text-danger">{t('Számlázz.hu answered with an error: {why}', { why: issuer.last_error })}</p>}
           <div className="grid gap-1">
             <p className="label">{t('Payment notice URL (IPN)')}</p>

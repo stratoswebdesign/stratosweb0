@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase, isConfigured } from '@/lib/supabase';
 import { t } from '@/lib/i18n';
+import type { LedgerInvoice } from '@/lib/billingStats';
 
 /**
  * Számlázz.hu (20261211000100_billing.sql, supabase/BILLING.md): the issuers
@@ -174,4 +175,62 @@ export async function downloadInvoicePdf(id: string, number: string, failText = 
   } catch {
     return failText;
   }
+}
+
+/* ------------------------------------------------ phase 3: the dashboard */
+
+export interface LedgerIssuer { id: string; name: string; vat_status: 'aam' | 'vat'; connected_at: string | null; synced_at: string | null; last_error: string | null }
+
+const LEDGER_COLUMNS = 'id, issuer_id, number, kind, issued_on, fulfilled_on, due_on, currency, net, gross, paid, paid_on, cancelled, test, '
+  + 'buyer_name, buyer_tax_number, project_id, payment_method, billing_state, payments:billing_invoice_payments(paid_on, amount, method)';
+const PAGE = 1000;
+
+/**
+ * Every invoice of this account's issuers, with its payments — what the
+ * Invoicing screen is computed from (lib/billingStats.ts). Row security hands
+ * an account its own issuers' invoices and nobody else's; `none` is an account
+ * that has no issuer.
+ */
+export function useBillingLedger(reloadToken = 0) {
+  const [issuers, setIssuers] = useState<LedgerIssuer[]>([]);
+  const [rows, setRows] = useState<LedgerInvoice[]>([]);
+  const [state, setState] = useState<State | 'none'>(isConfigured ? 'loading' : 'unconfigured');
+  const load = useCallback(async () => {
+    if (!isConfigured) return;
+    const { data, error } = await supabase.from('billing_issuers').select('id, name, vat_status, connected_at, synced_at, last_error').order('created_at');
+    if (error) { console.error('[billing_issuers]', error.code); setState(error.code === 'PGRST205' || error.code === '42P01' ? 'missing' : 'error'); return; }
+    const list = (data ?? []) as LedgerIssuer[];
+    setIssuers(list);
+    if (list.length === 0) { setState('none'); return; }
+    const all: LedgerInvoice[] = [];
+    for (let from = 0; ; from += PAGE) {
+      const page = await supabase.from('billing_invoices').select(LEDGER_COLUMNS).order('issued_on', { ascending: false }).order('number', { ascending: false }).range(from, from + PAGE - 1);
+      if (page.error) { console.error('[billing_invoices]', page.error.code); setState('error'); return; }
+      const got = (page.data ?? []) as unknown as (LedgerInvoice & { payments: { paid_on: string; amount: number | string; method: string | null }[] | null })[];
+      for (const r of got) {
+        all.push({ ...r, net: Number(r.net), gross: Number(r.gross), paid: Number(r.paid),
+          payments: (r.payments ?? []).map((p) => ({ ...p, amount: Number(p.amount) })) });
+      }
+      if (got.length < PAGE) break;
+    }
+    setRows(all);
+    setState('ready');
+  }, []);
+  useEffect(() => { void load(); }, [load, reloadToken]);
+  return { issuers, rows, state, reload: load };
+}
+
+let issuerAsked: Promise<boolean> | null = null;
+/** Whether this account invoices as anybody — decides if the Invoicing screen is in the menu. Asked once per page load. */
+export function useHasIssuer(enabled: boolean): boolean {
+  const [has, setHas] = useState(false);
+  useEffect(() => {
+    if (!enabled || !isConfigured) return;
+    issuerAsked ??= Promise.resolve(supabase.from('billing_issuers').select('id', { count: 'exact', head: true }))
+      .then(({ count, error }) => !error && (count ?? 0) > 0, () => false);
+    let live = true;
+    void issuerAsked.then((v) => { if (live) setHas(v); });
+    return () => { live = false; };
+  }, [enabled]);
+  return has;
 }

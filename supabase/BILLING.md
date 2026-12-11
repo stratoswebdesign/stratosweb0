@@ -18,9 +18,13 @@ A tulajdonos döntései (2026-12-11):
 | --- | --- | --- |
 | 1. Alapok | kibocsátó, titkosított kulcs, számlák és befizetések beolvasása, IPN, beállítás-kártya | kész (1. pont) |
 | 2. Szinkron | kifizetett számla → a projekt fizetési ütemterve; ügyfélportál PDF-fel | kész (3. pont) |
-| 3. Dashboard | havi számlázás/befolyás, ügyfelenként, fizetési napok, legnagyobb ügyfelek | |
+| 3. Dashboard | havi számlázás/befolyás, ügyfelenként, fizetési napok, legnagyobb ügyfelek | kész (4. pont) |
 | 4. Kiállítás | számla, díjbekérő, sztornó, e-mail, befizetés rögzítése — előnézettel | |
 | 5. Jarvis + csatlakozó | lekérdezés és kiállítás jóváhagyással | |
+
+**Sorrend (tulajdonosi kérés, 2026-12-11):** a 4. fázis előtt jön a Portál arculati
+frissítése, hogy a Portál a nyilvános oldal arculatát kövesse. Ez nem a számlázás része,
+de az új képernyőket (Számlázás, csatoló ablak, ügyfélportál számlái) is érinti.
 
 ---
 
@@ -100,10 +104,9 @@ számla jóváírásaiból jön, ehhez nem kell külön bekapcsolni semmit.
   átírom a bejárást.
 - **Hibakód:** az ismeretlen számlaszám 7-es kódot ad. Ezt a dokumentáció lekérdezési oldala
   írja.
-- **Díjbekérők:** csak akkor jönnek be, ha a saját előtagjukat is felveszed. A kártya
-  létrehozáskor egy előtagot kér; többet egyelőre SQL-ből lehet megadni
-  (`update billing_issuers set prefixes = '{E-ABC,D-ABC}' …`). A Portálban a 3. fázis
-  hozza.
+- **Díjbekérők:** csak akkor jönnek be, ha a saját előtagjukat is felveszed: Beállítások →
+  Számlázz.hu → **További sorozat** (másolj be egy számot a sorozatból). Ugyanitt lehet egy
+  sorozat olvasását leállítani; a már beolvasott számlák megmaradnak.
 
 ---
 
@@ -210,3 +213,58 @@ együtt megjelenik.
 - Az ügyfél a csatolás pillanatától látja a számlát. Értesítő e-mail erről nem megy.
 - Előre dátumozott jóváírás a napján kerül az ütemtervbe (ott egy befizetés nem lehet
   jövőbeli).
+
+---
+
+## 4. A 3. fázis: a Számlázás oldal
+
+Új oldal a menüben: **Számlázás** (`/billing`). Adatbázis-változás nincs benne, csak deploy
+kell hozzá.
+
+| Fájl | Mit csinál |
+| --- | --- |
+| `portal/src/pages/billing.tsx` | az oldal |
+| `portal/src/lib/billingStats.ts` | a számítások (import nélkül, külön tesztelve) |
+| `portal/src/lib/billing.ts` | `useBillingLedger()` — a számlák betöltése; `useHasIssuer()` — a menüpont |
+| `portal/src/components/charts.tsx` | `Columns` — oszlopdiagram egy vagy két adatsorral |
+| `tests/billing-stats.spec.ts` | a számítások tesztjei |
+| `scripts/portal-billing-check.mjs` | renderelt ellenőrzés próbaadatokkal (`npm run check:billing:ui`) |
+
+### Ki látja
+
+A menüpont csak annak jelenik meg, akinek van saját kibocsátója. Az oldalt bármely admin
+megnyithatja a címéről, de az adatbázis mindenkinek csak a saját kibocsátója számláit adja
+ki: a delegált és a többi admin üres magyarázó oldalt lát, számlát nem.
+
+### Mi van rajta
+
+- **Fő számok:** az évben számlázott összeg (a tavalyi azonos időszakhoz mérve), az évben
+  befolyt összeg, a most kifizetetlen és a most lejárt összeg, az átlagos fizetési idő.
+- **Havonta:** oszlopdiagram és táblázat — melyik hónapban mennyit számláztál, és mennyi
+  folyt be. Egy hónapra kattintva lent a hónap számlái jelennek meg.
+- **Ügyfelek:** rangsor a számlázott összeg szerint, részaránnyal, átlagos fizetési idővel,
+  a késve fizetett számlák számával és azzal, hogy most mennyivel tartozik. Egy ügyfélre
+  kattintva lent az összes számlája jelenik meg, minden évből.
+- **Mikor fizetnek:** átlag, medián, a határidőre fizetett számlák aránya, és hogy a hónap
+  hányadik napján érkeznek a kifizetések.
+- **Kifizetetlen számlák:** a legrégebben lejárt elöl, PDF-fel.
+- **Számlák:** a teljes lista szűrővel (hónap, ügyfél, állapot, keresés) — kelt, határidő,
+  összeg, a fizetés napja, hány nap alatt fizették ki és mennyit késett; PDF; a csatolt
+  projekt linkje.
+
+### Hogyan számol
+
+- **Számlázva** = számla, előlegszámla, végszámla és helyesbítő számla, a kelte szerint.
+  Nem számít bele a díjbekérő, a szállítólevél, a teszt számla, és a **sztornózott számla a
+  sztornójával együtt** (egyik sem, így nem jelenik meg +X az egyik és −X a másik hónapban).
+- **Befolyt** = az egyes jóváírások a beérkezésük napja szerint, akármelyik évi számlához
+  tartoznak.
+- Alanyi adómentes kibocsátónál az összegek bruttók; ÁFA-körösnél a „Számlázva” nettó, a
+  befolyt és a kifizetetlen összeg bruttó.
+- **Fizetési idő** = a számla keltétől a teljes kifizetés napjáig. **Késés** = a fizetési
+  határidő utáni napok.
+- Egy ügyfél = egy adószám; adószám nélkül a név (kis- és nagybetű, írásjelek nélkül).
+- Pénznemenként külön számol, átváltás nincs. Több kibocsátónál egyszerre egy látszik.
+- A **Bevétel** oldal mást mutat: a projektek fizetési ütemtervébe rögzített befizetéseket.
+  A Számlázás a számlákat magukat, projekt nélkülieket is.
+

@@ -1334,3 +1334,12 @@ Visszavonás: `checks/billing-rollback.sql`.
 Adatkezelés: az ügyfél a saját, jelenleg hozzá rendelt projektjeinek számláit látja
 (szám, dátumok, összeg, állapot, PDF). A delegált és a csapat csak a befizetést látja az
 ütemtervben, a számlát nem. Visszavonás: `checks/billing-projects-rollback.sql`.
+
+## 42. Számlázz.hu, 3. fázis: a Számlázás oldal (`supabase/BILLING.md` 4. pont)
+
+**Csak deploy.** Adatbázis-változás nincs; a 40–41. pont migrációira épül.
+
+- Új menüpont és oldal: **Számlázás** (`/billing`) — csak annak a fióknak, amelyiknek saját
+  kibocsátója van. Havi számlázott és befolyt összeg, ügyfélrangsor, fizetési szokások,
+  kifizetetlen számlák, szűrhető számlalista PDF-fel.
+- Beállítások → Számlázz.hu: további számlaszám-sorozat (például díjbekérő) vehető fel.

@@ -2,13 +2,14 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNod
 import { NavLink, Outlet, useLocation, useMatch } from 'react-router-dom';
 import {
   Activity, Building2, CalendarCheck, CalendarClock, ChartLine, Clock, FileStack, FolderKanban, HeartHandshake, Image, Inbox, LayoutDashboard, LifeBuoy, LogOut,
-  ArrowDownUp, Mail, Menu, NotebookPen, RefreshCw, ScrollText, Settings, Sparkles, Target, Trash2, Users, Wallet, X,
+  ArrowDownUp, Mail, Menu, NotebookPen, ReceiptText, RefreshCw, ScrollText, Settings, Sparkles, Target, Trash2, Users, Wallet, X,
 } from 'lucide-react';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { ThemeSwitch } from '@/components/ThemeSwitch';
 import { LanguageSwitch } from '@/features/i18n/LanguageGate';
 import { can, canAccess, ROLE_LABELS, type Capability } from '@/lib/permissions';
 import { useScope } from '@/lib/scope';
+import { useHasIssuer } from '@/lib/billing';
 import { supabase } from '@/lib/supabase';
 import { useHealth } from '@/lib/health';
 import { ENVIRONMENTS, RANGES } from '@/lib/analytics';
@@ -48,7 +49,7 @@ import { t } from '@/lib/i18n';
  * than as furniture belonging to whichever screen happened to draw them.
  */
 
-interface NavItem { to: string; label: string; icon: typeof LayoutDashboard; cap: Capability }
+interface NavItem { to: string; label: string; icon: typeof LayoutDashboard; cap: Capability; /** Shown only to an account that invoices as somebody (billing_issuers). */ issuerOnly?: boolean }
 
 /**
  * The products. Order is the reading order of the whole product, and it follows
@@ -90,6 +91,9 @@ const PRIMARY: NavItem[] = [
   { to: '/projects',  label: 'Projects',  icon: FolderKanban,    cap: 'view_projects' },
   // What came in and what is coming: built from the payments, owner-only.
   { to: '/revenue',   label: 'Revenue',   icon: Wallet,          cap: 'view_projects' },
+  // The invoices themselves, from Számlázz.hu: only for the account they are
+  // issued from — not the owner's delegates (supabase/BILLING.md).
+  { to: '/billing',   label: 'Invoicing', icon: ReceiptText,     cap: 'manage_settings', issuerOnly: true },
   // The free programme: its own pipeline and its own projects. Owner-only,
   // like Projects (see OWNER_CAPABILITIES).
   { to: '/impact',    label: 'Impact',    icon: HeartHandshake,  cap: 'view_impact' },
@@ -128,6 +132,7 @@ const TITLES: { path: string; title: string }[] = [
   { path: '/system', title: 'System' },
   { path: '/projects', title: 'Projects' },
   { path: '/revenue', title: 'Revenue' },
+  { path: '/billing', title: 'Invoicing' },
   { path: '/data', title: 'Import & export' },
   { path: '/impact', title: 'Impact' },
   { path: '/documents', title: 'Documents' },
@@ -205,7 +210,8 @@ export function PortalShell() {
     return () => window.removeEventListener('keydown', onKey);
   }, [jarvis, toggleJarvis]);
 
-  const primary = PRIMARY.filter((n) => canAccess(profile, n.cap));
+  const invoices = useHasIssuer(canAccess(profile, 'manage_settings'));
+  const primary = PRIMARY.filter((n) => canAccess(profile, n.cap) && (!n.issuerOnly || invoices));
   const secondary = SECONDARY.filter((n) => canAccess(profile, n.cap));
 
   const title = leadDetail ? t('Lead')
