@@ -130,13 +130,13 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean
     return (
       <div className="grid min-h-dvh place-items-center px-6 text-center">
         <div className="max-w-md">
-          <p className="font-data text-[11px] uppercase tracking-[0.18em] text-danger">{t('Something broke')}</p>
+          <p className="text-[12px] font-[520] text-danger">{t('Something broke')}</p>
           <p className="mt-2 text-sm text-haze">
             {t('The portal hit an error it could not recover from. Reloading usually clears it.')}
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 rounded-sm border border-hair px-4 py-2 font-data text-[11px] uppercase tracking-[0.14em] hover:bg-flare"
+            className="mt-4 rounded-sm border border-hair px-4 py-2 text-[12px] font-[520] hover:bg-flare"
           >
             {t('Reload')}
           </button>

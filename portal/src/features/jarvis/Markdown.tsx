@@ -62,7 +62,7 @@ export function Markdown({ text }: { text: string }) {
         <div key={k} className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-[12px]">
             <thead>
-              <tr>{cells(head).map((c, j) => <th key={j} className="border-b border-hair px-2 py-1 font-data text-[10px] uppercase tracking-[0.12em] text-haze">{inline(c, `${k}h${j}`)}</th>)}</tr>
+              <tr>{cells(head).map((c, j) => <th key={j} className="border-b border-hair px-2 py-1 text-[12px] font-[520] text-haze">{inline(c, `${k}h${j}`)}</th>)}</tr>
             </thead>
             <tbody>
               {body.map((r, ri) => (

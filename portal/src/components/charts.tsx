@@ -47,7 +47,7 @@ import { intlLocale, t } from '@/lib/i18n';
 // CSS variables work only in `style`, not in SVG presentation attributes.
 const AXIS = 'rgb(var(--c-fg) / 0.09)';
 // The line is a stroke, so it takes the readable variant: yellow in dark, amber in light.
-const ACCENT = 'rgb(var(--c-signal-ink))';
+const ACCENT = 'rgb(var(--c-data))';
 
 /* =================================================================== line == */
 
@@ -287,7 +287,7 @@ function niceTop(value: number): number {
   return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
 }
 
-const COLUMN_INK = { signal: 'rgb(var(--c-signal-ink))', chrome: 'rgb(var(--c-chrome))' } as const;
+const COLUMN_INK = { signal: 'rgb(var(--c-data))', chrome: 'rgb(var(--c-data-2))' } as const;
 
 /**
  * Columns per period, one or two series on ONE scale — invoiced and collected
@@ -481,7 +481,7 @@ export function Segmented<T extends string>({
   label: string;
 }) {
   return (
-    <div role="group" aria-label={label} className="flex rounded-sm border border-hair">
+    <div role="group" aria-label={label} className="flex gap-0.5 rounded-sm border border-hair p-0.5">
       {options.map(({ id, label: text }) => (
         <button
           key={id}
@@ -489,7 +489,7 @@ export function Segmented<T extends string>({
           aria-pressed={value === id}
           onClick={() => onChange(id)}
           className={cn(
-            'px-2.5 py-1 font-data text-[10px] uppercase tracking-[0.14em] transition-colors',
+            'rounded-[7px] px-2.5 py-1 text-[12px] font-[520] transition-colors',
             'focus-visible:outline-2 focus-visible:outline-signal',
             value === id ? 'bg-flare text-paper' : 'text-haze hover:text-paper',
           )}

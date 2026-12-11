@@ -1343,3 +1343,21 @@ Adatkezelés: az ügyfél a saját, jelenleg hozzá rendelt projektjeinek száml
   kibocsátója van. Havi számlázott és befolyt összeg, ügyfélrangsor, fizetési szokások,
   kifizetetlen számlák, szűrhető számlalista PDF-fel.
 - Beállítások → Számlázz.hu: további számlaszám-sorozat (például díjbekérő) vehető fel.
+
+## 43. A Portál arculati frissítése — MINTA, jóváhagyásra vár (`design/portal-arculat`)
+
+**Csak deploy, adatbázis-változás nincs. Még nincs élesítve és nincs jóváhagyva.**
+
+A Portál a nyilvános oldal arculatát kapja: papírszínű háttér (sötétben az oldal sötét
+sávja), lekerekített felületek, fekete elsődleges gomb, Aboreto a képernyők és szakaszok
+nevében, Archivo minden másban, a bejelentkező oldalon a felhők és a repülő.
+
+- Központi rétegben készült el: `portal/src/styles.css` (színek, betűlétra),
+  `portal/tailwind.config.ts` (lekerekítés), `portal/src/components/ui/index.tsx`,
+  `components/charts.tsx`, `components/shell/PortalShell.tsx`, `features/auth/pages.tsx`.
+- Átnézett mintaképernyő: **Számlázás** és a **bejelentkezés**. A többi képernyő az alapokat
+  örökli, de képernyőnként még nincs átnézve (egyedi gombok, címkék maradhattak a régi
+  stílusban).
+- A renderelt ellenőrzők (kontraszt mindkét témában, 390 px) átmennek. A
+  `portal-billing-check.mjs` már az oldal valódi betűivel mér; a többi ellenőrző még
+  tartalék betűvel.

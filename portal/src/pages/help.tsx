@@ -66,7 +66,7 @@ export function HelpCentreScreen() {
                 <p className="text-[13px] text-paper">
                   {a.question} <Badge tone={a.status === 'published' ? 'good' : 'warn'}>{a.status === 'published' ? t('Published') : t('Draft')}</Badge>{' '}
                   {(['en', 'de'] as const).map((l) => (
-                    <span key={l} className={cn('ml-1 font-data text-[10px] uppercase', a.translations?.[l] ? 'text-haze' : 'text-signal line-through')}
+                    <span key={l} className={cn('ml-1 text-[10px] font-[520] uppercase', a.translations?.[l] ? 'text-haze' : 'text-signal line-through')}
                           title={a.translations?.[l] ? t('Text in {language}', { language: LANG_NAMES[l] }) : t('No text in {language} — shown in Hungarian', { language: LANG_NAMES[l] })}>
                       {l}
                     </span>

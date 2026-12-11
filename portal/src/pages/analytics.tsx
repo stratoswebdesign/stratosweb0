@@ -248,7 +248,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-20">
       <div className="mb-2.5 flex items-center gap-3">
-        <h2 id={`${id}-heading`} className="t-section text-chrome">{title}</h2>
+        <h2 id={`${id}-heading`} className="t-head">{title}</h2>
         <span className="h-px flex-1 bg-hairline" aria-hidden="true" />
       </div>
       {children}

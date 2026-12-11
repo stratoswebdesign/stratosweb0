@@ -240,7 +240,7 @@ function MeetingCard({ m, highlight = false, inProgress = false, requests, onCha
   return (
     <article className={cn('grid gap-1 rounded-sm border px-4 py-3', highlight ? 'border-paper/40 bg-deck' : 'border-hairline', m.cancelled && 'opacity-70')}
              data-client-meeting={m.meeting_id} data-highlight={highlight || undefined}>
-      <p className="t-section text-chrome">
+      <p className="t-head">
         {m.cancelled ? <Badge tone="bad">{t('Lemondva')}</Badge> : highlight ? (inProgress ? t('Most zajlik') : t('Következő megbeszélés')) : t('Későbbi időpont')}
       </p>
       <p className={cn('text-[14px] text-paper', m.cancelled && 'line-through')}>{m.title}</p>
@@ -731,7 +731,7 @@ function RequestCard({ request: r, project, onChanged }: { request: ClientReques
   return (
     <div className="grid gap-2 text-[13px]" data-client-ask={r.request_id}>
       <div>
-        <p className="t-section text-chrome">{t('Kérés a Stratostól')} · {project}</p>
+        <p className="t-head">{t('Kérés a Stratostól')} · {project}</p>
         <p className="text-[15px] text-paper">{r.title}</p>
         {r.details && <p className="t-note whitespace-pre-line">{r.details}</p>}
         {r.due_on && <p className={cn('t-note', late && 'text-danger')}>{late ? t('Határidő lejárt: {day}', { day: dayHu(r.due_on) }) : t('Határidő: {day}', { day: dayHu(r.due_on) })}</p>}
@@ -791,7 +791,7 @@ function SurveyCard({ survey, project, onChanged }: { survey: ClientSurvey; proj
   return (
     <div className="grid gap-2 text-[13px]" data-survey-open={survey.survey_id}>
       <div>
-        <p className="t-section text-chrome">{t('Rövid kérdés')} · {project}</p>
+        <p className="t-head">{t('Rövid kérdés')} · {project}</p>
         <p id={`${id}-q`} className="text-[15px] text-paper">{t('Mennyire ajánlanál minket egy ismerősödnek?')}</p>
       </div>
       <div role="radiogroup" aria-labelledby={`${id}-q`} className="flex flex-wrap gap-1">

@@ -170,7 +170,7 @@ export function ImpactScreen() {
             onClick={() => setView(id)}
             aria-current={view === id ? 'page' : undefined}
             className={cn(
-              'rounded-sm px-2.5 py-1.5 font-data text-[10px] uppercase tracking-[0.14em] transition-colors',
+              'rounded-sm px-2.5 py-1.5 text-[12px] font-[520] transition-colors',
               view === id ? 'bg-flare text-paper' : 'text-haze hover:bg-flare hover:text-paper',
             )}
           >

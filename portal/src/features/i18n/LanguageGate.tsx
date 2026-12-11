@@ -106,7 +106,7 @@ export function LanguageSwitch({ className, fallback = 'en' }: { className?: str
           <button key={value} type="button" role="radio" aria-checked={selected} tabIndex={selected ? 0 : -1}
                   data-value={value} lang={value} title={LANG_NAMES[value]} aria-label={LANG_NAMES[value]}
                   onClick={() => void choose(value)}
-                  className={cn('inline-flex min-h-8 items-center rounded-sm px-2 py-1 font-data text-[11px] uppercase tracking-[0.1em]',
+                  className={cn('inline-flex min-h-8 items-center rounded-sm px-2 py-1 text-[12px] font-[520] uppercase tracking-[0.04em]',
                     selected ? 'bg-flare text-paper' : 'text-haze hover:text-paper')}>
             {value}
           </button>

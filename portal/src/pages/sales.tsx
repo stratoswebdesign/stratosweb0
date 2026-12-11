@@ -98,7 +98,7 @@ export function SalesScreen() {
               onClick={() => setView(v.id)}
               aria-current={view === v.id ? 'page' : undefined}
               className={cn(
-                'rounded-sm px-2.5 py-1.5 font-data text-[10px] uppercase tracking-[0.14em] transition-colors',
+                'rounded-sm px-2.5 py-1.5 text-[12px] font-[520] transition-colors',
                 view === v.id ? 'bg-flare text-paper' : 'text-haze hover:bg-flare hover:text-paper',
               )}
             >
@@ -283,7 +283,7 @@ function Board({
             return (
               <section key={stage} aria-label={t(STAGE[stage].label)} className="min-w-0">
                 <header className="mb-2 flex items-baseline justify-between gap-2 border-b border-hairline pb-1.5">
-                  <h2 className="t-section text-chrome">{t(STAGE[stage].label)}</h2>
+                  <h2 className="t-head">{t(STAGE[stage].label)}</h2>
                   <span className="num text-[11px] text-haze">{inStage.length}</span>
                 </header>
                 <p className="t-note mb-2 min-h-[15px]">

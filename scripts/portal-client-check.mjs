@@ -869,11 +869,11 @@ await check('Megjelenés: Rendszer follows the device, live; Világos/Sötét ar
   await sw.waitFor();
   assert(await sw.getByRole('radio', { name: 'Rendszer' }).getAttribute('aria-checked') === 'true', 'default is not Rendszer');
   let t = await themeOf(page);
-  assert(t.theme === 'light' && t.bg === 'rgb(244, 246, 249)' && t.stored === null, `system light: ${JSON.stringify(t)}`);
+  assert(t.theme === 'light' && t.bg === 'rgb(243, 242, 238)' && t.stored === null, `system light: ${JSON.stringify(t)}`);
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
   t = await themeOf(page);
-  assert(t.bg === 'rgb(11, 15, 22)', `system dark bg ${t.bg}`);
+  assert(t.bg === 'rgb(27, 27, 26)', `system dark bg ${t.bg}`);
   // Keyboard: the arrow keys move the choice.
   await sw.getByRole('radio', { name: 'Rendszer' }).focus();
   await page.keyboard.press('ArrowRight');

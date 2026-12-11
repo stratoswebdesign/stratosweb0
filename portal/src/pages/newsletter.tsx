@@ -751,7 +751,7 @@ function SeriesPanel({ reloadToken }: { reloadToken: number }) {
                   <button key={l} type="button" role="tab" aria-selected={l === lang} onClick={() => choose(l)}
                     title={t('{on} of {n} switched on', { on: lit, n: of.length })} data-newsletter-series-tab={l}
                     className={cn('rounded-sm px-2.5 py-1 text-[12px]', l === lang ? 'bg-flare text-paper' : 'text-haze hover:text-paper')}>
-                    {langLabel(l)} <span className="font-data text-[10px] text-haze">{lit}/{of.length}</span>
+                    {langLabel(l)} <span className="num text-[11px] text-haze">{lit}/{of.length}</span>
                   </button>
                 );
               })}
@@ -774,7 +774,7 @@ function SeriesPanel({ reloadToken }: { reloadToken: number }) {
                     data-newsletter-step={s.id} data-enabled={s.enabled}>
                   <div className="grid min-w-0 gap-1">
                     <p className="flex flex-wrap items-center gap-2">
-                      <span className="font-data text-[12px] text-haze">{s.position}.</span>
+                      <span className="num text-[12px] text-haze">{s.position}.</span>
                       <span className="min-w-0 break-words text-paper">{s.subject}</span>
                       <Badge tone={s.enabled ? 'good' : 'neutral'}>{s.enabled ? t('Switched on') : t('Off')}</Badge>
                     </p>

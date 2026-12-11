@@ -49,7 +49,7 @@ export function WaitingOnClient({ projectId, tick, onChanged, send }: { projectI
   return (
     <section aria-label={t('Waiting on the client')} className="border-t border-hairline">
       <div className="flex items-center justify-between gap-2 px-4 pt-3">
-        <h3 className="t-section text-chrome">{t('Waiting on the client')}</h3>
+        <h3 className="t-head">{t('Waiting on the client')}</h3>
         <Button size="sm" onClick={() => { setAdding(!adding); setError(null); }}><Plus size={11} aria-hidden="true" /> {t('Request')}</Button>
       </div>
       <p className="t-note px-4 pb-2 pt-1">{t('The client sees these under “Rád várunk” and marks them done. Open approvals and surveys are listed there too.')}</p>
@@ -125,7 +125,7 @@ export function Messages({ projectId, tick, onChanged, send }: { projectId: stri
   return (
     <section aria-label={t('Messages')} className="border-t border-hairline">
       <div className="flex items-center justify-between gap-2 px-4 pt-3">
-        <h3 className="t-section text-chrome">{t('Messages')} {unread.length > 0 && <Badge tone="warn">{t('{n} new', { n: unread.length })}</Badge>}</h3>
+        <h3 className="t-head">{t('Messages')} {unread.length > 0 && <Badge tone="warn">{t('{n} new', { n: unread.length })}</Badge>}</h3>
         {unread.length > 0 && <button type="button" className={cn('text-[11px] text-haze', link)} onClick={() => void markRead()}>{t('Mark read')}</button>}
       </div>
       <p className="t-note px-4 pb-2 pt-1">{t('One thread with the project\'s clients. Answering marks their messages read.')}</p>
@@ -175,7 +175,7 @@ export function Satisfaction({ projectId, tick, onChanged }: { projectId: string
   return (
     <section aria-label={t('Satisfaction')} className="border-t border-hairline">
       <div className="flex items-center justify-between gap-2 px-4 pt-3">
-        <h3 className="t-section text-chrome">{t('Satisfaction')}</h3>
+        <h3 className="t-head">{t('Satisfaction')}</h3>
         <Button size="sm" disabled={busy} onClick={ask}>{t('Ask now')}</Button>
       </div>
       <p className="t-note px-4 pb-2 pt-1">

@@ -347,11 +347,11 @@ function JarvisButton({ open, onClick, pending = 0, wide = false }: { open: bool
       <span>Jarvis</span>
       {/* Writes waiting for approval — the one number on this button. */}
       {pending > 0 && (
-        <span className="num rounded-sm bg-signal px-1 text-[10px] leading-4 tracking-normal text-black" data-jarvis-pending>
+        <span className="num rounded-full bg-signal px-1.5 text-[10px] leading-4 tracking-normal text-black" data-jarvis-pending>
           {pending}<span className="sr-only"> {t('waiting for approval')}</span>
         </span>
       )}
-      {wide && <kbd className="hidden font-data text-[9px] tracking-normal text-haze xl:inline">{keys}</kbd>}
+      {wide && <kbd className="hidden font-data text-[10px] tracking-normal text-haze xl:inline">{keys}</kbd>}
     </Button>
   );
 }
@@ -368,9 +368,13 @@ function JarvisButton({ open, onClick, pending = 0, wide = false }: { open: bool
  */
 function Lockup() {
   return (
-    <div className="border-b border-hairline px-4 py-3.5">
-      <p className="font-mark text-[15px] leading-none tracking-[0.26em] text-paper">STRATOS</p>
-      <p className="t-section mt-1.5 text-haze">{t('Portal')}</p>
+    <div className="flex items-center gap-2.5 border-b border-hairline px-4 py-4">
+      {/* The site header's lockup: the chrome plane and the wordmark. */}
+      <img src="/assets/img/plane-cursor.png" alt="" width={24} height={24} className="brand-plane h-6 w-6 shrink-0" />
+      <div className="min-w-0">
+        <p className="font-mark text-[15px] leading-none tracking-[0.26em] text-paper">STRATOS</p>
+        <p className="t-note mt-1 leading-none">{t('Portal')}</p>
+      </div>
     </div>
   );
 }
@@ -379,17 +383,17 @@ function Lockup() {
 
 function NavGroup({ items, label, subdued = false }: { items: NavItem[]; label: string; subdued?: boolean }) {
   return (
-    <nav aria-label={label} className="grid gap-px">
+    <nav aria-label={label} className="grid gap-0.5">
       {items.map(({ to, label: text, icon: Icon }) => (
         <NavLink
           key={to}
           to={to}
           end={to === '/'}
           className={({ isActive }) => cn(
-            'group relative flex items-center gap-2.5 rounded-sm py-1.5 pl-2.5 pr-2 transition-colors',
-            subdued ? 'text-[12px]' : 'text-[13px]',
+            'group relative flex items-center gap-2.5 rounded-sm py-[7px] pl-3 pr-2 transition-colors',
+            subdued ? 'text-[13px]' : 'text-[13.5px]',
             isActive
-              ? 'bg-flare text-paper'
+              ? 'bg-flare font-[520] text-paper'
               : cn('hover:bg-flare hover:text-paper', subdued ? 'text-haze' : 'text-haze'),
           )}
         >
@@ -400,7 +404,7 @@ function NavGroup({ items, label, subdued = false }: { items: NavItem[]; label: 
                   section am I in" is the question the sidebar exists to answer. */}
               <span
                 className={cn(
-                  'absolute inset-y-1 left-0 w-0.5 rounded-full',
+                  'absolute inset-y-2 left-1 w-[3px] rounded-full',
                   isActive ? 'bg-signal' : 'bg-transparent',
                 )}
                 aria-hidden="true"
