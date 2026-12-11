@@ -65,9 +65,11 @@ test.describe('the shell', () => {
     // Today (what is due now) sits under the Dashboard, and Bookings (the calls
     // booked from the public page and by clients, 20261018000100) under Today;
     // Notes beside Clients, whose meetings they are mostly written in; the
-    // Newsletter (20261019000100) after Leads, the website's other sign-ups.
+    // Newsletter (20261019000100) after Leads, the website's other sign-ups;
+    // Invoicing (Számlázz.hu, phase 3) after Revenue, and only for an account
+    // that has an issuer of its own.
     expect(labels).toEqual([
-      'Dashboard', 'Today', 'Bookings', 'Analytics', 'Leads', 'Newsletter', 'Sales', 'Clients', 'Notes', 'Hours', 'Projects', 'Revenue', 'Impact', 'Documents', 'System',
+      'Dashboard', 'Today', 'Bookings', 'Analytics', 'Leads', 'Newsletter', 'Sales', 'Clients', 'Notes', 'Hours', 'Projects', 'Revenue', 'Invoicing', 'Impact', 'Documents', 'System',
     ]);
   });
 
@@ -98,11 +100,12 @@ test.describe('the shell', () => {
 
   test('every navigation item is capability-guarded', () => {
     const shell = code('components', 'shell', 'PortalShell.tsx');
-    const items = [...shell.matchAll(/\{ to: '[^']+',\s*label: '[^']+',\s*icon: \w+,\s*cap: '(\w+)' \}/g)];
+    const items = [...shell.matchAll(/\{ to: '[^']+',\s*label: '[^']+',\s*icon: \w+,\s*cap: '(\w+)'(?:, issuerOnly: true)? \}/g)];
     expect(items.length, 'every nav item declares a capability').toBeGreaterThanOrEqual(10);
     // `canAccess`, not `can`: it is the role matrix for every capability except
     // the owner-only project ones, which follow `is_owner()` instead.
-    expect(shell).toMatch(/PRIMARY\.filter\(\(n\) => canAccess\(profile, n\.cap\)\)/);
+    // An issuer-only item (Invoicing) is narrowed further, never widened.
+    expect(shell).toMatch(/PRIMARY\.filter\(\(n\) => canAccess\(profile, n\.cap\) && \(!n\.issuerOnly \|\| invoices\)\)/);
     expect(shell).toMatch(/SECONDARY\.filter\(\(n\) => canAccess\(profile, n\.cap\)\)/);
   });
 
