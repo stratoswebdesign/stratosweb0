@@ -212,6 +212,37 @@ együtt megjelenik.
 - Egy számla elrejthető az ügyfél elől a szem ikonnal (a befizetése ettől még az
   ütemtervben marad).
 
+### Párosítási javaslatok
+
+Sok régi számlát egyenként csatolni lassú, ezért a **Számlázás** oldal tetején megjelenik a
+„Párosítási javaslatok" panel, amíg van mit javasolni (`portal/src/lib/billingMatch.ts`,
+`portal/src/features/billing/LinkSuggestions.tsx`, tesztek: `tests/billing-match.spec.ts`).
+**Csak javasol, magától semmit nem csatol** — minden csatolás a tulajdonos igenje, mert a csatolt
+számlát az ügyfél látja, a befizetését pedig a csapat.
+
+- **Kié a számla.** Az ügyfeleknél (organizations) nincs adószám, ezért: (1) *adószám* — ugyanezzel
+  a vevő-adószámmal már van számla csatolva az ügyfél egy projektjéhez; (2) *név* — a vevő neve és
+  az ügyfél neve megegyezik kis-nagybetű, ékezet, írásjel és cégforma (Kft., Bt., e.v. …) nélkül;
+  (3) *hasonló név* — az egyik név a másik néhány szóval kiegészítve. Ha két ügyfél is illik,
+  nincs javaslat.
+- **Melyik részlet.** Az ügyfél projektjeinek (nem Impact, nem kukában lévő, azonos pénznemű)
+  olyan részlete, amelyen még nincs számla, és az összege **pontosan** a számla bruttója.
+- **Biztos / Ellenőrizd.** „Biztos": az ügyfél adószám vagy név alapján ismert, és egy számlához
+  egy részlet illik. Minden más „Ellenőrizd": hasonló név, több azonos összegű számla és részlet
+  (dátum szerint párosítva), vagy ismeretlen vevő, akinek az összege egyszer fordul elő a szabad
+  számlák között és egyszer a teljes ütemtervben.
+- **Kézzel már rögzített befizetés.** Ha a részleten van kézi befizetés, a számla **csak a
+  projekthez** kerül (az ügyfél látja, de a befizetés nem tükröződik), így ugyanaz a pénz nem
+  szerepel kétszer. Ha a tükrözést akarod, töröld a kézi befizetést, és csatold a részlethez a
+  projekt fizetési ütemtervénél.
+- **„Biztosak csatolása (n)"** egy megerősítő ablak után egyszerre csatolja a biztos párokat; az
+  ablak megmondja, hány megy részlethez, hány csak projekthez, és hogy az ügyfelek mostantól
+  látják őket. Hiba esetén megáll, és megmondja, melyik számlánál.
+- **„Nem ez"** elrejti a javaslatot — ezt csak a böngésző jegyzi meg (localStorage), adatbázisba
+  nem kerül.
+- Adatbázis-változás nincs: a panel a meglévő csatolást használja, ugyanazokkal a szabályokkal
+  (`billing_invoice_link_rules`).
+
 ### Amit érdemes tudni
 
 - A csatolás **kézi**: a Portál nem találgat vevőnév alapján. A csatoló ablak előre teszi

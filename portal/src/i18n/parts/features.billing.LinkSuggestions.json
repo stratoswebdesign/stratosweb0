@@ -1,0 +1,111 @@
+{
+ "A link can be removed later from the project's payment schedule.": {
+  "hu": "A csatolás később megszüntethető a projekt fizetési ütemtervénél.",
+  "de": "Eine Verknüpfung lässt sich später im Zahlungsplan des Projekts wieder lösen."
+ },
+ "Check it": {
+  "hu": "Ellenőrizd",
+  "de": "Prüfen"
+ },
+ "Issued {date}": {
+  "hu": "Kelt: {date}",
+  "de": "Ausgestellt: {date}"
+ },
+ "Link the sure ones ({n})": {
+  "hu": "Biztosak csatolása ({n})",
+  "de": "Sichere verknüpfen ({n})"
+ },
+ "Link them": {
+  "hu": "Csatolom",
+  "de": "Verknüpfen"
+ },
+ "Link to the project": {
+  "hu": "Csatolás a projekthez",
+  "de": "Mit dem Projekt verknüpfen"
+ },
+ "Link {n} invoices?": {
+  "hu": "Csatolsz {n} számlát?",
+  "de": "{n} Rechnungen verknüpfen?"
+ },
+ "Not this one: {number}": {
+  "hu": "Nem ez: {number}",
+  "de": "Nicht diese: {number}"
+ },
+ "Not this": {
+  "hu": "Nem ez",
+  "de": "Nicht diese"
+ },
+ "Only the pairs marked sure: the client is known and exactly one instalment has the invoice's amount.": {
+  "hu": "Csak a biztosnak jelölt párok: az ügyfél ismert, és pontosan egy részlet összege egyezik a számláéval.",
+  "de": "Nur die als sicher markierten Paare: Der Kunde ist bekannt, und genau eine Rate hat den Betrag der Rechnung."
+ },
+ "Show fewer": {
+  "hu": "Kevesebb",
+  "de": "Weniger anzeigen"
+ },
+ "Suggested links": {
+  "hu": "Párosítási javaslatok",
+  "de": "Vorgeschlagene Verknüpfungen"
+ },
+ "Sure": {
+  "hu": "Biztos",
+  "de": "Sicher"
+ },
+ "The clients see these invoices in their portal from now on. No e-mail is sent.": {
+  "hu": "Az ügyfelek mostantól látják ezeket a számlákat a saját portáljukon. E-mail nem megy ki.",
+  "de": "Die Kunden sehen diese Rechnungen ab jetzt in ihrem Portal. Es wird keine E-Mail gesendet."
+ },
+ "several of this amount: paired in date order": {
+  "hu": "több ilyen összegű van: dátum szerint párosítva",
+  "de": "mehrere mit diesem Betrag: nach Datum zugeordnet"
+ },
+ "{amount} is already recorded on this instalment by hand, so the invoice is linked to the project only: the client sees it, and the payment is not counted twice.": {
+  "hu": "Ezen a részleten már van kézzel rögzített befizetés ({amount}), ezért a számla csak a projekthez kerül: az ügyfél látja, a befizetés pedig nem szerepel kétszer.",
+  "de": "Auf dieser Rate ist bereits von Hand eine Zahlung erfasst ({amount}), daher wird die Rechnung nur mit dem Projekt verknüpft: Der Kunde sieht sie, und die Zahlung zählt nicht doppelt."
+ },
+ "{number}: {why} The rest were not tried.": {
+  "hu": "{number}: {why} A többit nem próbáltam meg.",
+  "de": "{number}: {why} Die übrigen wurden nicht versucht."
+ },
+ "{n} go to the project only, because their instalment already has a payment recorded by hand.": {
+  "hu": "{n} számla csak a projekthez kerül, mert a részletén már van kézzel rögzített befizetés.",
+  "de": "{n} Rechnungen werden nur mit dem Projekt verknüpft, weil auf ihrer Rate bereits von Hand eine Zahlung erfasst ist."
+ },
+ "{n} go to their instalment: its payments appear in the payment schedule and on the Revenue screen, and follow Számlázz.hu from now on.": {
+  "hu": "{n} számla a részletéhez kerül: a befizetései megjelennek a fizetési ütemtervben és a Bevétel oldalon, és mostantól a Számlázz.hu-t követik.",
+  "en": "{n} go to their instalment: its payments appear in the payment schedule and on the Revenue screen, and follow Számlázz.hu from now on.",
+  "de": "{n} Rechnungen werden ihrer Rate zugeordnet: Die Zahlungen erscheinen im Zahlungsplan und auf der Seite Einnahmen und folgen ab jetzt Számlázz.hu."
+ },
+ "{n} invoices could go to a project instalment · {sure} sure": {
+  "hu": "{n} számla köthető projekt-részlethez · {sure} biztos",
+  "de": "{n} Rechnungen passen zu einer Projektrate · {sure} sicher"
+ },
+ "{n} invoices linked.": {
+  "hu": "{n} számla csatolva.",
+  "de": "{n} Rechnungen verknüpft."
+ },
+ "{n} more invoices have no instalment of the same amount at their client. Link those from the project's payment schedule.": {
+  "hu": "További {n} számlához nincs azonos összegű részlet az ügyfelénél. Ezeket a projekt fizetési ütemtervénél tudod csatolni.",
+  "de": "Für {n} weitere Rechnungen gibt es beim Kunden keine Rate mit demselben Betrag. Verknüpfe sie im Zahlungsplan des Projekts."
+ },
+ "same tax number as an invoice already linked to this client": {
+  "hu": "ugyanaz az adószám, mint az ügyfél egy már csatolt számláján",
+  "de": "dieselbe Steuernummer wie auf einer bereits verknüpften Rechnung dieses Kunden"
+ },
+ "the buyer's name is the client's name": {
+  "hu": "a vevő neve megegyezik az ügyfél nevével",
+  "de": "der Name des Käufers ist der Name des Kunden"
+ },
+ "the buyer's name resembles the client's name": {
+  "hu": "a vevő neve hasonlít az ügyfél nevére",
+  "de": "der Name des Käufers ähnelt dem Namen des Kunden"
+ },
+ "only the amount matches": {
+  "hu": "csak az összeg egyezik",
+  "de": "nur der Betrag stimmt überein"
+ },
+ "Link to the instalment": {
+  "hu": "Csatolás a részlethez",
+  "de": "Mit der Rate verknüpfen"
+ }
+}
