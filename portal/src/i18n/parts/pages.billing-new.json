@@ -1,0 +1,808 @@
+{
+ "A payment of this amount on this day is already on the document.": {
+  "hu": "Ezen a napon már szerepel ugyanekkora befizetés a bizonylaton.",
+  "de": "Für diesen Tag ist bereits eine Zahlung in dieser Höhe auf dem Beleg erfasst."
+ },
+ "A pro forma is a request for payment, not an invoice. When its payment is recorded, Számlázz.hu issues the invoice from it (its default setting).": {
+  "hu": "A díjbekérő fizetési felszólítás, nem számla. Amikor rögzíted a befizetését, a Számlázz.hu kiállítja belőle a számlát (ez az alapbeállítása).",
+  "en": "A pro forma is a request for payment, not an invoice. When its payment is recorded, Számlázz.hu issues the invoice from it (its default setting).",
+  "de": "Eine Proforma ist eine Zahlungsaufforderung, keine Rechnung. Sobald ihre Zahlung erfasst ist, stellt Számlázz.hu daraus die Rechnung aus (Standardeinstellung)."
+ },
+ "A pro forma is not an invoice: it can be deleted later.": {
+  "hu": "A díjbekérő nem számla: később törölhető.",
+  "de": "Eine Proforma ist keine Rechnung: Sie kann später gelöscht werden."
+ },
+ "Actions for {number}": {
+  "hu": "Műveletek: {number}",
+  "de": "Aktionen für {number}"
+ },
+ "Add an item": {
+  "hu": "Tétel hozzáadása",
+  "de": "Position hinzufügen"
+ },
+ "An identical amount was already issued to this buyer on {date}: {number}. Make sure this is not the same invoice twice.": {
+  "hu": "Ennek a vevőnek ugyanekkora összegről már készült bizonylat ekkor: {date} ({number}). Nézd meg, nem ugyanaz a számla-e kétszer.",
+  "de": "Für diesen Käufer wurde am {date} bereits derselbe Betrag ausgestellt: {number}. Prüfe, dass es nicht zweimal dieselbe Rechnung ist."
+ },
+ "The prefix is the one set in Számlázz.hu, without the E- of e-invoices.": {
+  "hu": "Az előtag az, amelyik a Számlázz.hu-ban be van állítva, az e-számlák „E-” jele nélkül.",
+  "en": "The prefix is the one set in Számlázz.hu, without the E- of e-invoices.",
+  "de": "Das Präfix ist das in Számlázz.hu eingestellte, ohne das „E-“ der E-Rechnungen."
+ },
+ "Asking Számlázz.hu…": {
+  "hu": "Lekérés a Számlázz.hu-tól…",
+  "en": "Asking Számlázz.hu…",
+  "de": "Számlázz.hu wird gefragt…"
+ },
+ "Back to Invoicing": {
+  "hu": "Vissza a számlázáshoz",
+  "de": "Zurück zur Fakturierung"
+ },
+ "Back to editing": {
+  "hu": "Vissza a szerkesztéshez",
+  "de": "Zurück zum Bearbeiten"
+ },
+ "Buyer": {
+  "hu": "Vevő",
+  "de": "Käufer"
+ },
+ "Check now": {
+  "hu": "Ellenőrzés most",
+  "de": "Jetzt prüfen"
+ },
+ "Country": {
+  "hu": "Ország",
+  "de": "Land"
+ },
+ "Date of fulfilment": {
+  "hu": "Teljesítés dátuma",
+  "de": "Leistungsdatum"
+ },
+ "Dated the day it is issued: today ({date}).": {
+  "hu": "A kelte a kiállítás napja lesz: ma ({date}).",
+  "de": "Datiert auf den Tag der Ausstellung: heute ({date})."
+ },
+ "Day it arrived": {
+  "hu": "Beérkezés napja",
+  "de": "Eingangstag"
+ },
+ "Delete pro forma {number}": {
+  "hu": "Díjbekérő törlése: {number}",
+  "de": "Proforma {number} löschen"
+ },
+ "Delete the pro forma": {
+  "hu": "Díjbekérő törlése",
+  "de": "Proforma löschen"
+ },
+ "Discard the draft": {
+  "hu": "Vázlat elvetése",
+  "de": "Entwurf verwerfen"
+ },
+ "Discard this draft? Nothing was issued from it.": {
+  "hu": "Elveted ezt a vázlatot? Semmi nem lett belőle kiállítva.",
+  "de": "Diesen Entwurf verwerfen? Daraus wurde nichts ausgestellt."
+ },
+ "Discard": {
+  "hu": "Elvetés",
+  "de": "Verwerfen"
+ },
+ "Do not link": {
+  "hu": "Ne kapcsold össze",
+  "de": "Nicht verknüpfen"
+ },
+ "Document type": {
+  "hu": "Bizonylat típusa",
+  "de": "Belegart"
+ },
+ "Document details": {
+  "hu": "Bizonylat adatai",
+  "de": "Belegdaten"
+ },
+ "Kind of document": {
+  "hu": "Bizonylat",
+  "de": "Beleg"
+ },
+ "Note and order number": {
+  "hu": "Megjegyzés és rendelésszám",
+  "de": "Anmerkung und Bestellnummer"
+ },
+ "Drafts": {
+  "hu": "Vázlatok",
+  "de": "Entwürfe"
+ },
+ "E-mail subject": {
+  "hu": "E-mail tárgya",
+  "de": "E-Mail-Betreff"
+ },
+ "E-mail text": {
+  "hu": "E-mail szövege",
+  "de": "E-Mail-Text"
+ },
+ "E-mail to the buyer": {
+  "hu": "E-mail a vevőnek",
+  "de": "E-Mail an den Käufer"
+ },
+ "EU VAT number": {
+  "hu": "Közösségi adószám",
+  "de": "USt-IdNr."
+ },
+ "Electronic invoice": {
+  "hu": "Elektronikus számla",
+  "de": "Elektronische Rechnung"
+ },
+ "Fill in from an earlier invoice": {
+  "hu": "Kitöltés korábbi számlából",
+  "de": "Aus früherer Rechnung ausfüllen"
+ },
+ "Fill in from an earlier invoice…": {
+  "hu": "Kitöltés korábbi számlából…",
+  "de": "Aus früherer Rechnung ausfüllen…"
+ },
+ "From pro forma": {
+  "hu": "Díjbekérő alapján",
+  "de": "Aus Proforma"
+ },
+ "I am reversing {number}, issued to {buyer}": {
+  "hu": "Sztornózom a(z) {number} számlát, amely {buyer} részére készült",
+  "de": "Ich storniere {number}, ausgestellt an {buyer}"
+ },
+ "Invoice from pro forma {number}": {
+  "hu": "Számla a(z) {number} díjbekérőből",
+  "de": "Rechnung aus Proforma {number}"
+ },
+ "Invoice issued": {
+  "hu": "A számla elkészült",
+  "de": "Rechnung ausgestellt"
+ },
+ "Invoice — preview": {
+  "hu": "Számla — előnézet",
+  "de": "Rechnung — Vorschau"
+ },
+ "Invoices are issued only from the account they belong to. Connect Számlázz.hu in Settings first.": {
+  "hu": "Számlát csak abból a fiókból lehet kiállítani, amelyhez tartozik. Előbb kapcsold össze a Számlázz.hu-t a Beállításokban.",
+  "en": "Invoices are issued only from the account they belong to. Connect Számlázz.hu in Settings first.",
+  "de": "Rechnungen werden nur aus dem Konto ausgestellt, zu dem sie gehören. Verbinde zuerst Számlázz.hu in den Einstellungen."
+ },
+ "Issue an invoice for {label}": {
+  "hu": "Számla kiállítása: {label}",
+  "de": "Rechnung ausstellen für {label}"
+ },
+ "Issue it now": {
+  "hu": "Kiállítom most",
+  "de": "Jetzt ausstellen"
+ },
+ "Issue the invoice from this pro forma": {
+  "hu": "Számla kiállítása ebből a díjbekérőből",
+  "de": "Rechnung aus dieser Proforma ausstellen"
+ },
+ "Issue the invoice": {
+  "hu": "Számla kiállítása",
+  "de": "Rechnung ausstellen"
+ },
+ "Issue the pro forma": {
+  "hu": "Díjbekérő kiállítása",
+  "de": "Proforma ausstellen"
+ },
+ "Issue the storno invoice": {
+  "hu": "Sztornó számla kiállítása",
+  "de": "Stornorechnung ausstellen"
+ },
+ "Issue this invoice?": {
+  "hu": "Kiállítod ezt a számlát?",
+  "de": "Diese Rechnung ausstellen?"
+ },
+ "Issue this pro forma?": {
+  "hu": "Kiállítod ezt a díjbekérőt?",
+  "de": "Diese Proforma ausstellen?"
+ },
+ "Issuing…": {
+  "hu": "Kiállítás…",
+  "de": "Wird ausgestellt…"
+ },
+ "It appears in the list within a few minutes, when the next read from Számlázz.hu finishes.": {
+  "hu": "Néhány percen belül megjelenik a listában, amint a következő beolvasás lefut a Számlázz.hu-ból.",
+  "en": "It appears in the list within a few minutes, when the next read from Számlázz.hu finishes.",
+  "de": "Sie erscheint in wenigen Minuten in der Liste, sobald der nächste Abruf aus Számlázz.hu fertig ist."
+ },
+ "It could not be linked to the project. Link it from the project's payment schedule.": {
+  "hu": "Nem sikerült a projekthez kapcsolni. Kapcsold hozzá a projekt fizetési ütemezésénél.",
+  "de": "Die Verknüpfung mit dem Projekt ist nicht gelungen. Verknüpfe sie im Zahlungsplan des Projekts."
+ },
+ "It is a second, separate payment: record it anyway": {
+  "hu": "Ez egy második, külön befizetés: rögzítsd így is",
+  "de": "Es ist eine zweite, eigene Zahlung: trotzdem erfassen"
+ },
+ "It is linked to {project}{instalment}: the client sees it in their portal, and its payments appear in the payment schedule.": {
+  "hu": "Ehhez kapcsolódik: {project}{instalment}. Az ügyfél látja a saját portálján, a befizetései pedig megjelennek a fizetési ütemezésben.",
+  "de": "Verknüpft mit {project}{instalment}: Der Kunde sieht sie in seinem Portal, und ihre Zahlungen erscheinen im Zahlungsplan."
+ },
+ "It was not issued: Számlázz.hu has no document for it. You can check it and issue it again.": {
+  "hu": "Nem lett kiállítva: a Számlázz.hu-ban nincs hozzá bizonylat. Nézd át, és kiállíthatod újra.",
+  "en": "It was not issued: Számlázz.hu has no document for it. You can check it and issue it again.",
+  "de": "Sie wurde nicht ausgestellt: Számlázz.hu hat keinen Beleg dazu. Du kannst sie prüfen und erneut ausstellen."
+ },
+ "Item {n}": {
+  "hu": "{n}. tétel",
+  "de": "Position {n}"
+ },
+ "Item": {
+  "hu": "Tétel",
+  "de": "Position"
+ },
+ "Items": {
+  "hu": "Tételek",
+  "de": "Positionen"
+ },
+ "Kind of buyer": {
+  "hu": "Vevő típusa",
+  "de": "Art des Käufers"
+ },
+ "Language of the document": {
+  "hu": "Bizonylat nyelve",
+  "de": "Sprache des Belegs"
+ },
+ "Line total": {
+  "hu": "Tétel összesen",
+  "de": "Positionssumme"
+ },
+ "Linked to {project}.": {
+  "hu": "Hozzákapcsolva: {project}.",
+  "de": "Verknüpft mit {project}."
+ },
+ "Net unit price ({currency})": {
+  "hu": "Nettó egységár ({currency})",
+  "de": "Netto-Einzelpreis ({currency})"
+ },
+ "Net": {
+  "hu": "Nettó",
+  "de": "Netto"
+ },
+ "New document": {
+  "hu": "Új bizonylat",
+  "de": "Neuer Beleg"
+ },
+ "New invoice with the same buyer and items": {
+  "hu": "Új számla ugyanezzel a vevővel és tételekkel",
+  "de": "Neue Rechnung mit demselben Käufer und denselben Positionen"
+ },
+ "New invoice": {
+  "hu": "Új számla",
+  "de": "Neue Rechnung"
+ },
+ "No e-mail is sent to the buyer.": {
+  "hu": "A vevő nem kap e-mailt.",
+  "de": "Der Käufer erhält keine E-Mail."
+ },
+ "No payment can be recorded on this document.": {
+  "hu": "Erre a bizonylatra nem rögzíthető befizetés.",
+  "de": "Auf diesem Beleg kann keine Zahlung erfasst werden."
+ },
+ "Not found — or not issued from this account.": {
+  "hu": "Nem található — vagy nem ebből a fiókból lett kiállítva.",
+  "de": "Nicht gefunden — oder nicht aus diesem Konto ausgestellt."
+ },
+ "Note on the document": {
+  "hu": "Megjegyzés a bizonylaton",
+  "de": "Anmerkung auf dem Beleg"
+ },
+ "Nothing is issued here: the next step shows the document exactly as it will be, and asks again.": {
+  "hu": "Itt még semmi nem lesz kiállítva: a következő lépés megmutatja a bizonylatot pontosan úgy, ahogy elkészül, és újra rákérdez.",
+  "de": "Hier wird noch nichts ausgestellt: Der nächste Schritt zeigt den Beleg genau so, wie er wird, und fragt noch einmal."
+ },
+ "Nothing is sent again until this is settled: the Portal asks Számlázz.hu whether a document exists for this draft.": {
+  "hu": "Amíg ez nem tisztázódik, semmi nem megy el újra: a Portál megkérdezi a Számlázz.hu-t, létezik-e bizonylat ehhez a vázlathoz.",
+  "en": "Nothing is sent again until this is settled: the Portal asks Számlázz.hu whether a document exists for this draft.",
+  "de": "Bis das geklärt ist, wird nichts erneut gesendet: Das Portal fragt Számlázz.hu, ob es zu diesem Entwurf einen Beleg gibt."
+ },
+ "Nothing more can be done with this document from here.": {
+  "hu": "Ezzel a bizonylattal innen nincs több teendő.",
+  "de": "Mit diesem Beleg lässt sich von hier aus nichts weiter tun."
+ },
+ "Number prefix": {
+  "hu": "Számlaszám-előtag",
+  "de": "Nummernpräfix"
+ },
+ "Once issued it is linked to {project}{instalment}: the client sees it, and its payments appear in the schedule.": {
+  "hu": "Kiállítás után ehhez kapcsolódik: {project}{instalment}. Az ügyfél látni fogja, a befizetései pedig megjelennek az ütemezésben.",
+  "de": "Nach dem Ausstellen wird sie mit {project}{instalment} verknüpft: Der Kunde sieht sie, und ihre Zahlungen erscheinen im Zahlungsplan."
+ },
+ "Only a pro forma that still exists can be deleted.": {
+  "hu": "Csak még létező díjbekérő törölhető.",
+  "de": "Nur eine noch vorhandene Proforma kann gelöscht werden."
+ },
+ "Open the project": {
+  "hu": "Projekt megnyitása",
+  "de": "Projekt öffnen"
+ },
+ "Optional. Printed on the invoice.": {
+  "hu": "Nem kötelező. Rákerül a számlára.",
+  "de": "Optional. Wird auf die Rechnung gedruckt."
+ },
+ "Optional. Printed on the storno invoice.": {
+  "hu": "Nem kötelező. Rákerül a sztornó számlára.",
+  "de": "Optional. Wird auf die Stornorechnung gedruckt."
+ },
+ "Optional: left empty, Számlázz.hu uses its own text.": {
+  "hu": "Nem kötelező: üresen hagyva a Számlázz.hu a saját szövegét használja.",
+  "en": "Optional: left empty, Számlázz.hu uses its own text.",
+  "de": "Optional: Bleibt es leer, verwendet Számlázz.hu den eigenen Text."
+ },
+ "Order number": {
+  "hu": "Rendelésszám",
+  "de": "Bestellnummer"
+ },
+ "PDF preview from Számlázz.hu": {
+  "hu": "PDF-előnézet a Számlázz.hu-ból",
+  "en": "PDF preview from Számlázz.hu",
+  "de": "PDF-Vorschau aus Számlázz.hu"
+ },
+ "Paid by": {
+  "hu": "Fizetés módja",
+  "de": "Bezahlt per"
+ },
+ "Paid so far": {
+  "hu": "Eddig befizetve",
+  "de": "Bisher bezahlt"
+ },
+ "Payment due": {
+  "hu": "Fizetési határidő",
+  "de": "Zahlungsziel"
+ },
+ "Payment method": {
+  "hu": "Fizetési mód",
+  "de": "Zahlungsart"
+ },
+ "Postcode": {
+  "hu": "Irányítószám",
+  "de": "Postleitzahl"
+ },
+ "Printed on the document. Nothing is sent unless the box below is ticked.": {
+  "hu": "Rákerül a bizonylatra. Semmi nem megy ki, hacsak be nem pipálod az alábbi négyzetet.",
+  "de": "Wird auf den Beleg gedruckt. Gesendet wird nur, wenn das Kästchen unten angehakt ist."
+ },
+ "Pro forma issued": {
+  "hu": "A díjbekérő elkészült",
+  "de": "Proforma ausgestellt"
+ },
+ "Pro forma — preview": {
+  "hu": "Díjbekérő — előnézet",
+  "de": "Proforma — Vorschau"
+ },
+ "Quantity": {
+  "hu": "Mennyiség",
+  "de": "Menge"
+ },
+ "Read again from Számlázz.hu. The list shows what it holds now — check it before doing anything again.": {
+  "hu": "Újra beolvasva a Számlázz.hu-ból. A lista azt mutatja, ami most ott van — nézd meg, mielőtt bármit megismételnél.",
+  "en": "Read again from Számlázz.hu. The list shows what it holds now — check it before doing anything again.",
+  "de": "Erneut aus Számlázz.hu gelesen. Die Liste zeigt den jetzigen Stand — prüfe ihn, bevor du etwas wiederholst."
+ },
+ "Reason for the reversal": {
+  "hu": "Sztornó oka",
+  "de": "Grund der Stornierung"
+ },
+ "Read the document again": {
+  "hu": "Bizonylat újraolvasása",
+  "de": "Beleg erneut lesen"
+ },
+ "Record a payment on {number}": {
+  "hu": "Befizetés rögzítése: {number}",
+  "de": "Zahlung erfassen auf {number}"
+ },
+ "Record the payment": {
+  "hu": "Befizetés rögzítése",
+  "de": "Zahlung erfassen"
+ },
+ "Recorded. Still owed: {amount}.": {
+  "hu": "Rögzítve. Még hátravan: {amount}.",
+  "de": "Erfasst. Noch offen: {amount}."
+ },
+ "Recorded. Számlázz.hu issued the invoice from this pro forma; it appears in the list within a few minutes.": {
+  "hu": "Rögzítve. A Számlázz.hu kiállította a számlát ebből a díjbekérőből; néhány percen belül megjelenik a listában.",
+  "en": "Recorded. Számlázz.hu issued the invoice from this pro forma; it appears in the list within a few minutes.",
+  "de": "Erfasst. Számlázz.hu hat aus dieser Proforma die Rechnung ausgestellt; sie erscheint in wenigen Minuten in der Liste."
+ },
+ "Remove item {n}": {
+  "hu": "{n}. tétel eltávolítása",
+  "de": "Position {n} entfernen"
+ },
+ "Replies go to": {
+  "hu": "Válaszcím",
+  "de": "Antworten gehen an"
+ },
+ "Reverse it (storno)": {
+  "hu": "Sztornózás",
+  "de": "Stornieren"
+ },
+ "Reverse {number}": {
+  "hu": "Sztornózás: {number}",
+  "de": "{number} stornieren"
+ },
+ "Reversed. The storno invoice is {number}.": {
+  "hu": "Sztornózva. A sztornó számla száma: {number}.",
+  "de": "Storniert. Die Stornorechnung ist {number}."
+ },
+ "Reversed.": {
+  "hu": "Sztornózva.",
+  "de": "Storniert."
+ },
+ "Some fields need correcting.": {
+  "hu": "Néhány mezőt javítani kell.",
+  "de": "Einige Felder müssen korrigiert werden."
+ },
+ "Still not known. Számlázz.hu may be finishing it: ask again in half a minute.": {
+  "hu": "Még nem tudni. Lehet, hogy a Számlázz.hu épp befejezi: kérdezz rá újra fél perc múlva.",
+  "en": "Still not known. Számlázz.hu may be finishing it: ask again in half a minute.",
+  "de": "Noch nicht bekannt. Számlázz.hu schließt es vielleicht gerade ab: Frag in einer halben Minute noch einmal."
+ },
+ "Still owed: {amount}.": {
+  "hu": "Még hátravan: {amount}.",
+  "de": "Noch offen: {amount}."
+ },
+ "Street and number": {
+  "hu": "Utca, házszám",
+  "de": "Straße und Hausnummer"
+ },
+ "Számlázz.hu created a document for the preview: {number}. It is in the list; check it in Számlázz.hu.": {
+  "hu": "A Számlázz.hu bizonylatot készített az előnézethez: {number}. Bekerült a listába; nézd meg a Számlázz.hu-ban.",
+  "en": "Számlázz.hu created a document for the preview: {number}. It is in the list; check it in Számlázz.hu.",
+  "de": "Számlázz.hu hat für die Vorschau einen Beleg erstellt: {number}. Er steht in der Liste; prüfe ihn in Számlázz.hu."
+ },
+ "Számlázz.hu did not send a preview. Try again.": {
+  "hu": "A Számlázz.hu nem küldött előnézetet. Próbáld újra.",
+  "en": "Számlázz.hu did not send a preview. Try again.",
+  "de": "Számlázz.hu hat keine Vorschau gesendet. Versuche es erneut."
+ },
+ "Számlázz.hu e-mailed it to {email}.": {
+  "hu": "A Számlázz.hu elküldte e-mailben ide: {email}.",
+  "en": "Számlázz.hu e-mailed it to {email}.",
+  "de": "Számlázz.hu hat sie per E-Mail an {email} gesendet."
+ },
+ "Számlázz.hu e-mails the document to the buyer when it is issued": {
+  "hu": "A Számlázz.hu kiállításkor e-mailben elküldi a bizonylatot a vevőnek",
+  "en": "Számlázz.hu e-mails the document to the buyer when it is issued",
+  "de": "Számlázz.hu sendet den Beleg beim Ausstellen per E-Mail an den Käufer"
+ },
+ "Számlázz.hu e-mails the storno invoice to {email}": {
+  "hu": "A Számlázz.hu e-mailben elküldi a sztornó számlát ide: {email}",
+  "en": "Számlázz.hu e-mails the storno invoice to {email}",
+  "de": "Számlázz.hu sendet die Stornorechnung per E-Mail an {email}"
+ },
+ "Számlázz.hu issues a storno invoice for the full amount. Both stay in the bookkeeping; this cannot be undone.": {
+  "hu": "A Számlázz.hu sztornó számlát állít ki a teljes összegről. Mindkettő a könyvelésben marad; ez nem vonható vissza.",
+  "en": "Számlázz.hu issues a storno invoice for the full amount. Both stay in the bookkeeping; this cannot be undone.",
+  "de": "Számlázz.hu stellt eine Stornorechnung über den vollen Betrag aus. Beide bleiben in der Buchhaltung; das lässt sich nicht rückgängig machen."
+ },
+ "Számlázz.hu refused this document last time: {why}": {
+  "hu": "A Számlázz.hu legutóbb elutasította ezt a bizonylatot: {why}",
+  "en": "Számlázz.hu refused this document last time: {why}",
+  "de": "Számlázz.hu hat diesen Beleg beim letzten Mal abgelehnt: {why}"
+ },
+ "Számlázz.hu's answer did not arrive, so it is not known whether this happened. Do not repeat it yet.": {
+  "hu": "A Számlázz.hu válasza nem érkezett meg, ezért nem tudni, megtörtént-e. Egyelőre ne ismételd meg.",
+  "en": "Számlázz.hu's answer did not arrive, so it is not known whether this happened. Do not repeat it yet.",
+  "de": "Die Antwort von Számlázz.hu ist nicht angekommen, daher ist unklar, ob es geschehen ist. Wiederhole es noch nicht."
+ },
+ "Tax number": {
+  "hu": "Adószám",
+  "de": "Steuernummer"
+ },
+ "That is more than what is still owed on it: {amount}.": {
+  "hu": "Ez több, mint ami még hátravan rajta: {amount}.",
+  "de": "Das ist mehr, als darauf noch offen ist: {amount}."
+ },
+ "The PDF preview is made by Számlázz.hu without creating a document, and no e-mail is sent for it.": {
+  "hu": "A PDF-előnézetet a Számlázz.hu készíti, bizonylat létrehozása nélkül, és e-mail sem megy ki róla.",
+  "en": "The PDF preview is made by Számlázz.hu without creating a document, and no e-mail is sent for it.",
+  "de": "Die PDF-Vorschau erstellt Számlázz.hu, ohne einen Beleg anzulegen, und es wird keine E-Mail dazu gesendet."
+ },
+ "The date of fulfilment is more than a month from today.": {
+  "hu": "A teljesítés dátuma több mint egy hónapra van a mai naptól.",
+  "de": "Das Leistungsdatum liegt mehr als einen Monat von heute entfernt."
+ },
+ "The document was sent to Számlázz.hu, but its answer did not arrive. It may have been issued, or not.": {
+  "hu": "A bizonylat elment a Számlázz.hu-nak, de a válasz nem érkezett meg. Lehet, hogy kiállította, lehet, hogy nem.",
+  "en": "The document was sent to Számlázz.hu, but its answer did not arrive. It may have been issued, or not.",
+  "de": "Der Beleg wurde an Számlázz.hu gesendet, aber die Antwort ist nicht angekommen. Er wurde vielleicht ausgestellt, vielleicht nicht."
+ },
+ "The due date has passed since this was prepared. Set it again.": {
+  "hu": "A fizetési határidő az előkészítés óta lejárt. Állítsd be újra.",
+  "de": "Das Zahlungsziel ist seit der Vorbereitung verstrichen. Lege es neu fest."
+ },
+ "The exchange rate is the Hungarian National Bank's on that day.": {
+  "hu": "Az árfolyam az MNB aznapi árfolyama lesz.",
+  "de": "Der Wechselkurs ist der der Ungarischen Nationalbank an diesem Tag."
+ },
+ "The invoice is linked to a project: its payments leave the payment schedule, and the client sees it as reversed.": {
+  "hu": "A számla projekthez kapcsolódik: a befizetései kikerülnek a fizetési ütemezésből, az ügyfél pedig sztornózottként látja.",
+  "de": "Die Rechnung ist mit einem Projekt verknüpft: Ihre Zahlungen verschwinden aus dem Zahlungsplan, und der Kunde sieht sie als storniert."
+ },
+ "The outcome is not known yet": {
+  "hu": "Az eredmény még nem ismert",
+  "de": "Das Ergebnis ist noch nicht bekannt"
+ },
+ "The pro forma is deleted in Számlázz.hu. It is not an invoice, so nothing is reversed and no storno is issued.": {
+  "hu": "A díjbekérő törlődik a Számlázz.hu-ban. Nem számla, ezért nincs sztornó, és sztornó számla sem készül.",
+  "en": "The pro forma is deleted in Számlázz.hu. It is not an invoice, so nothing is reversed and no storno is issued.",
+  "de": "Die Proforma wird in Számlázz.hu gelöscht. Sie ist keine Rechnung, es wird also nichts storniert und keine Stornorechnung ausgestellt."
+ },
+ "The pro forma is deleted.": {
+  "hu": "A díjbekérő törölve.",
+  "de": "Die Proforma ist gelöscht."
+ },
+ "There are too many unfinished drafts. Discard a few first.": {
+  "hu": "Túl sok a befejezetlen vázlat. Előbb vess el néhányat.",
+  "de": "Es gibt zu viele unfertige Entwürfe. Verwirf zuerst einige."
+ },
+ "This becomes a real invoice in your bookkeeping. It cannot be deleted or edited afterwards — only reversed with a storno invoice.": {
+  "hu": "Ebből valódi számla lesz a könyvelésedben. Utána nem törölhető és nem szerkeszthető — csak sztornó számlával érvényteleníthető.",
+  "de": "Daraus wird eine echte Rechnung in deiner Buchhaltung. Sie kann danach weder gelöscht noch bearbeitet werden — nur mit einer Stornorechnung storniert."
+ },
+ "This document cannot be reversed (it is reversed already, or it is not an invoice).": {
+  "hu": "Ez a bizonylat nem sztornózható (már sztornózva van, vagy nem számla).",
+  "de": "Dieser Beleg kann nicht storniert werden (er ist bereits storniert oder keine Rechnung)."
+ },
+ "This document changed since you saw it. Check the preview again.": {
+  "hu": "Ez a bizonylat megváltozott, mióta láttad. Nézd meg újra az előnézetet.",
+  "de": "Dieser Beleg hat sich geändert, seit du ihn gesehen hast. Prüfe die Vorschau erneut."
+ },
+ "This document has already been sent to Számlázz.hu and can no longer be changed.": {
+  "hu": "Ez a bizonylat már elment a Számlázz.hu-nak, többé nem módosítható.",
+  "en": "This document has already been sent to Számlázz.hu and can no longer be changed.",
+  "de": "Dieser Beleg wurde bereits an Számlázz.hu gesendet und kann nicht mehr geändert werden."
+ },
+ "This document is being issued. Wait for the outcome before trying again.": {
+  "hu": "Ennek a bizonylatnak a kiállítása folyamatban van. Várd meg az eredményt, mielőtt újra próbálod.",
+  "de": "Dieser Beleg wird gerade ausgestellt. Warte das Ergebnis ab, bevor du es erneut versuchst."
+ },
+ "This document no longer exists in Számlázz.hu. The list has been updated.": {
+  "hu": "Ez a bizonylat már nem létezik a Számlázz.hu-ban. A lista frissült.",
+  "en": "This document no longer exists in Számlázz.hu. The list has been updated.",
+  "de": "Diesen Beleg gibt es in Számlázz.hu nicht mehr. Die Liste wurde aktualisiert."
+ },
+ "This is recorded in Számlázz.hu. When a pro forma is paid, Számlázz.hu issues the invoice from it and removes the pro forma (its default setting).": {
+  "hu": "Ez a Számlázz.hu-ban rögzül. Amikor egy díjbekérőt kifizetnek, a Számlázz.hu kiállítja belőle a számlát, a díjbekérőt pedig törli (ez az alapbeállítása).",
+  "en": "This is recorded in Számlázz.hu. When a pro forma is paid, Számlázz.hu issues the invoice from it and removes the pro forma (its default setting).",
+  "de": "Das wird in Számlázz.hu erfasst. Ist eine Proforma bezahlt, stellt Számlázz.hu daraus die Rechnung aus und entfernt die Proforma (Standardeinstellung)."
+ },
+ "This is recorded on the invoice in Számlázz.hu. If the invoice is linked to a project, the payment appears in its schedule too.": {
+  "hu": "Ez a Számlázz.hu-ban rögzül a számlán. Ha a számla projekthez kapcsolódik, a befizetés a projekt ütemezésében is megjelenik.",
+  "en": "This is recorded on the invoice in Számlázz.hu. If the invoice is linked to a project, the payment appears in its schedule too.",
+  "de": "Das wird in Számlázz.hu auf der Rechnung erfasst. Ist die Rechnung mit einem Projekt verknüpft, erscheint die Zahlung auch in dessen Zahlungsplan."
+ },
+ "Total to pay": {
+  "hu": "Fizetendő összesen",
+  "de": "Zu zahlen gesamt"
+ },
+ "Town": {
+  "hu": "Település",
+  "de": "Ort"
+ },
+ "Unit price ({currency})": {
+  "hu": "Egységár ({currency})",
+  "de": "Einzelpreis ({currency})"
+ },
+ "Unit price": {
+  "hu": "Egységár",
+  "de": "Einzelpreis"
+ },
+ "Unit": {
+  "hu": "Mennyiségi egység",
+  "de": "Einheit"
+ },
+ "VAT": {
+  "hu": "ÁFA",
+  "de": "USt."
+ },
+ "When issued, Számlázz.hu e-mails it to {email}.": {
+  "hu": "Kiállításkor a Számlázz.hu e-mailben elküldi ide: {email}.",
+  "en": "When issued, Számlázz.hu e-mails it to {email}.",
+  "de": "Beim Ausstellen sendet Számlázz.hu sie per E-Mail an {email}."
+ },
+ "electronic invoice": {
+  "hu": "elektronikus számla",
+  "de": "elektronische Rechnung"
+ },
+ "invoice": {
+  "hu": "számla",
+  "de": "Rechnung"
+ },
+ "issued by {name}": {
+  "hu": "kiállító: {name}",
+  "de": "ausgestellt von {name}"
+ },
+ "not issued yet": {
+  "hu": "még nincs kiállítva",
+  "de": "noch nicht ausgestellt"
+ },
+ "outside VAT: no VAT is charged": {
+  "hu": "alanyi adómentes: nincs ÁFA",
+  "de": "umsatzsteuerbefreit: keine USt."
+ },
+ "paper invoice": {
+  "hu": "papír alapú számla",
+  "de": "Papierrechnung"
+ },
+ "prefix {prefix} · {kind}": {
+  "hu": "előtag: {prefix} · {kind}",
+  "de": "Präfix {prefix} · {kind}"
+ },
+ "private person": {
+  "hu": "magánszemély",
+  "de": "Privatperson"
+ },
+ "pro forma": {
+  "hu": "díjbekérő",
+  "de": "Proforma"
+ },
+ "the project": {
+  "hu": "a projekt",
+  "de": "das Projekt"
+ },
+ "unit prices are net": {
+  "hu": "az egységárak nettók",
+  "de": "Einzelpreise sind netto"
+ },
+ "{date} (the day it is issued)": {
+  "hu": "{date} (a kiállítás napja)",
+  "de": "{date} (Tag der Ausstellung)"
+ },
+ "{n} not issued": {
+  "hu": "{n} nincs kiállítva",
+  "de": "{n} nicht ausgestellt"
+ },
+ "Hungarian business (has a tax number)": {
+  "hu": "Magyar vállalkozás (van adószáma)",
+  "de": "Ungarisches Unternehmen (mit Steuernummer)"
+ },
+ "Private person (no tax number)": {
+  "hu": "Magánszemély (nincs adószáma)",
+  "de": "Privatperson (ohne Steuernummer)"
+ },
+ "Company in another EU country": {
+  "hu": "Cég másik EU-tagállamban",
+  "de": "Unternehmen in einem anderen EU-Land"
+ },
+ "Company outside the EU": {
+  "hu": "EU-n kívüli cég",
+  "de": "Unternehmen außerhalb der EU"
+ },
+ "Not known": {
+  "hu": "Nem ismert",
+  "de": "Nicht bekannt"
+ },
+ "AAM — exempt (alanyi adómentes)": {
+  "hu": "AAM — alanyi adómentes",
+  "en": "AAM — exempt (alanyi adómentes)",
+  "de": "AAM — steuerbefreit (Kleinunternehmer)"
+ },
+ "TAHK — outside the scope of VAT": {
+  "hu": "TAHK — tárgyi adóhatályon kívül",
+  "de": "TAHK — nicht steuerbar"
+ },
+ "TAM — exempt by subject": {
+  "hu": "TAM — tárgyi adómentes",
+  "de": "TAM — sachlich steuerbefreit"
+ },
+ "EUE — supplied in another member state": {
+  "hu": "EUE — másik tagállamban teljesített",
+  "de": "EUE — in einem anderen Mitgliedstaat erbracht"
+ },
+ "EUFADE — reverse charge, another member state": {
+  "hu": "EUFADE — fordított adózás, másik tagállam",
+  "de": "EUFADE — Reverse-Charge, anderer Mitgliedstaat"
+ },
+ "EUFAD37 — reverse charge, Art. 37": {
+  "hu": "EUFAD37 — fordított adózás, Áfa tv. 37. §",
+  "de": "EUFAD37 — Reverse-Charge, § 37"
+ },
+ "HO — supplied in a third country": {
+  "hu": "HO — harmadik országban teljesített",
+  "de": "HO — in einem Drittland erbracht"
+ },
+ "ATK — outside the scope of VAT": {
+  "hu": "ATK — ÁFA tárgyi hatályán kívül",
+  "de": "ATK — außerhalb des Anwendungsbereichs der USt."
+ },
+ "EUT — goods to another member state": {
+  "hu": "EUT — termékértékesítés másik tagállamba",
+  "de": "EUT — Lieferung in einen anderen Mitgliedstaat"
+ },
+ "EUKT — goods outside the EU": {
+  "hu": "EUKT — termékértékesítés EU-n kívülre",
+  "de": "EUKT — Lieferung außerhalb der EU"
+ },
+ "F.AFA — domestic reverse charge": {
+  "hu": "F.AFA — belföldi fordított adózás",
+  "de": "F.AFA — inländisches Reverse-Charge"
+ },
+ "K.AFA — margin scheme": {
+  "hu": "K.AFA — különbözet szerinti adózás",
+  "de": "K.AFA — Differenzbesteuerung"
+ },
+ "NAM — exempt, other international": {
+  "hu": "NAM — adómentes, egyéb nemzetközi ügylet",
+  "de": "NAM — steuerfrei, sonstige internationale Umsätze"
+ },
+ "EAM — exempt export": {
+  "hu": "EAM — adómentes termékexport",
+  "de": "EAM — steuerfreie Ausfuhr"
+ },
+ "Required.": {
+  "hu": "Kötelező.",
+  "de": "Erforderlich."
+ },
+ "Not valid.": {
+  "hu": "Nem érvényes.",
+  "de": "Ungültig."
+ },
+ "Too long.": {
+  "hu": "Túl hosszú.",
+  "de": "Zu lang."
+ },
+ "Not a valid date.": {
+  "hu": "Nem érvényes dátum.",
+  "de": "Kein gültiges Datum."
+ },
+ "More than a year away.": {
+  "hu": "Több mint egy évre van.",
+  "de": "Mehr als ein Jahr entfernt."
+ },
+ "The due date cannot be before today.": {
+  "hu": "A fizetési határidő nem lehet a mai nap előtt.",
+  "de": "Das Zahlungsziel darf nicht vor heute liegen."
+ },
+ "Not available here.": {
+  "hu": "Itt nem választható.",
+  "de": "Hier nicht verfügbar."
+ },
+ "Too many lines.": {
+  "hu": "Túl sok tétel.",
+  "de": "Zu viele Positionen."
+ },
+ "The total must be above zero.": {
+  "hu": "A végösszegnek nullánál nagyobbnak kell lennie.",
+  "de": "Die Summe muss über null liegen."
+ },
+ "This project is not available.": {
+  "hu": "Ez a projekt nem érhető el.",
+  "de": "Dieses Projekt ist nicht verfügbar."
+ },
+ "This instalment is not available.": {
+  "hu": "Ez a részlet nem érhető el.",
+  "de": "Diese Rate ist nicht verfügbar."
+ },
+ "A private person has no tax number.": {
+  "hu": "Magánszemélynek nincs adószáma.",
+  "de": "Eine Privatperson hat keine Steuernummer."
+ },
+ "This pro forma no longer exists.": {
+  "hu": "Ez a díjbekérő már nem létezik.",
+  "de": "Diese Proforma gibt es nicht mehr."
+ },
+ "Bank transfer": {
+  "hu": "Átutalás",
+  "de": "Überweisung"
+ },
+ "Cash": {
+  "hu": "Készpénz",
+  "de": "Bar"
+ },
+ "Card": {
+  "hu": "Bankkártya",
+  "de": "Karte"
+ },
+ "Refused by Számlázz.hu": {
+  "hu": "A Számlázz.hu elutasította",
+  "en": "Refused by Számlázz.hu",
+  "de": "Von Számlázz.hu abgelehnt"
+ },
+ "Outcome not known": {
+  "hu": "Az eredmény nem ismert",
+  "de": "Ergebnis unbekannt"
+ },
+ "Being issued": {
+  "hu": "Kiállítás alatt",
+  "de": "Wird ausgestellt"
+ }
+}

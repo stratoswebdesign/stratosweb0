@@ -1365,3 +1365,23 @@ bejelentkező oldalon a felhők.
 - Élesítés után érdemes egyszer végigkattintani élő adatokkal: az ellenőrzők próbaadatokkal
   futnak, nem minden képernyő minden állapota szerepel bennük (például Hírlevél, Analitika
   élő adatokkal, Rendszer).
+
+## 44. Számlázz.hu, 4. fázis: kiállítás a Portálból (`supabase/BILLING.md` 5. pont)
+
+**Migráció, utána deploy:** `supabase/migrations/20261213000100_billing_issue.sql` (új tábla:
+`billing_drafts`; máshoz nem nyúl, újrafuttatható). Visszavonás:
+`supabase/checks/billing-issue-rollback.sql`. Új környezeti változó nincs.
+
+- **Új számla** (`/billing/new`) a Számlázás oldalról és a fizetési ütemterv részletei
+  mellől: űrlap → előnézet (a szerver saját számaival, kérésre a Számlázz.hu PDF-jével,
+  bizonylat nélkül) → kiállítás külön megerősítéssel. Számla és díjbekérő.
+- A számlák sorában **műveletek**: befizetés rögzítése, sztornó, díjbekérő törlése,
+  díjbekérőből számla, új számla ugyanezzel a vevővel.
+- Elveszett válasz után a Portál nem küld újra, hanem megkérdezi a Számlázz.hu-t.
+- Nincs benne: előleg-, vég- és helyesbítő számla, kiállított számla újraküldése e-mailben,
+  befizetés javítása. Jarvis és a csatlakozó az 5. fázis.
+- **Az első valódi számla előtt** olvasd el a BILLING.md 5. pontjának „Feltevések” részét:
+  az előtagot és az előnézetet az első használat igazolja.
+- Ellenőrzés: `npm run test:billing` (node), `npm run check:billing:ui` (24 renderelt
+  ellenőrzés), `node scripts/i18n-check.mjs` (0 hiányzó).
+

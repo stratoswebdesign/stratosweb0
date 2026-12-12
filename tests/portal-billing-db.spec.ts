@@ -399,8 +399,65 @@ test.describe('phase 2', () => {
   });
 });
 
-test('phase 2 rolls back cleanly, then the ledger; both migrations apply again', async () => {
+/* ------------------------------------------------- phase 4: the drafts */
+
+test.describe('phase 4', () => {
+  const HASH = 'a'.repeat(64);
+  let draft = '';
+
+  test('the issuer\'s own account reads its drafts; nobody writes them through the API', async () => {
+    const [row] = await server(db, `insert into billing_drafts (issuer_id, doc, hash) values ($1, '{"kind":"invoice"}', $2) returning id, state, origin`, [issuer, HASH]);
+    draft = String(row.id);
+    expect(row).toMatchObject({ state: 'draft', origin: 'portal' });
+    expect((await ok(db, 'owner', `select id from billing_drafts`)).map((r) => r.id)).toEqual([draft]);
+    for (const who of ['delegate', 'admin', 'team', 'client'] as const) {
+      const r = await as(db, who, `select * from billing_drafts`);
+      expect(r.error === null ? r.rows : [], who).toEqual([]);
+    }
+    expect((await as(db, 'anon', `select * from billing_drafts`)).error).toContain('permission');
+    for (const who of ['owner', 'delegate', 'admin'] as const) {
+      expect((await as(db, who, `insert into billing_drafts (issuer_id, doc, hash) values ($1, '{}', $2)`, [issuer, HASH])).error, who).toContain('permission');
+      expect((await as(db, who, `update billing_drafts set state = 'issued', number = 'X-1'`)).error, who).toContain('permission');
+      expect((await as(db, who, `delete from billing_drafts`)).error, who).toContain('permission');
+    }
+  });
+
+  test('the claim is one conditional update: the second caller gets nothing', async () => {
+    const claim = `update billing_drafts set state = 'issuing', attempts = attempts + 1 where id = $1 and hash = $2 and state in ('draft', 'failed') returning id`;
+    expect(await server(db, claim, [draft, HASH])).toHaveLength(1);
+    expect(await server(db, claim, [draft, HASH])).toHaveLength(0);
+  });
+
+  test('what was sent stays what was sent — for the server too', async () => {
+    // In flight: the content is frozen and the row is kept.
+    await expect(server(db, `update billing_drafts set doc = '{"kind":"proforma"}' where id = $1`, [draft])).rejects.toThrow('billing_draft_sent');
+    await expect(server(db, `delete from billing_drafts where id = $1`, [draft])).rejects.toThrow('billing_draft_kept');
+    // Outcome unknown: still kept, still frozen.
+    await server(db, `update billing_drafts set state = 'unknown', error = 'timeout' where id = $1`, [draft]);
+    await expect(server(db, `update billing_drafts set hash = $2 where id = $1`, [draft, 'b'.repeat(64)])).rejects.toThrow('billing_draft_sent');
+    await expect(server(db, `delete from billing_drafts where id = $1`, [draft])).rejects.toThrow('billing_draft_kept');
+    // Issued needs a number; once issued it keeps it, and is never removed.
+    await expect(server(db, `update billing_drafts set state = 'issued' where id = $1`, [draft])).rejects.toThrow('billing_drafts_issued_shape');
+    await server(db, `update billing_drafts set state = 'issued', number = 'E-STR-2026-7', issued_at = now(), error = null where id = $1`, [draft]);
+    await expect(server(db, `update billing_drafts set number = 'E-STR-2026-8' where id = $1`, [draft])).rejects.toThrow('billing_draft_issued');
+    await expect(server(db, `update billing_drafts set state = 'draft', number = null where id = $1`, [draft])).rejects.toThrow('billing_draft_issued');
+    await expect(server(db, `delete from billing_drafts where id = $1`, [draft])).rejects.toThrow('billing_draft_kept');
+    // The invoice row it points at may be linked later.
+    await server(db, `update billing_drafts set invoice_id = (select id from billing_invoices order by number limit 1) where id = $1`, [draft]);
+  });
+
+  test('a refused draft is edited and tried again, or thrown away', async () => {
+    const [row] = await server(db, `insert into billing_drafts (issuer_id, doc, hash, state, error) values ($1, '{}', $2, 'failed', '202 előtag') returning id`, [issuer, HASH]);
+    await server(db, `update billing_drafts set doc = '{"kind":"invoice"}', hash = $2, state = 'draft', error = null where id = $1`, [row.id, 'c'.repeat(64)]);
+    expect(await server(db, `delete from billing_drafts where id = $1 returning id`, [row.id])).toHaveLength(1);
+    await expect(server(db, `insert into billing_drafts (issuer_id, doc, hash) values ($1, '{}', 'short')`, [issuer])).rejects.toThrow('billing_drafts_hash_check');
+  });
+});
+
+test('phases 4 and 2 roll back cleanly, then the ledger; the migrations apply again', async () => {
   const sql = (f: string) => fs.readFileSync(path.join(ROOT, 'supabase', f), 'utf8');
+  await db.exec(sql('checks/billing-issue-rollback.sql'));
+  expect((await server(db, `select count(*)::int as n from pg_class where relname = 'billing_drafts'`))[0].n).toBe(0);
   await server(db, `update client_project_access set revoked_at = null`).catch(() => null);
   await db.exec(sql('checks/billing-projects-rollback.sql'));
   expect((await server(db, `select count(*)::int as n from project_payments where origin = 'szamlazz'`))[0].n).toBe(0);
@@ -411,4 +468,6 @@ test('phase 2 rolls back cleanly, then the ledger; both migrations apply again',
   await db.exec(sql('migrations/20261211000100_billing.sql'));
   await db.exec(sql('migrations/20261212000100_billing_projects.sql'));
   await db.exec(sql('migrations/20261212000100_billing_projects.sql'));
+  await db.exec(sql('migrations/20261213000100_billing_issue.sql'));
+  await db.exec(sql('migrations/20261213000100_billing_issue.sql'));
 });

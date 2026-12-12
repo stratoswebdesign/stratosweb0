@@ -11,6 +11,18 @@
 //        issuer's own account, or for a client whose CURRENT project it is linked to
 //        (client_portal_invoices(), 20261212000100)
 //
+// Issuing (phase 4, szamlazz-writes.mjs — nothing is issued unseen or twice):
+//   POST {op:'draft',       issuer_id, draft_id?, doc} → validated, computed, stored: { draft_id, hash, doc, warnings }
+//   POST {op:'discard',     draft_id}
+//   POST {op:'preview_pdf', draft_id}                  → Számlázz.hu's PDF; no document is created
+//   POST {op:'issue',       draft_id, hash}            → the document; `hash` is what the person was shown
+//   POST {op:'settle',      draft_id}                  → where a draft stands; settles a lost answer by a read
+//   POST {op:'storno',      invoice_id, confirm, reason?, send_email?}
+//   POST {op:'delete_proforma', invoice_id, confirm}
+//   POST {op:'pay',         invoice_id, confirm, date, amount, title?, note?, again?}
+//   POST {op:'refresh',     invoice_id}                → read that document again now
+//   `confirm` is the document's number.
+//
 // Bearer = the person's Supabase session. Who may: the issuer is read WITH
 // THAT SESSION, so row security decides — the issuer's own account while an
 // admin, nobody else (not the owner's delegates). Only after that does the
@@ -22,6 +34,9 @@
 // =============================================================================
 import { createClient } from '@supabase/supabase-js';
 import { ipnToken, issuerKey, keyLooksRight, queryXml, sealKey, syncIssuer } from './szamlazz-lib.mjs';
+import {
+  deleteProforma, discardDraft, issueDraft, previewPdf, readDraft, readInvoice, recordPayment, refreshInvoice, reverseInvoice, saveDraft, settleDraft,
+} from './szamlazz-writes.mjs';
 
 const env = (k) => (typeof process !== 'undefined' ? process.env[k] : undefined);
 const cfg = () => ({
@@ -46,6 +61,14 @@ export const __clients = {
 export const ipnUrl = (origin, issuerId) => `${origin}/api/szamlazz-ipn?i=${issuerId}&t=${ipnToken(issuerId)}`;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SYNC_BUDGET_MS = 7_000; // a synchronous function has 10 s
+const WRITE_BUDGET_MS = 9_000;
+const DRAFT_OPS = { discard: discardDraft, preview_pdf: previewPdf, issue: (cx, d, b) => issueDraft(cx, d, b.hash), settle: settleDraft };
+const INVOICE_OPS = {
+  storno: (cx, i, b) => reverseInvoice(cx, i, { confirm: b.confirm, reason: b.reason, sendEmail: b.send_email === true }),
+  delete_proforma: (cx, i, b) => deleteProforma(cx, i, { confirm: b.confirm }),
+  pay: (cx, i, b) => recordPayment(cx, i, { confirm: b.confirm, date: b.date, amount: b.amount, title: b.title, note: b.note, again: b.again === true }),
+  refresh: refreshInvoice,
+};
 
 export default async (req) => {
   const c = cfg();
@@ -88,11 +111,38 @@ export default async (req) => {
     });
   }
 
-  if (!UUID.test(String(body?.issuer_id ?? ''))) return fail(400, 'ISSUER');
+  // A draft or an invoice names its issuer; both are read WITH THE PERSON'S
+  // SESSION first, so "not theirs" and "not there" are the same answer.
+  const started = Date.now();
+  let draft = null;
+  let invoice = null;
+  let issuerId = body?.issuer_id;
+  if (Object.hasOwn(DRAFT_OPS, op)) {
+    draft = await readDraft(user, body.draft_id);
+    if (!draft) return fail(404, 'NOT_FOUND');
+    issuerId = draft.issuer_id;
+  } else if (Object.hasOwn(INVOICE_OPS, op)) {
+    invoice = await readInvoice(user, body.invoice_id);
+    if (!invoice) return fail(404, 'NOT_FOUND');
+    issuerId = invoice.issuer_id;
+  }
+  if (!UUID.test(String(issuerId ?? ''))) return fail(400, 'ISSUER');
   const { data: issuer, error } = await user.from('billing_issuers')
-    .select('id, name, prefixes, first_year, key_hint, connected_at').eq('id', body.issuer_id).maybeSingle();
+    .select('id, name, vat_status, prefixes, first_year, key_hint, connected_at').eq('id', issuerId).maybeSingle();
   if (error) return fail(error.code === 'PGRST301' ? 401 : 502, 'READ');
   if (!issuer) return fail(404, 'NOT_FOUND'); // not theirs, or not there: the same answer
+
+  if (op === 'draft' || draft || invoice) {
+    const cx = { user, server, issuer, key: null, now: new Date(), deadline: started + WRITE_BUDGET_MS };
+    if (op === 'draft') {
+      if (body.draft_id !== undefined && body.draft_id !== null && !UUID.test(String(body.draft_id))) return fail(400, 'DRAFT');
+      return saveDraft(cx, { draftId: body.draft_id ?? null, input: body.doc });
+    }
+    if (op === 'discard') return discardDraft(cx, draft);
+    cx.key = await issuerKey(server, issuer.id);
+    if (!cx.key) return fail(409, 'NOT_CONNECTED');
+    return draft ? DRAFT_OPS[op](cx, draft, body) : INVOICE_OPS[op](cx, invoice, body);
+  }
 
   if (op === 'status') {
     return json(200, { ok: true, connected: Boolean(issuer.connected_at), key_hint: issuer.key_hint, ipn_url: ipnUrl(c.origin, issuer.id) });

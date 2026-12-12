@@ -12,6 +12,7 @@
 //   splitNumber         "E-STR-2026-12" → { prefix: 'E-STR', year: 2026, n: 12 }
 //   walk                read each PREFIX-YEAR-N series from where it stopped
 //   refreshOpen         read again the unpaid invoices not read for a day
+//   nudge               let the next walk ask for this year's next numbers now
 //
 // The Agent API has no "list invoices": a document is asked for by its number.
 // Hungarian invoice numbers have no gaps, so the walk asks for N+1 until
@@ -188,15 +189,21 @@ export function parseInvoice(xml) {
 
 /* ============================================================ the Agent */
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export function queryXmlRequest(key, number, { pdf = false } = {}) {
+/**
+ * A document by its number — or, with `externalId`, by the id the Portal gave
+ * it when it asked for it to be issued (<szamlaKulsoAzon>, szamlazz-writes.mjs):
+ * how a lost answer is settled without issuing twice.
+ */
+export function queryXmlRequest(key, number, { pdf = false, externalId = null } = {}) {
   return '<?xml version="1.0" encoding="UTF-8"?>\n'
     + '<xmlszamlaxml xmlns="http://www.szamlazz.hu/xmlszamlaxml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"'
     + ' xsi:schemaLocation="http://www.szamlazz.hu/xmlszamlaxml https://www.szamlazz.hu/szamla/docs/xsds/agentxml/xmlszamlaxml.xsd">\n'
     + `  <szamlaagentkulcs>${esc(key)}</szamlaagentkulcs>\n`
-    + `  <szamlaszam>${esc(number)}</szamlaszam>\n`
+    + (externalId ? '' : `  <szamlaszam>${esc(number)}</szamlaszam>\n`)
     + `  <pdf>${pdf ? 'true' : 'false'}</pdf>\n`
+    + (externalId ? `  <szamlaKulsoAzon>${esc(externalId)}</szamlaKulsoAzon>\n` : '')
     + '</xmlszamlaxml>\n';
 }
 
@@ -228,9 +235,9 @@ export const NOT_FOUND = 7;
  * One document by its number. → { kind: 'found', doc, pdf? } | { kind: 'missing' }
  * | { kind: 'error', code, message }. Never throws for an Agent or network error.
  */
-export async function queryXml(key, number, { pdf = false } = {}) {
+export async function queryXml(key, number, { pdf = false, externalId = null } = {}) {
   const form = new FormData();
-  form.append('action-szamla_agent_xml', new Blob([queryXmlRequest(key, number, { pdf })], { type: 'text/xml' }), 'request.xml');
+  form.append('action-szamla_agent_xml', new Blob([queryXmlRequest(key, number, { pdf, externalId })], { type: 'text/xml' }), 'request.xml');
   let res;
   let text;
   try {
@@ -265,9 +272,11 @@ const DAY_MS = 24 * 3600_000;
 const PROBE_EVERY_MS = 20 * 3600_000;
 const budapestYear = (now) => Number(new Intl.DateTimeFormat('en', { timeZone: 'Europe/Budapest', year: 'numeric' }).format(now));
 
-async function store(db, issuerId, doc, source) {
-  const { error } = await db.rpc('billing_store_invoice', { p_issuer: issuerId, p_doc: doc, p_source: source });
+/** → the invoice row's id. */
+export async function store(db, issuerId, doc, source) {
+  const { data, error } = await db.rpc('billing_store_invoice', { p_issuer: issuerId, p_doc: doc, p_source: source });
   if (error) throw new Error(`store ${error.code ?? ''} ${error.message ?? ''}`.trim());
+  return typeof data === 'string' ? data : null;
 }
 
 async function fail(db, issuerId, message) {
@@ -361,8 +370,17 @@ export async function syncIssuer(db, issuer, { deadline, now = new Date(), force
 export async function readOne(db, issuer, key, number, source) {
   const r = await queryXml(key, number);
   if (r.kind !== 'found') return r;
-  await store(db, issuer.id, r.doc, source);
+  r.id = await store(db, issuer.id, r.doc, source);
   const p = splitNumber(number);
   if (p) await db.from('billing_series').update({ probed_at: null }).eq('issuer_id', issuer.id).eq('prefix', p.prefix).eq('year', p.year);
   return r;
+}
+
+/**
+ * Something was just issued in Számlázz.hu that the ledger has not read (a
+ * storno, the invoice Számlázz.hu makes of a paid pro forma): the next walk
+ * asks for this year's next numbers at once instead of once a day.
+ */
+export async function nudge(db, issuerId, now = new Date()) {
+  await db.from('billing_series').update({ probed_at: null }).eq('issuer_id', issuerId).eq('year', budapestYear(now));
 }

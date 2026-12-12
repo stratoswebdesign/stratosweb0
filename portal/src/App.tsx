@@ -107,6 +107,7 @@ const DataScreen = lazy(() => import('@/pages/data').then((m) => ({ default: m.D
 const RevenueScreen = lazy(() => import('@/pages/revenue').then((m) => ({ default: m.RevenueScreen })));
 // The invoices from Számlázz.hu, for the account they are issued from (supabase/BILLING.md).
 const BillingScreen = lazy(() => import('@/pages/billing').then((m) => ({ default: m.BillingScreen })));
+const IssueScreen = lazy(() => import('@/pages/billing-new').then((m) => ({ default: m.IssueScreen })));
 
 /**
  * Nothing below this should ever show a visitor a stack trace. React unmounts
@@ -208,6 +209,9 @@ export default function App() {
               {/* Invoicing: admins may open it, row security shows each only their own issuer's invoices. */}
               <Route path="billing" element={
                 <ProtectedRoute capability="manage_settings"><BillingScreen /></ProtectedRoute>} />
+              {/* Issuing: the server reads the issuer with the person's session before it does anything. */}
+              <Route path="billing/new" element={
+                <ProtectedRoute capability="manage_settings"><IssueScreen /></ProtectedRoute>} />
 
               {/* ------------------------------------ the Impact Program */}
               <Route path="impact" element={

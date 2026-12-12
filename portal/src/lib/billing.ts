@@ -182,7 +182,7 @@ export async function downloadInvoicePdf(id: string, number: string, failText = 
 export interface LedgerIssuer { id: string; name: string; vat_status: 'aam' | 'vat'; connected_at: string | null; synced_at: string | null; last_error: string | null }
 
 const LEDGER_COLUMNS = 'id, issuer_id, number, kind, issued_on, fulfilled_on, due_on, currency, net, gross, paid, paid_on, cancelled, test, '
-  + 'buyer_name, buyer_tax_number, project_id, payment_method, billing_state, payments:billing_invoice_payments(paid_on, amount, method)';
+  + 'buyer_name, buyer_tax_number, buyer_email, project_id, payment_method, billing_state, payments:billing_invoice_payments(paid_on, amount, method)';
 const PAGE = 1000;
 
 /**

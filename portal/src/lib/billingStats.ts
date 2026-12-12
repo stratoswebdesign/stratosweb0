@@ -22,6 +22,8 @@ export interface LedgerInvoice {
   currency: string; net: number; gross: number; paid: number; paid_on: string | null;
   cancelled: boolean; test: boolean; buyer_name: string; buyer_tax_number: string | null;
   project_id: string | null; payment_method: string | null; billing_state: string;
+  /** For the storno's e-mail (phase 4); not used by the arithmetic. */
+  buyer_email?: string | null;
   payments: LedgerPayment[];
 }
 

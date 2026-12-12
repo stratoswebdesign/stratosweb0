@@ -1,15 +1,17 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Download, X } from 'lucide-react';
+import { Download, MoreHorizontal, Plus, X } from 'lucide-react';
 import { Columns, Delta, Meter, Segmented } from '@/components/charts';
 import { Button, DataState, ErrorState, Input, MetricCell, MetricStrip, Panel, SectionHeader, Skeleton, cn } from '@/components/ui';
 import { InvoiceBadge } from '@/features/billing/ProjectInvoices';
+import { InvoiceActionsDialog } from '@/features/billing/InvoiceActions';
 import { useScope } from '@/lib/scope';
 import { money, moneyCompact } from '@/lib/money';
 import { shortDate } from '@/lib/pipeline';
 import { budapestToday } from '@/lib/paymentRules';
 import { intlLocale, t } from '@/lib/i18n';
 import { downloadInvoicePdf, useBillingLedger, type LedgerIssuer } from '@/lib/billing';
+import { discardDraft, exact, settleDraft, useOpenDrafts, type DraftRow } from '@/lib/billingIssue';
 import {
   buyerKey, buyers, counts, currenciesOf, habits, headline, isUnpaid, monthly, payTiming, unpaid, yearsOf,
   type Basis, type LedgerInvoice,
@@ -25,6 +27,10 @@ import {
  * One issuer and one currency at a time: amounts are never converted or added
  * across either. Revenue (the neighbouring screen) is the money recorded in
  * the projects' payment schedules; this is the invoices themselves.
+ *
+ * Phase 4: a new invoice or pro forma starts here (pages/billing-new.tsx),
+ * unfinished drafts wait here, and each document's row opens what can be done
+ * with it — a payment, a reversal (features/billing/InvoiceActions.tsx).
  */
 
 const monthName = (m: string, form: 'short' | 'long') =>
@@ -59,12 +65,12 @@ export function BillingScreen() {
           <Segmented label={t('Issuer')} value={issuer.id} options={ledger.issuers.map((i) => ({ id: i.id, label: i.name }))} onChange={setChosen} />
         </div>
       )}
-      <Report key={issuer.id} issuer={issuer} all={ledger.rows} />
+      <Report key={issuer.id} issuer={issuer} all={ledger.rows} reload={ledger.reload} />
     </div>
   );
 }
 
-function Report({ issuer, all }: { issuer: LedgerIssuer; all: LedgerInvoice[] }) {
+function Report({ issuer, all, reload }: { issuer: LedgerIssuer; all: LedgerInvoice[]; reload: () => void }) {
   const rows = useMemo(() => all.filter((r) => r.issuer_id === issuer.id), [all, issuer.id]);
   const today = budapestToday();
   const basis: Basis = issuer.vat_status === 'vat' ? 'net' : 'gross';
@@ -78,9 +84,21 @@ function Report({ issuer, all }: { issuer: LedgerIssuer; all: LedgerInvoice[] })
   const [month, setMonth] = useState<string | null>(null);
   const [buyer, setBuyer] = useState<{ key: string; name: string } | null>(null);
   const m = (v: number) => money(Math.round(v), currency) ?? '—';
+  // The document whose actions are open — looked up again after every reload, so the dialog shows what Számlázz.hu holds now.
+  const [acting, setActing] = useState<string | null>(null);
+  const actingOn = acting ? rows.find((r) => r.id === acting) ?? null : null;
+  const fresh = (
+    <Link to={`/billing/new?issuer=${issuer.id}`} data-new-invoice
+          className="inline-flex items-center gap-2 rounded-sm bg-paper px-3 py-1.5 text-[12px] font-[520] text-ink hover:bg-paper/85 focus-visible:outline-2 focus-visible:outline-signal">
+      <Plus size={12} aria-hidden="true" /> {t('New invoice')}
+    </Link>
+  );
 
   if (rows.length === 0) {
     return (
+      <>
+      {issuer.connected_at && <div className="flex justify-end">{fresh}</div>}
+      <Drafts issuerId={issuer.id} />
       <Panel>
         <DataState kind="empty" title={t('No invoice read yet')}
           body={issuer.connected_at
@@ -88,6 +106,7 @@ function Report({ issuer, all }: { issuer: LedgerIssuer; all: LedgerInvoice[] })
             : t('This issuer is not connected to Számlázz.hu yet. Enter its Agent key in Settings.')}
           action={<Link to="/settings" className="text-xs text-signal underline underline-offset-4">{t('Open Settings')}</Link>} />
       </Panel>
+      </>
     );
   }
 
@@ -106,7 +125,9 @@ function Report({ issuer, all }: { issuer: LedgerIssuer; all: LedgerInvoice[] })
           {issuer.name} · {basis === 'net' ? t('invoiced amounts are net') : t('outside VAT: invoiced amounts are gross')}
           {issuer.synced_at ? ` · ${t('read from Számlázz.hu {when}', { when: new Date(issuer.synced_at).toLocaleString(intlLocale('en-GB'), { dateStyle: 'medium', timeStyle: 'short' }) })}` : ''}
         </span>
+        {issuer.connected_at && fresh}
       </div>
+      <Drafts issuerId={issuer.id} />
       {issuer.last_error && (
         <p role="status" className="rounded-sm border border-danger/40 px-3 py-2 text-xs text-danger">
           {t('The last read from Számlázz.hu failed, so the newest invoices or payments may be missing. Settings shows the error.')}
@@ -118,8 +139,9 @@ function Report({ issuer, all }: { issuer: LedgerIssuer; all: LedgerInvoice[] })
         <Clients rows={rows} year={year} currency={currency} basis={basis} picked={buyer?.key ?? null} onPick={setBuyer} m={m} />
         <PayDays rows={rows} year={year} currency={currency} />
       </div>
-      <Owed rows={rows} currency={currency} today={today} m={m} />
-      <Invoices rows={rows} year={year} currency={currency} month={month} buyer={buyer} onClearMonth={() => setMonth(null)} onClearBuyer={() => setBuyer(null)} m={m} />
+      <Owed rows={rows} currency={currency} today={today} m={m} onAct={setActing} />
+      <Invoices rows={rows} year={year} currency={currency} month={month} buyer={buyer} onClearMonth={() => setMonth(null)} onClearBuyer={() => setBuyer(null)} m={m} onAct={setActing} />
+      {actingOn && <InvoiceActionsDialog key={actingOn.id} inv={actingOn} onClose={() => setActing(null)} onChanged={reload} />}
     </>
   );
 }
@@ -302,7 +324,7 @@ function PdfButton({ inv, onProblem }: { inv: LedgerInvoice; onProblem: (text: s
   );
 }
 
-function Owed({ rows, currency, today, m }: { rows: LedgerInvoice[]; currency: string; today: string; m: Money }) {
+function Owed({ rows, currency, today, m, onAct }: { rows: LedgerInvoice[]; currency: string; today: string; m: Money; onAct: (id: string) => void }) {
   const list = useMemo(() => unpaid(rows, currency, today), [rows, currency, today]);
   const [problem, setProblem] = useState<string | null>(null);
   if (list.length === 0) return null;
@@ -323,6 +345,7 @@ function Owed({ rows, currency, today, m }: { rows: LedgerInvoice[]; currency: s
                 </span>
               )}
               <span className="num text-paper">{m(owed)}</span>
+              <Button size="sm" onClick={() => onAct(i.id)} aria-label={t('Record a payment on {number}', { number: i.number })}>{t('Payment')}</Button>
               <PdfButton inv={i} onProblem={setProblem} />
             </span>
           </li>
@@ -335,8 +358,8 @@ function Owed({ rows, currency, today, m }: { rows: LedgerInvoice[]; currency: s
 
 const LIST_STEP = 100;
 
-function Invoices({ rows, year, currency, month, buyer, onClearMonth, onClearBuyer, m }: Common & {
-  month: string | null; buyer: { key: string; name: string } | null; onClearMonth: () => void; onClearBuyer: () => void; m: Money;
+function Invoices({ rows, year, currency, month, buyer, onClearMonth, onClearBuyer, m, onAct }: Common & {
+  month: string | null; buyer: { key: string; name: string } | null; onClearMonth: () => void; onClearBuyer: () => void; m: Money; onAct: (id: string) => void;
 }) {
   const [status, setStatus] = useState<'all' | 'unpaid' | 'paid'>('all');
   const [query, setQuery] = useState('');
@@ -422,7 +445,14 @@ function Invoices({ rows, year, currency, month, buyer, onClearMonth, onClearBuy
                         </>
                       ) : <span className="text-haze">—</span>}
                     </td>
-                    <td className="px-4 py-1 text-right">{i.kind !== 'delivery_note' && <PdfButton inv={i} onProblem={setProblem} />}</td>
+                    <td className="whitespace-nowrap px-4 py-1 text-right">
+                      {i.kind !== 'delivery_note' && <PdfButton inv={i} onProblem={setProblem} />}
+                      {i.kind !== 'delivery_note' && i.kind !== 'storno' && (
+                        <Button size="sm" variant="quiet" aria-label={t('Actions for {number}', { number: i.number })} onClick={() => onAct(i.id)} data-invoice-act={i.number}>
+                          <MoreHorizontal size={13} aria-hidden="true" />
+                        </Button>
+                      )}
+                    </td>
                   </tr>
                 );
               })}
@@ -435,6 +465,66 @@ function Invoices({ rows, year, currency, month, buyer, onClearMonth, onClearBuy
           <Button size="sm" variant="quiet" onClick={() => setLimit((n) => n + LIST_STEP)}>{t('Show {n} more', { n: Math.min(LIST_STEP, list.length - limit) })}</Button>
         </div>
       )}
+      {problem && <p role="alert" className="border-t border-hairline px-4 py-2 text-xs text-danger">{problem}</p>}
+    </Panel>
+  );
+}
+
+const DRAFT_STATE: Record<DraftRow['state'], string> = { draft: 'Draft', failed: 'Refused by Számlázz.hu', unknown: 'Outcome not known', issuing: 'Being issued', issued: 'Issued' };
+
+/**
+ * Documents prepared and not issued — and, should an answer from Számlázz.hu
+ * ever be lost, the one whose outcome is not known yet: that one is settled
+ * by a read before anything can be sent again.
+ */
+function Drafts({ issuerId }: { issuerId: string }) {
+  const { drafts, reload } = useOpenDrafts();
+  const mine = drafts.filter((d) => d.issuer_id === issuerId);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  if (mine.length === 0) return null;
+  const discard = async (d: DraftRow) => {
+    if (!window.confirm(t('Discard this draft? Nothing was issued from it.'))) return;
+    setBusy(d.id); setProblem(await discardDraft(d.id)); setBusy(null); void reload();
+  };
+  const settle = async (d: DraftRow) => {
+    setBusy(d.id);
+    const r = await settleDraft(d.id);
+    setBusy(null);
+    setProblem('problem' in r ? r.problem : 'waiting' in r ? t('Still not known. Számlázz.hu may be finishing it: ask again in half a minute.') : null);
+    void reload();
+  };
+  return (
+    <Panel aria-label={t('Drafts')}>
+      <SectionHeader title={t('Drafts')} note={t('{n} not issued', { n: mine.length })} />
+      <ul className="divide-y divide-hairline">
+        {mine.map((d) => {
+          const adrift = d.state === 'unknown' || d.state === 'issuing';
+          return (
+            <li key={d.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 text-[13px]" data-draft={d.id} data-draft-state={d.state}>
+              <span className="min-w-0">
+                <span className="text-paper">{d.doc.buyer?.name ?? '—'}</span>
+                <span className="t-note ml-2">
+                  {d.doc.kind === 'proforma' ? t('Pro forma') : t('Invoice')} · {t(DRAFT_STATE[d.state])}
+                  {d.origin !== 'portal' ? ` · ${d.origin === 'jarvis' ? 'Jarvis' : 'Claude'}` : ''}
+                  {d.state === 'failed' && d.error ? ` · ${d.error}` : ''}
+                </span>
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="num text-paper">{exact(d.doc.totals?.gross ?? 0, d.doc.currency ?? 'HUF')}</span>
+                {adrift
+                  ? <Button size="sm" disabled={busy === d.id} onClick={() => void settle(d)}>{t('Check now')}</Button>
+                  : (
+                    <>
+                      <Link to={`/billing/new?draft=${d.id}`} className="rounded-sm border border-hair px-3 py-1.5 text-[12px] font-[520] text-paper hover:bg-flare">{t('Continue')}</Link>
+                      <Button size="sm" variant="quiet" disabled={busy === d.id} onClick={() => void discard(d)}>{t('Discard')}</Button>
+                    </>
+                  )}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
       {problem && <p role="alert" className="border-t border-hairline px-4 py-2 text-xs text-danger">{problem}</p>}
     </Panel>
   );

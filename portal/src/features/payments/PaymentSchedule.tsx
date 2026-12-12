@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, Pencil, Plus, Trash2 } from 'lucide-react';
+import { FilePlus, FileText, Pencil, Plus, Trash2 } from 'lucide-react';
 import {
   Badge, Button, DataLine, DataState, Dialog, ErrorState, Field, Input, Panel, SectionHeader, Select, Skeleton, Textarea, cn,
 } from '@/components/ui';
@@ -198,6 +198,13 @@ export function PaymentSchedule({
                           <Button size="sm" variant="quiet" aria-label={t('Link an invoice to {label}', { label: v.label })} onClick={() => setLinkFor(v.id)}>
                             <FileText size={11} aria-hidden="true" /> {t('Invoice')}
                           </Button>
+                        )}
+                        {billing.available && !v.invoiced && (
+                          <Link to={`/billing/new?project=${projectId}&instalment=${v.id}`} data-issue-for={v.id}
+                                aria-label={t('Issue an invoice for {label}', { label: v.label })} title={t('Issue an invoice for {label}', { label: v.label })}
+                                className="inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-haze hover:bg-flare hover:text-paper focus-visible:outline-2 focus-visible:outline-signal">
+                            <FilePlus size={11} aria-hidden="true" />
+                          </Link>
                         )}
                         <Button size="sm" variant="quiet" aria-label={t('Edit instalment {label}', { label: v.label })} onClick={() => setInstalmentDraft(v)}>
                           <Pencil size={11} aria-hidden="true" />

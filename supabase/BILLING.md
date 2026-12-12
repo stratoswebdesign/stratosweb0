@@ -19,7 +19,7 @@ A tulajdonos döntései (2026-12-11):
 | 1. Alapok | kibocsátó, titkosított kulcs, számlák és befizetések beolvasása, IPN, beállítás-kártya | kész (1. pont) |
 | 2. Szinkron | kifizetett számla → a projekt fizetési ütemterve; ügyfélportál PDF-fel | kész (3. pont) |
 | 3. Dashboard | havi számlázás/befolyás, ügyfelenként, fizetési napok, legnagyobb ügyfelek | kész (4. pont) |
-| 4. Kiállítás | számla, díjbekérő, sztornó, e-mail, befizetés rögzítése — előnézettel | |
+| 4. Kiállítás | számla, díjbekérő, sztornó, e-mail, befizetés rögzítése — előnézettel | kész (5. pont) |
 | 5. Jarvis + csatlakozó | lekérdezés és kiállítás jóváhagyással | |
 
 **Sorrend (tulajdonosi kérés, 2026-12-11):** a 4. fázis előtt jön a Portál arculati
@@ -126,10 +126,12 @@ számla jóváírásaiból jön, ehhez nem kell külön bekapcsolni semmit.
    is megváltozik: ilyenkor a Beállításokban újra össze kell kapcsolni, és az új IPN-címet
    kell beírni a Számlázz.hu-ban.
 2. **Migráció.** Supabase SQL Editor, ebben a sorrendben:
-   `supabase/migrations/20261211000100_billing.sql`, majd
-   `supabase/migrations/20261212000100_billing_projects.sql`. Mindkettő újrafuttatható. Az
-   első semmi meglévőhöz nem nyúl; a második a befizetések táblájához ad egy oszlopot és egy
-   új eredetet (`szamlazz`), a meglévő sorokat nem változtatja.
+   `supabase/migrations/20261211000100_billing.sql`,
+   `supabase/migrations/20261212000100_billing_projects.sql`, majd
+   `supabase/migrations/20261213000100_billing_issue.sql`. Mind újrafuttatható. Az első semmi
+   meglévőhöz nem nyúl; a második a befizetések táblájához ad egy oszlopot és egy új eredetet
+   (`szamlazz`), a meglévő sorokat nem változtatja; a harmadik egy új táblát hoz létre
+   (`billing_drafts`), máshoz nem nyúl.
 3. **Deploy.**
 4. **Számla Agent kulcs.** Számlázz.hu → Beállítások → Számla Agent kulcsok → új kulcs.
    A kulcsot csak te másolod be a Portálba, senki más nem látja.
@@ -148,7 +150,9 @@ számla jóváírásaiból jön, ehhez nem kell külön bekapcsolni semmit.
 
 ### Visszavonás
 
-Előbb `supabase/checks/billing-projects-rollback.sql` (a 2. fázis: a csatolások és a
+Előbb `supabase/checks/billing-issue-rollback.sql` (a 4. fázis: a vázlatok törlődnek; a már
+kiállított számlákhoz nem nyúl, azok a Számlázz.hu-ban és a naplóban megmaradnak), utána
+`supabase/checks/billing-projects-rollback.sql` (a 2. fázis: a csatolások és a
 Számlázz.hu-ból átvett befizetések törlődnek, a kézzel rögzítettek maradnak), utána
 `supabase/checks/billing-rollback.sql`. A számlák csak másolatok, a következő beolvasás
 újra behozza őket. A titkosított kulcs is törlődik, azt újra meg kell adni.
@@ -268,3 +272,107 @@ ki: a delegált és a többi admin üres magyarázó oldalt lát, számlát nem.
 - A **Bevétel** oldal mást mutat: a projektek fizetési ütemtervébe rögzített befizetéseket.
   A Számlázás a számlákat magukat, projekt nélkülieket is.
 
+---
+
+## 5. A 4. fázis: kiállítás a Portálból
+
+Számla és díjbekérő kiállítása, sztornó, díjbekérő törlése és befizetés rögzítése a
+Portálból. **Csak a kibocsátó saját fiókja** éri el: a szerver minden művelet előtt a
+bejelentkezett személy jogaival olvassa ki a kibocsátót, a vázlatot és a számlát; amit az
+nem lát, azzal semmi nem történik.
+
+| Fájl | Mit csinál |
+| --- | --- |
+| `migrations/20261213000100_billing_issue.sql` | `billing_drafts`: az előkészített bizonylat és az állapota |
+| `checks/billing-issue-rollback.sql` | a 4. fázis visszavonása |
+| `netlify/functions/szamlazz-writes.mjs` | ellenőrzés, kerekítés, XML, kiállítás, sztornó, törlés, befizetés |
+| `netlify/functions/szamlazz.mjs` | új műveletek: `draft`, `discard`, `preview_pdf`, `issue`, `settle`, `storno`, `delete_proforma`, `pay`, `refresh` |
+| `portal/src/pages/billing-new.tsx` | **Új számla** (`/billing/new`): űrlap → előnézet → kész |
+| `portal/src/features/billing/InvoiceActions.tsx` | egy bizonylat műveletei (befizetés, sztornó, törlés) |
+| `portal/src/lib/billingIssue.ts` | a Portál hívásai és olvasásai |
+| `portal/src/lib/invoiceMath.ts` | az űrlap élő összegei — ugyanaz a kerekítés, mint a szerveré |
+| `tests/szamlazz-issue.spec.ts` | 23 teszt; a Számlázz.hu-t és az adatbázist a teszt játssza |
+| `tests/portal-billing-db.spec.ts` | a vázlat-tábla szabályai valódi Postgresen |
+| `scripts/portal-billing-check.mjs` | renderelt ellenőrzés: űrlap, előnézet, kiállítás, műveletek |
+
+### A három szabály
+
+1. **Semmi nem megy ki látatlanul.** Az űrlapból a szerver készít bizonylatot: ellenőrzi,
+   kiszámolja az összegeket, és vázlatként elteszi egy ujjlenyomattal (sha256). Kiállítani
+   csak vázlatot lehet, az előnézeten látott ujjlenyomattal; ha a vázlat közben megváltozott,
+   a szerver elutasítja (`CHANGED`). A Portál a „Kiállítás” gomb után még egyszer rákérdez.
+2. **Az előnézet nem próbaszámla.** A „PDF-előnézet a Számlázz.hu-ból” az Agent
+   `elonezetpdf` kapcsolójával kér PDF-et: bizonylat nem készül, e-mail nem megy ki, a
+   könyvelésbe semmi nem kerül.
+3. **Semmi nem megy ki kétszer.** A vázlat állapota: `draft` → `issuing` → `issued`, vagy
+   `failed` (a Számlázz.hu elutasította), vagy `unknown` (a válasz nem érkezett meg). A
+   kiállítás egyetlen feltételes írással foglalja le a vázlatot, így két kattintásból egy
+   megy ki. A bizonylat külső azonosítója a vázlat azonosítója (`szamlaKulsoAzon`): ha a
+   válasz elveszett, a Portál **nem küldi újra**, hanem ezzel az azonosítóval megkérdezi a
+   Számlázz.hu-t, létezik-e. Ha létezik, a vázlat kiállított lesz; ha a küldés után egy
+   perccel sincs ilyen bizonylat, a vázlat visszakerül szerkeszthetőre.
+
+### Mit lehet
+
+- **Számla és díjbekérő**: teljesítés, fizetési határidő, fizetési mód, pénznem (HUF, EUR,
+  USD, GBP, CHF — devizánál az MNB aznapi árfolyama), nyelv (magyar, angol, német),
+  e-számla vagy papír, vevő (korábbi számlából kitölthető), tételek, megjegyzés,
+  rendelésszám. A kelte mindig a kiállítás napja.
+- **ÁFA**: alanyi adómentes kibocsátónál AAM és az ÁFA-körön kívüli kódok választhatók,
+  százalékos kulcs nem. Az összegeket a szerver számolja, forintnál egész forintra.
+- **E-mail a vevőnek**: csak ha bepipálod; tárgy és szöveg megadható. Az előnézet megmondja,
+  ki kap levelet. Bepipálás nélkül a Portál kifejezetten letiltja a küldést.
+- **Részlethez**: Projekt → Fizetési ütemterv → a részlet melletti kis ikon. Az űrlap a
+  részlet nevével, összegével és határidejével, az ügyfél legutóbbi számlájának adataival
+  indul; kiállítás után a számla a projekthez és a részlethez kapcsolódik (2. fázis).
+- **Díjbekérőből számla**: a díjbekérő sorában „Számla kiállítása ebből a díjbekérőből”.
+- **Befizetés rögzítése**: a szerver előbb újraolvassa a bizonylatot; többet nem enged
+  rögzíteni, mint ami hátravan, és ugyanarra a napra ugyanakkora összeget csak külön
+  megerősítéssel. Díjbekérőnél a Számlázz.hu az alapbeállítása szerint kiállítja a számlát.
+- **Sztornó**: külön megerősítéssel; a szerver a bizonylat számát is visszakéri, mást nem
+  sztornóz. **Díjbekérő törlése** ugyanígy.
+- **Vázlatok**: a Számlázás oldal tetején; folytathatók és elvethetők. Itt jelenik meg az is,
+  amelyiknek az eredménye nem ismert („Ellenőrzés most”).
+- **Figyelmeztetések az előnézeten**: ugyanennek a vevőnek 14 napon belül ugyanekkora összeg;
+  a teljesítés dátuma egy hónapnál távolabb van.
+
+### Ami nincs benne
+
+- Előlegszámla, végszámla és helyesbítő számla — ezeket a Számlázz.hu felületén állítsd ki;
+  a beolvasás behozza őket.
+- Már kiállított számla újraküldése e-mailben: a Számla Agentnek erre nincs művelete.
+- Befizetés javítása vagy törlése: a Portál csak hozzáad. Javítani a Számlázz.hu-ban lehet,
+  a következő beolvasás átveszi.
+- Jarvis és a Claude-csatlakozó: 5. fázis. A vázlat-tábla már jelöli az eredetet
+  (`portal`, `jarvis`, `connector`), a szabályok ugyanazok lesznek.
+
+### Feltevések, amiket az első valódi kiállítás igazol
+
+A dokumentáció ezekről nem mond eleget; a kód a legóvatosabb olvasat szerint készült, és
+mindegyik esetben kiírja, ha más történik.
+
+- **Előtag.** A számlaszám-előtag az űrlapon szerkeszthető; az alapérték a beolvasott
+  sorozat előtagja az elején álló `E-` vagy `D-` nélkül (`E-STR` → `STR`). Ha a Számlázz.hu
+  202-es hibát ad („az előtag nem létezik”), a hiba megjelenik, semmi nem készül, és az
+  előtag javítható. Az utoljára sikeresen használt előtagot az űrlap megjegyzi.
+- **Az előnézet válasza.** A kód a PDF-et a válasz törzséből és az XML `<pdf>` mezőjéből is
+  kiolvassa. Biztonsági háló: ha az előnézet válasza mégis számlaszámot adna, és az létezik
+  a Számlázz.hu-ban, a Portál beolvassa, a vázlatot lezárja, és megmondja
+  (`PREVIEW_ISSUED`) — nem marad észrevétlenül.
+- **A díjbekérő száma.** A díjbekérők saját sorozatát a Beállításokban fel kell venni
+  (További sorozat), különben a kiállított díjbekérő csak a kiállítás pillanatában kerül a
+  naplóba, a későbbi változása nem.
+- **Sztornó e-mail.** Bepipálás nélkül a kód nem ad meg vevő e-mail-címet a sztornónál, így
+  a Számlázz.hu-nak nincs hova küldenie.
+- **Időkorlát.** Egy művelet legfeljebb 9 másodpercig vár a Számlázz.hu-ra. Ha addig nincs
+  válasz, az eredmény „nem ismert”, és a 3. szabály szerint tisztázódik.
+
+**Az első valódi számlánál:** nézd meg előbb a PDF-előnézetet (ez igazolja az előtagot és a
+kulcsot is, bizonylat nélkül), utána állítsd ki, és vesd össze a Számlázz.hu-ban a számlát az
+előnézettel.
+
+### Élesítés
+
+A 2. pont sorrendje szerint: `20261213000100_billing_issue.sql` a Supabase SQL Editorban,
+utána deploy. Új környezeti változó nincs. A migráció nélkül az oldal működik, de a
+„Előnézet” gomb hibát ad (nincs hova tenni a vázlatot), és semmi nem állítható ki.
