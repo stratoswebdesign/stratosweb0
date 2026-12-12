@@ -373,6 +373,17 @@ mindegyik esetben kiírja, ha más történik.
 kulcsot is, bizonylat nélkül), utána állítsd ki, és vesd össze a Számlázz.hu-ban a számlát az
 előnézettel.
 
+### Mibe kerül a Számlázz.hu-nál
+
+A Számla Agent díja havi, sávos, és **csak a kulccsal létrehozott bizonylatok** száma után jár
+(számla, díjbekérő, sztornó is): havi 1–50 darab 2 690 Ft + áfa, 51–3 000 darab 9 990 Ft + áfa
+(2025. október 1-től érvényes árak, a csomag díján felül, utólag fizetendő). A már létező
+bizonylatok adatainak és PDF-jének lekérdezése díjmentes, tehát a beolvasás, a Számlázás oldal
+és a PDF-letöltés nem kerül semmibe. A Számlázz.hu felületén kiállított számla nem számít bele.
+A leírás nem mondja ki, hogy a befizetés rögzítése és a PDF-előnézet beleszámít-e (bizonylat
+egyiknél sem jön létre). A #free csomagban Agenttel sem állítható ki e-számla és díjbekérő.
+Forrás: tudastar.szamlazz.hu/gyik/szamla-agent-automatikus-szamlazas-koltsege (2026-12-12).
+
 ### Élesítés
 
 A 2. pont sorrendje szerint: `20261213000100_billing_issue.sql` a Supabase SQL Editorban,
