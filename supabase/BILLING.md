@@ -133,7 +133,9 @@ számla jóváírásaiból jön, ehhez nem kell külön bekapcsolni semmit.
    (`szamlazz`), a meglévő sorokat nem változtatja; a harmadik egy új táblát hoz létre
    (`billing_drafts`), máshoz nem nyúl.
 3. **Deploy.**
-4. **Számla Agent kulcs.** Számlázz.hu → Beállítások → Számla Agent kulcsok → új kulcs.
+4. **Számla Agent kulcs.** Számlázz.hu → **Vezérlőpult** (bal felső számla ikon) → az oldal
+   alján, a felhasználók alatt: **Számla Agent kulcsok** → a blokk jobb oldalán a kulcs ikon.
+   Csak fiókgazda vagy adminisztrátor látja (tudastar.szamlazz.hu/gyik/kulcs).
    A kulcsot csak te másolod be a Portálba, senki más nem látja.
 5. **Portál → Beállítások → Számlázz.hu.** Add meg a nevet, az ÁFA-státuszt (alanyi
    adómentes), az egyik számlaszámodat (ebből derül ki az előtag), az első évet és a kulcsot,
@@ -209,6 +211,37 @@ együtt megjelenik.
   napló többi része nem jut el a böngészőig.
 - Egy számla elrejthető az ügyfél elől a szem ikonnal (a befizetése ettől még az
   ütemtervben marad).
+
+### Párosítási javaslatok
+
+Sok régi számlát egyenként csatolni lassú, ezért a **Számlázás** oldal tetején megjelenik a
+„Párosítási javaslatok" panel, amíg van mit javasolni (`portal/src/lib/billingMatch.ts`,
+`portal/src/features/billing/LinkSuggestions.tsx`, tesztek: `tests/billing-match.spec.ts`).
+**Csak javasol, magától semmit nem csatol** — minden csatolás a tulajdonos igenje, mert a csatolt
+számlát az ügyfél látja, a befizetését pedig a csapat.
+
+- **Kié a számla.** Az ügyfeleknél (organizations) nincs adószám, ezért: (1) *adószám* — ugyanezzel
+  a vevő-adószámmal már van számla csatolva az ügyfél egy projektjéhez; (2) *név* — a vevő neve és
+  az ügyfél neve megegyezik kis-nagybetű, ékezet, írásjel és cégforma (Kft., Bt., e.v. …) nélkül;
+  (3) *hasonló név* — az egyik név a másik néhány szóval kiegészítve. Ha két ügyfél is illik,
+  nincs javaslat.
+- **Melyik részlet.** Az ügyfél projektjeinek (nem Impact, nem kukában lévő, azonos pénznemű)
+  olyan részlete, amelyen még nincs számla, és az összege **pontosan** a számla bruttója.
+- **Biztos / Ellenőrizd.** „Biztos": az ügyfél adószám vagy név alapján ismert, és egy számlához
+  egy részlet illik. Minden más „Ellenőrizd": hasonló név, több azonos összegű számla és részlet
+  (dátum szerint párosítva), vagy ismeretlen vevő, akinek az összege egyszer fordul elő a szabad
+  számlák között és egyszer a teljes ütemtervben.
+- **Kézzel már rögzített befizetés.** Ha a részleten van kézi befizetés, a számla **csak a
+  projekthez** kerül (az ügyfél látja, de a befizetés nem tükröződik), így ugyanaz a pénz nem
+  szerepel kétszer. Ha a tükrözést akarod, töröld a kézi befizetést, és csatold a részlethez a
+  projekt fizetési ütemtervénél.
+- **„Biztosak csatolása (n)"** egy megerősítő ablak után egyszerre csatolja a biztos párokat; az
+  ablak megmondja, hány megy részlethez, hány csak projekthez, és hogy az ügyfelek mostantól
+  látják őket. Hiba esetén megáll, és megmondja, melyik számlánál.
+- **„Nem ez"** elrejti a javaslatot — ezt csak a böngésző jegyzi meg (localStorage), adatbázisba
+  nem kerül.
+- Adatbázis-változás nincs: a panel a meglévő csatolást használja, ugyanazokkal a szabályokkal
+  (`billing_invoice_link_rules`).
 
 ### Amit érdemes tudni
 
@@ -370,6 +403,17 @@ mindegyik esetben kiírja, ha más történik.
 **Az első valódi számlánál:** nézd meg előbb a PDF-előnézetet (ez igazolja az előtagot és a
 kulcsot is, bizonylat nélkül), utána állítsd ki, és vesd össze a Számlázz.hu-ban a számlát az
 előnézettel.
+
+### Mibe kerül a Számlázz.hu-nál
+
+A Számla Agent díja havi, sávos, és **csak a kulccsal létrehozott bizonylatok** száma után jár
+(számla, díjbekérő, sztornó is): havi 1–50 darab 2 690 Ft + áfa, 51–3 000 darab 9 990 Ft + áfa
+(2025. október 1-től érvényes árak, a csomag díján felül, utólag fizetendő). A már létező
+bizonylatok adatainak és PDF-jének lekérdezése díjmentes, tehát a beolvasás, a Számlázás oldal
+és a PDF-letöltés nem kerül semmibe. A Számlázz.hu felületén kiállított számla nem számít bele.
+A leírás nem mondja ki, hogy a befizetés rögzítése és a PDF-előnézet beleszámít-e (bizonylat
+egyiknél sem jön létre). A #free csomagban Agenttel sem állítható ki e-számla és díjbekérő.
+Forrás: tudastar.szamlazz.hu/gyik/szamla-agent-automatikus-szamlazas-koltsege (2026-12-12).
 
 ### Élesítés
 

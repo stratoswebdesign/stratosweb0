@@ -5,6 +5,7 @@ import { Columns, Delta, Meter, Segmented } from '@/components/charts';
 import { Button, DataState, ErrorState, Input, MetricCell, MetricStrip, Panel, SectionHeader, Skeleton, cn } from '@/components/ui';
 import { InvoiceBadge } from '@/features/billing/ProjectInvoices';
 import { InvoiceActionsDialog } from '@/features/billing/InvoiceActions';
+import { LinkSuggestions } from '@/features/billing/LinkSuggestions';
 import { useScope } from '@/lib/scope';
 import { money, moneyCompact } from '@/lib/money';
 import { shortDate } from '@/lib/pipeline';
@@ -128,6 +129,7 @@ function Report({ issuer, all, reload }: { issuer: LedgerIssuer; all: LedgerInvo
         {issuer.connected_at && fresh}
       </div>
       <Drafts issuerId={issuer.id} />
+      <LinkSuggestions rows={rows} onLinked={reload} />
       {issuer.last_error && (
         <p role="status" className="rounded-sm border border-danger/40 px-3 py-2 text-xs text-danger">
           {t('The last read from Számlázz.hu failed, so the newest invoices or payments may be missing. Settings shows the error.')}

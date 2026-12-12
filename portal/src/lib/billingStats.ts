@@ -24,6 +24,8 @@ export interface LedgerInvoice {
   project_id: string | null; payment_method: string | null; billing_state: string;
   /** For the storno's e-mail (phase 4); not used by the arithmetic. */
   buyer_email?: string | null;
+  /** The instalment it is linked to (phase 2); for the link suggestions. */
+  instalment_id?: string | null;
   payments: LedgerPayment[];
 }
 

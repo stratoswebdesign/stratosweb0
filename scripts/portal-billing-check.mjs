@@ -104,12 +104,12 @@ const INSTALMENT = '00000000-0000-4000-8000-000000000301';
 const LATER = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
 const wantsOne = (req) => (req.headers().accept ?? '').includes('vnd.pgrst.object');
 
-async function open(browser, { role = 'super_admin', issuers = [], invoices: seed = [], drafts = [], mood = 'ok', colorScheme = 'dark', viewport = { width: 1440, height: 900 } } = {}) {
+async function open(browser, { role = 'super_admin', issuers = [], invoices: seed = [], drafts = [], match = null, mood = 'ok', colorScheme = 'dark', viewport = { width: 1440, height: 900 } } = {}) {
   const context = await browser.newContext({ viewport, locale: 'hu-HU', colorScheme, acceptDownloads: true });
   const profile = { id: OWNER.id, email: OWNER.email, full_name: 'Lukács Artúr', avatar_url: null, role, organization_id: null, locale: 'hu' };
   const invoices = structuredClone(seed);
   // mood: what the mock Számlázz.hu does with a write — ok | lose (no answer) | refuse | duplicate (a payment it already has)
-  const state = { issuers, api: [], rest: [], inserted: [], patches: [], ledgerReads: 0, drafts: structuredClone(drafts), mood, twin: false, settle: 'issued' };
+  const state = { issuers, api: [], rest: [], inserted: [], patches: [], links: [], ledgerReads: 0, drafts: structuredClone(drafts), mood, twin: false, settle: 'issued' };
   const issuedAnswer = (d) => ({ ok: true, state: 'issued', number: d.number, invoice_id: d.invoice_id, kind: d.doc.kind, emailed: d.doc.buyer.send_email ? d.doc.buyer.email : null, link: d.doc.link ? 'linked' : null });
   const land = (d) => {
     Object.assign(d, { state: 'issued', number: d.doc.kind === 'proforma' ? 'D-STR-2026-2' : 'E-STR-2026-38', invoice_id: 'inv-new' });
@@ -211,6 +211,21 @@ async function open(browser, { role = 'super_admin', issuers = [], invoices: see
       if (q.get('organization_id')) return json(route, invoices.filter((i) => i.buyer_name === RAPID[0]).slice(-1));
       return json(route, state.issuers.length ? invoices : []);
     }
+    // The link suggestions (lib/billingMatch.ts): the projects with their clients, the instalments, the hand-recorded payments.
+    if (match && url.includes('/rest/v1/projects') && url.includes('program')) return json(route, match.projects);
+    if (match && url.includes('/rest/v1/project_instalments') && !url.includes('id=eq.')) return json(route, match.instalments);
+    if (match && url.includes('/rest/v1/project_payments')) {
+      assert(url.includes('origin=neq.szamlazz'), 'the mirrored payments were asked for as if recorded by hand');
+      return json(route, match.payments);
+    }
+    if (url.includes('/rest/v1/billing_invoices') && method === 'PATCH') {
+      const id = new URL(url).searchParams.get('id')?.replace('eq.', '');
+      const patch = JSON.parse(req.postData() || '{}');
+      if (state.mood === 'refuse') return json(route, { code: 'P0001', message: 'stratos:billing_link_currency', details: null, hint: null }, 400);
+      state.links.push({ id, ...patch });
+      Object.assign(invoices.find((i) => i.id === id) ?? {}, patch);
+      return route.fulfill({ status: 204, body: '' });
+    }
     if (url.includes('/rest/v1/billing_drafts')) {
       const q = new URL(url).searchParams;
       const id = q.get('id')?.replace('eq.', '');
@@ -246,6 +261,15 @@ async function open(browser, { role = 'super_admin', issuers = [], invoices: see
   return { context, page, state, logs };
 }
 
+// The whole page in one frame: the shell is sticky, so the viewport is made as tall as the page for the picture.
+const tallShot = async (page, name) => {
+  if (!SHOTS) return;
+  const size = page.viewportSize();
+  const height = await page.evaluate(() => Math.max(...[...document.querySelectorAll('main, main *')].map((e) => e.getBoundingClientRect().bottom + window.scrollY)));
+  await page.setViewportSize({ width: size.width, height: Math.ceil(height) + 40 });
+  await page.screenshot({ path: join(SHOTS, `BILLING-${name}.png`) });
+  await page.setViewportSize(size);
+};
 const results = [];
 async function check(name, fn) {
   try { await fn(); results.push({ name, ok: true }); console.log(`  ok   ${name}`); }
@@ -405,6 +429,90 @@ await check('Számlázás: a month and a client filter the list; the PDF comes t
   await context.close();
 });
 
+// Rapidkert is known by its tax number (one invoice is already on its project), HoneyGarden only by a name that resembles.
+const MATCH = {
+  projects: [
+    { id: 'p-1', name: 'Rapidkert webáruház', currency: 'HUF', program: 'standard', archived_at: null, organization: { id: 'org-1', name: 'Rapidkert Kereskedelmi Kft.' } },
+    { id: 'p-2', name: 'HoneyGarden weboldal', currency: 'HUF', program: 'standard', archived_at: null, organization: { id: 'org-2', name: 'HoneyGarden Kertépítő' } },
+    { id: 'p-3', name: 'O2 kampányoldal', currency: 'HUF', program: 'standard', archived_at: null, organization: { id: 'org-3', name: 'O2 Tanácsadó Kft.' } },
+  ],
+  instalments: [
+    { id: 'x-450', project_id: 'p-1', label: '1. részlet', amount: '450000.00', due_on: '2026-01-20' },
+    { id: 'x-900', project_id: 'p-1', label: '3. részlet', amount: '900000.00', due_on: '2026-06-10' },
+    { id: 'x-380', project_id: 'p-2', label: 'Előleg', amount: '380000.00', due_on: null },
+    { id: 'x-999', project_id: 'p-3', label: 'Egyben', amount: '999000.00', due_on: null },
+  ],
+  payments: [{ instalment_id: 'x-900', amount: '900000.00' }],
+};
+await check('Számlázás: link suggestions — proposed with the reason, never linked unasked; one yes for the sure ones; a hand-paid instalment gets the invoice on the project only', async () => {
+  const { page, context, state, logs } = await open(browser, { issuers: [{ ...connectedIssuer }], invoices: LEDGER, match: MATCH });
+  await page.goto(`${BASE}/billing`);
+  const panel = page.locator('[data-link-suggestions]');
+  await panel.waitFor();
+  const proposed = () => panel.locator('[data-suggestion]').evaluateAll((rows) => rows.map((r) => `${r.getAttribute('data-suggestion')}:${r.getAttribute('data-confidence')}`));
+  assert(JSON.stringify(await proposed()) === JSON.stringify(['E-STR-2026-5:sure', 'E-STR-2026-1:sure', 'E-STR-2026-3:check']), `proposed: ${await proposed()}`);
+  const five = flat(await panel.locator('[data-suggestion="E-STR-2026-5"]').innerText());
+  assert(five.includes('900000Ft') && five.includes('Rapidkertwebáruház') && five.includes('3.részlet') && five.includes('ugyanazazadószám'), `2026-5: ${five}`);
+  assert(five.includes('márvankézzelrögzítettbefizetés(900000Ft)') && five.includes('Csatolásaprojekthez'), `the hand-recorded payment is not said: ${five}`);
+  const three = flat(await panel.locator('[data-suggestion="E-STR-2026-3"]').innerText());
+  assert(three.includes('Ellenőrizd') && three.includes('hasonlítazügyfélnevére') && three.includes('Előleg'), `2026-3: ${three}`);
+  assert(flat(await panel.locator('[data-unmatched]').innerText()).startsWith('További5számlához'), await panel.locator('[data-unmatched]').innerText());
+  assert(state.links.length === 0, 'something was linked before a yes');
+  await tallShot(page, 'suggestions');
+
+  // "Not this" takes the pair away and sends nothing.
+  await panel.locator('[data-suggestion="E-STR-2026-3"]').getByRole('button', { name: /^Nem ez/ }).click();
+  assert(JSON.stringify(await proposed()) === JSON.stringify(['E-STR-2026-5:sure', 'E-STR-2026-1:sure']), `after "not this": ${await proposed()}`);
+  assert(state.links.length === 0, '"not this" wrote something');
+
+  // The sure ones: the dialog says what follows; closing it links nothing.
+  await panel.locator('[data-link-all]').click();
+  const dialog = page.getByRole('dialog');
+  const said = flat(await dialog.innerText());
+  assert(said.toLowerCase().includes('csatolsz2számlát?') && said.includes('1számlaarészletéhezkerül') && said.includes('1számlacsakaprojekthezkerül') && said.includes('E-mailnemmegyki'), `dialog: ${said}`);
+  if (SHOTS) await page.screenshot({ path: join(SHOTS, 'BILLING-suggestions-confirm.png') });
+  await dialog.getByRole('button', { name: 'Mégse' }).click();
+  assert(state.links.length === 0, 'cancel linked something');
+  await panel.locator('[data-link-all]').click();
+  await page.locator('[data-link-all-confirm]').click();
+  await panel.locator('[data-link-done]').waitFor();
+  assert(JSON.stringify(state.links) === JSON.stringify([
+    { id: 'inv-E-STR-2026-5', project_id: 'p-1', instalment_id: null },
+    { id: 'inv-E-STR-2026-1', project_id: 'p-1', instalment_id: 'x-450' },
+  ]), `linked: ${JSON.stringify(state.links)}`);
+  assert(flat(await panel.innerText()).includes('2számlacsatolva.'), 'no word on what was done');
+  assert((await proposed()).length === 0, 'a linked invoice is still proposed');
+  // The dismissed one stays away after a reload; nothing new is proposed.
+  await page.reload();
+  await dash(page).waitFor();
+  await page.locator('[data-invoice-row]').first().waitFor();
+  assert(await page.locator('[data-link-suggestions]').count() === 0, 'the dismissed pair came back');
+  assert(logs.length === 0, `script errors: ${logs.join(' | ')}`);
+  await context.close();
+});
+
+await check('Számlázás: link suggestions — one pair at a time; a refusal is shown and the pair stays', async () => {
+  const { page, context, state, logs } = await open(browser, { issuers: [{ ...connectedIssuer }], invoices: LEDGER, match: MATCH, viewport: { width: 390, height: 844 } });
+  await page.goto(`${BASE}/billing`);
+  const panel = page.locator('[data-link-suggestions]');
+  state.mood = 'refuse';
+  await panel.locator('[data-suggestion="E-STR-2026-1"] [data-link-one]').click();
+  await panel.getByRole('alert').waitFor();
+  assert(flat(await panel.getByRole('alert').innerText()).includes('eltérőpénznem') || flat(await panel.getByRole('alert').innerText()).includes('pénznem'), `refusal: ${await panel.getByRole('alert').innerText()}`);
+  assert(state.links.length === 0 && await panel.locator('[data-suggestion]').count() === 3, 'a refused pair went away');
+  state.mood = 'ok';
+  await panel.locator('[data-suggestion="E-STR-2026-1"] [data-link-one]').click();
+  await panel.locator('[data-suggestion="E-STR-2026-1"]').waitFor({ state: 'detached' });
+  assert(await panel.getByRole('alert').count() === 0, 'the old refusal is still shown');
+  assert(JSON.stringify(state.links) === JSON.stringify([{ id: 'inv-E-STR-2026-1', project_id: 'p-1', instalment_id: 'x-450' }]), `linked: ${JSON.stringify(state.links)}`);
+  assert(await panel.locator('[data-suggestion]').count() === 2, 'the others went with it');
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the page scrolls sideways at phone width');
+  await tallShot(page, 'suggestions-phone');
+  // The refusal is logged by its code, once, on purpose.
+  assert(logs.join('|') === '[billing link] P0001', `script errors: ${logs.join(' | ')}`);
+  await context.close();
+});
+
 await check('Számlázás: an account with no issuer has no menu item, an explanation on the page, and reads no invoice', async () => {
   const { page, context, state } = await open(browser, { role: 'admin', invoices: LEDGER });
   await page.goto(`${BASE}/`);
@@ -449,15 +557,6 @@ await check('Számlázás: at phone width the page does not scroll sideways', as
 /* ------------------------------------------------ phase 4: issuing */
 
 const step = (page, name) => page.locator(`[data-issue-step="${name}"]`);
-// The whole page in one frame: the shell is sticky, so the viewport is made as tall as the page for the picture.
-const tallShot = async (page, name) => {
-  if (!SHOTS) return;
-  const size = page.viewportSize();
-  const height = await page.evaluate(() => Math.max(...[...document.querySelectorAll('main, main *')].map((e) => e.getBoundingClientRect().bottom + window.scrollY)));
-  await page.setViewportSize({ width: size.width, height: Math.ceil(height) + 40 });
-  await page.screenshot({ path: join(SHOTS, `BILLING-${name}.png`) });
-  await page.setViewportSize(size);
-};
 const ops = (state) => state.api.map((a) => a.op).filter((o) => !['status', 'pdf'].includes(o));
 const fillInvoice = async (page, { price = '250000' } = {}) => {
   await page.getByLabel('Kitöltés korábbi számlából').selectOption({ label: 'O2 Tanácsadó Kft.' });

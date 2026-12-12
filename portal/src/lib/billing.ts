@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import type { MatchInstalment, MatchManualPayment, MatchProject } from '@/lib/billingMatch';
 import { supabase, isConfigured } from '@/lib/supabase';
 import { t } from '@/lib/i18n';
 import type { LedgerInvoice } from '@/lib/billingStats';
@@ -58,6 +59,7 @@ export function prefixOf(input: string): string | null {
 export async function createIssuer(v: { name: string; vat_status: 'aam' | 'vat'; prefixes: string[]; first_year: number }) {
   const { data, error } = await supabase.from('billing_issuers').insert(v).select('id').single();
   if (error) { console.error('[billing_issuers insert]', error.code); return { error: t('The issuer could not be saved.') }; }
+  window.dispatchEvent(new Event(ISSUER_MADE));
   return { id: (data as { id: string }).id };
 }
 
@@ -182,7 +184,7 @@ export async function downloadInvoicePdf(id: string, number: string, failText = 
 export interface LedgerIssuer { id: string; name: string; vat_status: 'aam' | 'vat'; connected_at: string | null; synced_at: string | null; last_error: string | null }
 
 const LEDGER_COLUMNS = 'id, issuer_id, number, kind, issued_on, fulfilled_on, due_on, currency, net, gross, paid, paid_on, cancelled, test, '
-  + 'buyer_name, buyer_tax_number, buyer_email, project_id, payment_method, billing_state, payments:billing_invoice_payments(paid_on, amount, method)';
+  + 'buyer_name, buyer_tax_number, buyer_email, project_id, instalment_id, payment_method, billing_state, payments:billing_invoice_payments(paid_on, amount, method)';
 const PAGE = 1000;
 
 /**
@@ -220,6 +222,7 @@ export function useBillingLedger(reloadToken = 0) {
   return { issuers, rows, state, reload: load };
 }
 
+const ISSUER_MADE = 'stratos:billing-issuer-made';
 let issuerAsked: Promise<boolean> | null = null;
 /** Whether this account invoices as anybody — decides if the Invoicing screen is in the menu. Asked once per page load. */
 export function useHasIssuer(enabled: boolean): boolean {
@@ -230,7 +233,56 @@ export function useHasIssuer(enabled: boolean): boolean {
       .then(({ count, error }) => !error && (count ?? 0) > 0, () => false);
     let live = true;
     void issuerAsked.then((v) => { if (live) setHas(v); });
-    return () => { live = false; };
+    // An issuer made on this page load (Settings) puts the item in the menu at once, without a reload.
+    const made = () => { issuerAsked = Promise.resolve(true); if (live) setHas(true); };
+    window.addEventListener(ISSUER_MADE, made);
+    return () => { live = false; window.removeEventListener(ISSUER_MADE, made); };
   }, [enabled]);
   return has;
+}
+
+/* ------------------------------------------------ link suggestions */
+
+const DISMISSED_KEY = 'stratos.billing.match.dismissed';
+const readDismissed = (): string[] => {
+  try { const v = JSON.parse(localStorage.getItem(DISMISSED_KEY) ?? '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string').slice(-500) : []; } catch { return []; }
+};
+
+/**
+ * What lib/billingMatch.ts needs besides the invoices: the projects with their
+ * clients, the instalments, and what was recorded on them by hand. Read with
+ * this account's own rights — an account that does not see the projects gets
+ * no suggestion. "Not this" is remembered in this browser only.
+ */
+export function useMatchData(enabled: boolean) {
+  const [data, setData] = useState<{ projects: MatchProject[]; instalments: MatchInstalment[]; manualPayments: MatchManualPayment[] } | null>(null);
+  const [dismissed, setDismissed] = useState<string[]>(readDismissed);
+  useEffect(() => {
+    if (!enabled || !isConfigured) return;
+    let live = true;
+    void (async () => {
+      const [p, i, m] = await Promise.all([
+        supabase.from('projects').select('id, name, currency, program, archived_at, organization:organizations(id, name)').limit(2000),
+        supabase.from('project_instalments').select('id, project_id, label, amount, due_on').limit(5000),
+        supabase.from('project_payments').select('instalment_id, amount').neq('origin', 'szamlazz').limit(5000),
+      ]);
+      if (!live || p.error || i.error || m.error) return;
+      type P = { id: string; name: string; currency: string; program: string | null; archived_at: string | null; organization: { id: string; name: string } | null };
+      setData({
+        projects: ((p.data ?? []) as unknown as P[]).map((r) => ({ id: r.id, name: r.name, currency: r.currency, program: r.program, archived_at: r.archived_at,
+          organization_id: r.organization?.id ?? null, organization_name: r.organization?.name ?? null })),
+        instalments: ((i.data ?? []) as { id: string; project_id: string; label: string; amount: number | string; due_on: string | null }[]).map((r) => ({ ...r, amount: Number(r.amount) })),
+        manualPayments: ((m.data ?? []) as { instalment_id: string; amount: number | string }[]).map((r) => ({ instalment_id: r.instalment_id, amount: Number(r.amount) })),
+      });
+    })();
+    return () => { live = false; };
+  }, [enabled]);
+  const dismiss = useCallback((invoiceId: string) => {
+    setDismissed((d) => {
+      const next = [...d.filter((x) => x !== invoiceId), invoiceId];
+      try { localStorage.setItem(DISMISSED_KEY, JSON.stringify(next.slice(-500))); } catch { /* private mode: remembered until reload */ }
+      return next;
+    });
+  }, []);
+  return { data, dismissed, dismiss };
 }
