@@ -31,10 +31,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     <button
       ref={ref}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-sm font-data uppercase tracking-[0.14em]',
+        // The site's button: the body face at its UI weight, sentence case, a
+        // soft corner. Primary is the ink fill of „Kérek ajánlatot”.
+        'inline-flex items-center justify-center gap-2 rounded-sm font-[520] tracking-[0.002em]',
         'transition-colors disabled:cursor-not-allowed disabled:opacity-45',
-        size === 'sm' ? 'px-2.5 py-1.5 text-[10px]' : 'px-4 py-2.5 text-[11px]',
-        variant === 'primary' && 'bg-signal text-black hover:bg-signal/85',
+        size === 'sm' ? 'px-3 py-1.5 text-[12px]' : 'px-4 py-2.5 text-[13.5px]',
+        variant === 'primary' && 'bg-paper text-ink hover:bg-paper/85',
         variant === 'ghost' && 'border border-hair text-paper hover:bg-flare',
         // No border at all: for controls that sit inside a bounded surface,
         // where a second rectangle around them is one rectangle too many.
@@ -109,7 +111,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
     <select
       ref={ref}
       className={cn(
-        'rounded-sm border border-hair bg-field px-2 py-1.5 font-data text-[11px] text-paper',
+        'rounded-sm border border-hair bg-field px-2.5 py-1.5 text-[12px] font-[520] text-paper',
         'transition-colors hover:bg-flare focus:border-signal/60 focus:outline-none',
         'focus-visible:outline-2 focus-visible:outline-signal',
         className,
@@ -135,7 +137,7 @@ export function Panel({
   className, children, as: Tag = 'section', ...rest
 }: { className?: string; children: ReactNode; as?: 'section' | 'div' } & { 'aria-label'?: string }) {
   return (
-    <Tag className={cn('rounded border border-hair bg-deck', className)} {...rest}>
+    <Tag className={cn('overflow-clip rounded border border-hair bg-deck shadow-panel', className)} {...rest}>
       {children}
     </Tag>
   );
@@ -156,7 +158,7 @@ export function SectionHeader({
   return (
     <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-hairline px-4 py-2.5">
       <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5">
-        <Heading className="t-section text-chrome">{title}</Heading>
+        <Heading className="t-head">{title}</Heading>
         {/* One line on a desk; on a phone a long note wraps instead of being cut. */}
         {note && <span className="t-note sm:truncate">{note}</span>}
       </div>
@@ -251,7 +253,7 @@ export type Tone = keyof typeof TONES;
 export function Badge({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) {
   return (
     <span className={cn(
-      'inline-flex items-center rounded-sm border px-1.5 py-0.5 font-data text-[9px] uppercase tracking-[0.14em]',
+      'inline-flex items-center whitespace-nowrap rounded-full border px-2 py-px text-[11px] font-[520] leading-[1.5]',
       TONES[tone],
     )}>
       {children}
@@ -271,7 +273,7 @@ export function Badge({ tone = 'neutral', children }: { tone?: Tone; children: R
 const PILL_MARK: Record<Tone, string> = {
   neutral: 'bg-chrome/40',
   good: 'bg-good',
-  warn: 'bg-signal',
+  warn: 'bg-warn',
   bad: 'bg-danger/70',
 };
 
@@ -280,7 +282,7 @@ export function StatusPill({ tone = 'neutral', children }: { tone?: Tone; childr
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
       <span className={cn('h-1 w-1 shrink-0 rounded-full', PILL_MARK[tone])} aria-hidden="true" />
       <span className={cn(
-        'font-data text-[10px] uppercase tracking-[0.12em]',
+        'text-[12px] font-[520]',
         tone === 'neutral' ? 'text-haze' : 'text-paper',
       )}>
         {children}
@@ -326,8 +328,8 @@ export function DataState({
       data-state={kind}
     >
       <p className={cn(
-        'font-data text-[10px] uppercase tracking-[0.18em]',
-        kind === 'unavailable' ? 'text-danger' : 'text-chrome',
+        'text-[13px] font-[520]',
+        kind === 'unavailable' ? 'text-danger' : 'text-paper',
       )}>
         {title}
       </p>
@@ -593,20 +595,20 @@ export function Dialog({
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto p-4">
-      <div className="fixed inset-0 bg-black/75" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0 bg-black/55" onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          'relative w-full rounded border border-hair bg-deck shadow-panel',
+          'relative w-full rounded border border-hair bg-deck shadow-lift',
           wide ? 'max-w-2xl' : 'max-w-md',
         )}
       >
         <header className="flex items-start justify-between gap-4 border-b border-hairline px-4 py-3">
           <div className="min-w-0">
-            <h2 id={titleId} className="t-section text-chrome">{title}</h2>
+            <h2 id={titleId} className="t-head">{title}</h2>
             {description && <p className="t-note mt-1 max-w-prose">{description}</p>}
           </div>
           <Button size="sm" variant="quiet" onClick={onClose} aria-label={t('Close')}>

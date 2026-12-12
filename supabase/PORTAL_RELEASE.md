@@ -1302,3 +1302,86 @@ feladat, munkaidő, új lead. Törölni nem tud; minden írás az activity logba
      Naptárban.
 
 Adatkezelés: a Gmail-piszkozat a jóváhagyó saját Gmailjébe kerül, Jarvis nem küld.
+
+## 40. Számlázz.hu, 1. fázis: a számlázási napló (`supabase/BILLING.md`)
+
+**Sorrend: `BILLING_TOKEN_KEY` a Netlifyba → migráció → deploy → Számlázz.hu → Portál.**
+A lépések pontosan: `supabase/BILLING.md` 2. szakasz.
+
+1. Netlify, Functions scope: `BILLING_TOKEN_KEY` = `openssl rand -base64 32`.
+2. SQL Editor: `supabase/migrations/20261211000100_billing.sql` (újrafuttatható).
+3. Deploy: két új végpont (`/api/szamlazz`, `/api/szamlazz-ipn`) és egy ütemezett függvény
+   (`szamlazz-sync`, 5 percenként).
+4. Számlázz.hu: új Számla Agent kulcs; Portál → Beállítások → Számlázz.hu → összekapcsolás;
+   az IPN-cím bemásolása a Számlázz.hu-ban.
+
+Adatkezelés: a számlákat csak a kibocsátó saját fiókja látja; a tulajdonos delegáltja sem.
+Visszavonás: `checks/billing-rollback.sql`.
+
+## 41. Számlázz.hu, 2. fázis: a számlák és a projektek (`supabase/BILLING.md` 3. pont)
+
+**Sorrend: a 40. pont migrációja → ez a migráció → deploy.** Az 1. fázissal együtt is mehet.
+
+1. SQL Editor: `supabase/migrations/20261212000100_billing_projects.sql` (újrafuttatható).
+   A `project_payments` kap egy `billing_invoice_id` oszlopot és egy új eredetet
+   (`szamlazz`); meglévő sor nem változik.
+2. Deploy: a `/api/szamlazz` `pdf` művelete az ügyfelet is kiszolgálja (csak a saját
+   projektjéhez csatolt számlára); a `szamlazz-sync` naponta felzárkóztatja az előre
+   dátumozott jóváírásokat.
+3. Portál: Projekt → Fizetési ütemterv → **Számla** a részletnél. Az ügyfélportálon a
+   projekt alatt megjelenik a **Számlák** rész.
+
+Adatkezelés: az ügyfél a saját, jelenleg hozzá rendelt projektjeinek számláit látja
+(szám, dátumok, összeg, állapot, PDF). A delegált és a csapat csak a befizetést látja az
+ütemtervben, a számlát nem. Visszavonás: `checks/billing-projects-rollback.sql`.
+
+## 42. Számlázz.hu, 3. fázis: a Számlázás oldal (`supabase/BILLING.md` 4. pont)
+
+**Csak deploy.** Adatbázis-változás nincs; a 40–41. pont migrációira épül.
+
+- Új menüpont és oldal: **Számlázás** (`/billing`) — csak annak a fióknak, amelyiknek saját
+  kibocsátója van. Havi számlázott és befolyt összeg, ügyfélrangsor, fizetési szokások,
+  kifizetetlen számlák, szűrhető számlalista PDF-fel.
+- Beállítások → Számlázz.hu: további számlaszám-sorozat (például díjbekérő) vehető fel.
+
+## 43. A Portál arculati frissítése (`design/portal-arculat`) — tulajdonos jóváhagyta 2026-12-11
+
+**Csak deploy, adatbázis-változás nincs. Még nincs élesítve.**
+
+A Portál és az ügyfélportál a nyilvános oldal arculatát viseli: papírszínű háttér (sötétben
+az oldal sötét sávja), lekerekített felületek, fekete elsődleges gomb, Aboreto a képernyők
+és szakaszok nevében, Archivo minden másban, a repülő a STRATOS felirat mellett, a
+bejelentkező oldalon a felhők.
+
+- Központi réteg: `portal/src/styles.css` (színek, betűlétra), `portal/tailwind.config.ts`
+  (lekerekítés, `data` és `warn` szín), `components/ui/index.tsx`, `components/charts.tsx`,
+  `components/shell/PortalShell.tsx`, `features/auth/pages.tsx`.
+- A sárga megmaradt jelzésnek: aktív menüpont, kiválasztott időpont az ügyfél foglalásánál,
+  a jóváhagyásra váró Jarvis-művelet, a sötét téma grafikonjai. Gomb már nem sárga.
+  Világos témában az állapotjelző pontok borostyánszínűek (a sárga papíron nem látszik), a
+  sávok és grafikonok feketék.
+- Mind az öt renderelt ellenőrző (`scripts/portal-*-check.mjs`) az oldal valódi betűivel mér
+  (kiszolgálják az `/assets` mappát), és átmegy: kontraszt mindkét témában, 390 px.
+- Élesítés után érdemes egyszer végigkattintani élő adatokkal: az ellenőrzők próbaadatokkal
+  futnak, nem minden képernyő minden állapota szerepel bennük (például Hírlevél, Analitika
+  élő adatokkal, Rendszer).
+
+## 44. Számlázz.hu, 4. fázis: kiállítás a Portálból (`supabase/BILLING.md` 5. pont)
+
+**Migráció, utána deploy:** `supabase/migrations/20261213000100_billing_issue.sql` (új tábla:
+`billing_drafts`; máshoz nem nyúl, újrafuttatható). Visszavonás:
+`supabase/checks/billing-issue-rollback.sql`. Új környezeti változó nincs.
+
+- **Új számla** (`/billing/new`) a Számlázás oldalról és a fizetési ütemterv részletei
+  mellől: űrlap → előnézet (a szerver saját számaival, kérésre a Számlázz.hu PDF-jével,
+  bizonylat nélkül) → kiállítás külön megerősítéssel. Számla és díjbekérő.
+- A számlák sorában **műveletek**: befizetés rögzítése, sztornó, díjbekérő törlése,
+  díjbekérőből számla, új számla ugyanezzel a vevővel.
+- Elveszett válasz után a Portál nem küld újra, hanem megkérdezi a Számlázz.hu-t.
+- Nincs benne: előleg-, vég- és helyesbítő számla, kiállított számla újraküldése e-mailben,
+  befizetés javítása. Jarvis és a csatlakozó az 5. fázis.
+- **Az első valódi számla előtt** olvasd el a BILLING.md 5. pontjának „Feltevések” részét:
+  az előtagot és az előnézetet az első használat igazolja.
+- Ellenőrzés: `npm run test:billing` (node), `npm run check:billing:ui` (24 renderelt
+  ellenőrzés), `node scripts/i18n-check.mjs` (0 hiányzó).
+

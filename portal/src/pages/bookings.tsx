@@ -160,7 +160,7 @@ function BookingRow({ b, onChanged }: { b: Booking; onChanged?: () => void }) {
       {live && (
         <div className="flex flex-wrap gap-2 sm:justify-end">
           {b.meet_url && (
-            <a className="inline-flex items-center gap-1.5 rounded-sm border border-hair px-2.5 py-1.5 font-data text-[10px] uppercase tracking-[0.14em] text-paper hover:bg-flare"
+            <a className="inline-flex items-center gap-1.5 rounded-sm border border-hair px-2.5 py-1.5 text-[12px] font-[520] text-paper hover:bg-flare"
                href={safeHttpsUrl(b.meet_url)} target="_blank" rel="noopener noreferrer"><Video size={11} aria-hidden="true" /> {t('Join')}</a>
           )}
           <Button size="sm" variant="danger" onClick={cancel} disabled={busy} data-booking-cancel>

@@ -47,7 +47,7 @@ import { intlLocale, t } from '@/lib/i18n';
 // CSS variables work only in `style`, not in SVG presentation attributes.
 const AXIS = 'rgb(var(--c-fg) / 0.09)';
 // The line is a stroke, so it takes the readable variant: yellow in dark, amber in light.
-const ACCENT = 'rgb(var(--c-signal-ink))';
+const ACCENT = 'rgb(var(--c-data))';
 
 /* =================================================================== line == */
 
@@ -227,7 +227,7 @@ export function Meter({ value, max, tone = 'chrome' }: { value: number; max: num
   return (
     <span className="mt-1 block h-px w-full bg-hairline" aria-hidden="true">
       <span
-        className={cn('block h-px', tone === 'signal' ? 'bg-signal' : 'bg-chrome/45')}
+        className={cn('block h-px', tone === 'signal' ? 'bg-data' : 'bg-chrome/45')}
         style={{ width: `${(share * 100).toFixed(2)}%` }}
       />
     </span>
@@ -274,6 +274,118 @@ export function BarList({
         </li>
       ))}
     </ul>
+  );
+}
+
+/* ================================================================ columns == */
+
+/** 1, 2 or 5 × a power of ten, at or above the value: an axis top a reader can divide by eye. */
+function niceTop(value: number): number {
+  if (value <= 0) return 1;
+  const p = 10 ** Math.floor(Math.log10(value));
+  const f = value / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+}
+
+const COLUMN_INK = { signal: 'rgb(var(--c-data))', chrome: 'rgb(var(--c-data-2))' } as const;
+
+/**
+ * Columns per period, one or two series on ONE scale — invoiced and collected
+ * per month, payments per day of the month.
+ *
+ * The two inks are the Portal's own: the signal for the measure the panel is
+ * about, the chrome for the one it is compared with. They are told apart by
+ * the legend, by the readout above the plot (hover, or Tab — every period is a
+ * button) and by position, the first series always on the left; the panel that
+ * uses this prints the same figures as a table underneath. A column is at most
+ * 24px wide whatever the panel's width, rounded at the data end only, with a
+ * 2px gap to its neighbour; a negative value has no column and reads from the
+ * table. Two gridlines, labelled, at half and at the whole of a round top.
+ */
+export function Columns({
+  label, ticks, titles, series, format, compact = format, selected = null, onSelect, height = 200, whole = false,
+}: {
+  label: string;
+  /** Under each period; '' leaves a period unlabelled (31 days do not fit 31 labels). */
+  ticks: string[];
+  /** The period spelled out, for the readout and for screen readers. */
+  titles: string[];
+  series: { id: string; label: string; values: number[]; tone: 'signal' | 'chrome' }[];
+  format: (value: number) => string;
+  /** For the two axis labels. */
+  compact?: (value: number) => string;
+  selected?: number | null;
+  onSelect?: (index: number) => void;
+  height?: number;
+  /** Counts: both axis labels stay whole numbers. */
+  whole?: boolean;
+}) {
+  const [hover, setHover] = useState<number | null>(null);
+  const peak = Math.max(0, ...series.flatMap((s) => s.values));
+  const top = whole && peak <= 10 ? Math.max(2, Math.ceil(peak / 2) * 2) : niceTop(peak);
+  const shown = hover ?? selected;
+  const readout = (i: number) => series.map((s) => `${s.label} ${format(s.values[i] ?? 0)}`).join(' · ');
+
+  return (
+    <div className="px-4 pb-3 pt-3" data-columns>
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        {series.length > 1 ? (
+          <ul className="flex flex-wrap gap-x-4 gap-y-1" aria-label={t('Legend')}>
+            {series.map((s) => (
+              <li key={s.id} className="t-meta flex items-center gap-1.5">
+                <span className="inline-block h-2 w-2 rounded-[2px]" style={{ background: COLUMN_INK[s.tone] }} aria-hidden="true" />
+                {s.label}
+              </li>
+            ))}
+          </ul>
+        ) : <p className="t-section">{label}</p>}
+        <p className="t-meta" aria-live="off" data-columns-readout>
+          {shown !== null && titles[shown] !== undefined
+            ? <><span className="text-paper">{titles[shown]}</span> · {readout(shown)}</>
+            : t('Point at a column for its figures.')}
+        </p>
+      </div>
+
+      <div className="relative" style={{ height }} role="group" aria-label={label} onMouseLeave={() => setHover(null)}>
+        {[1, 0.5].map((f) => (
+          <div key={f} className="pointer-events-none absolute inset-x-0 border-t border-hairline" style={{ top: `${(1 - f) * 100}%` }} aria-hidden="true">
+            <span className="t-note absolute left-0 top-0.5">{compact(top * f)}</span>
+          </div>
+        ))}
+        <div className="absolute inset-0 flex items-stretch border-b border-hairline">
+          {titles.map((title, i) => {
+            const body = (
+              <span className="flex h-full w-full items-end justify-center gap-[2px]">
+                {series.map((s) => {
+                  const v = Math.max(0, s.values[i] ?? 0);
+                  return (
+                    <span key={s.id} className="block max-w-[24px] flex-1 rounded-t-[4px]"
+                          style={{ height: `${(v / top) * 100}%`, minHeight: v > 0 ? 2 : 0, background: COLUMN_INK[s.tone] }} />
+                  );
+                })}
+              </span>
+            );
+            const shell = cn('min-w-0 flex-1 px-px transition-colors sm:px-0.5', (hover === i || selected === i) && 'bg-flare');
+            return onSelect ? (
+              <button key={title} type="button" className={cn(shell, 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal')}
+                      aria-pressed={selected === i} aria-label={`${title}: ${readout(i)}`}
+                      onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)} onClick={() => onSelect(i)}>
+                {body}
+              </button>
+            ) : (
+              <div key={title} className={shell} role="img" aria-label={`${title}: ${readout(i)}`} onMouseEnter={() => setHover(i)}>{body}</div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mt-1 flex" aria-hidden="true">
+        {/* Sparse labels (every fifth day) may run past their own slot; a full row is cut instead. */}
+        {ticks.map((tick, i) => (
+          <span key={i} className={cn('t-note min-w-0 flex-1 text-center', ticks.includes('') ? 'overflow-visible whitespace-nowrap' : 'truncate')}>{tick}</span>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -335,7 +447,7 @@ export function Funnel({
             </div>
             <div className="mt-1.5 h-px w-full bg-hairline" aria-hidden="true">
               <div
-                className={cn('h-px', last ? 'bg-signal' : 'bg-chrome/45')}
+                className={cn('h-px', last ? 'bg-data' : 'bg-chrome/45')}
                 // A visible sliver for a non-zero stage that would otherwise
                 // round to nothing: "two leads out of nine hundred sessions" is
                 // a real number and a bar of zero width says it did not happen.
@@ -369,7 +481,7 @@ export function Segmented<T extends string>({
   label: string;
 }) {
   return (
-    <div role="group" aria-label={label} className="flex rounded-sm border border-hair">
+    <div role="group" aria-label={label} className="flex gap-0.5 rounded-sm border border-hair p-0.5">
       {options.map(({ id, label: text }) => (
         <button
           key={id}
@@ -377,7 +489,7 @@ export function Segmented<T extends string>({
           aria-pressed={value === id}
           onClick={() => onChange(id)}
           className={cn(
-            'px-2.5 py-1 font-data text-[10px] uppercase tracking-[0.14em] transition-colors',
+            'rounded-[7px] px-2.5 py-1 text-[12px] font-[520] transition-colors',
             'focus-visible:outline-2 focus-visible:outline-signal',
             value === id ? 'bg-flare text-paper' : 'text-haze hover:text-paper',
           )}

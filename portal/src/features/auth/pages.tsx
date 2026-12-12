@@ -15,16 +15,18 @@ const tr = (message?: string) => (message ? t(message) : undefined);
 /* --------------------------------------------------------------- chrome */
 export function AuthShell({ title, lede, children }: { title: string; lede: string; children: ReactNode }) {
   return (
-    <main className="grid min-h-dvh place-items-center px-4 py-10">
-      <div className="w-full max-w-sm">
-        <div className="mb-6 text-center">
-          {/* The mark is Aboreto here for the same reason it is in the sidebar:
-              one face draws the brand and nothing else in the product does. */}
-          <p className="font-mark text-[15px] tracking-[0.26em] text-paper">STRATOS</p>
-          <p className="t-section mt-1.5">{t('Portal')}</p>
+    <main className="relative grid min-h-dvh place-items-center px-4 py-10">
+      {/* The site's cloud deck, drifting as it does behind the public menu.
+          An inline URL on purpose: the file is the site's, outside this bundle. */}
+      <div className="auth-sky" aria-hidden="true"><i style={{ backgroundImage: "url('/assets/img/home-clouds.webp')" }} /></div>
+      <div className="relative w-full max-w-sm">
+        <div className="mb-6 flex flex-col items-center text-center">
+          <img src="/assets/img/plane-cursor.png" alt="" width={32} height={32} className="brand-plane mb-3 h-8 w-8" />
+          <p className="font-mark text-[17px] tracking-[0.26em] text-paper">STRATOS</p>
+          <p className="t-note mt-1.5">{t('Portal')}</p>
         </div>
-        <Panel className="p-6">
-          <h1 className="font-data text-[12px] uppercase tracking-[0.18em] text-chrome">{title}</h1>
+        <Panel className="p-6 shadow-lift sm:p-7">
+          <h1 className="t-page">{title}</h1>
           <p className="mb-5 mt-1.5 text-sm text-haze">{lede}</p>
           {children}
         </Panel>
@@ -40,7 +42,7 @@ export function AuthShell({ title, lede, children }: { title: string; lede: stri
             {t('Back to the website')}
           </a>
         </p>
-        <div className="mt-4 flex flex-wrap justify-center gap-2"><ThemeSwitch /><LanguageSwitch /></div>
+        <div className="mt-4 flex flex-wrap justify-center gap-2"><ThemeSwitch className="bg-deck" /><LanguageSwitch className="bg-deck" /></div>
       </div>
     </main>
   );

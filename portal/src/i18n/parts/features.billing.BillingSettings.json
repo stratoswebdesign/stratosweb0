@@ -1,0 +1,184 @@
+{
+ "Számlázz.hu": {
+  "hu": "Számlázz.hu",
+  "en": "Számlázz.hu",
+  "de": "Számlázz.hu"
+ },
+ "Only you see this": {
+  "hu": "Csak te látod",
+  "de": "Nur du siehst das"
+ },
+ "Your invoices and payments from Számlázz.hu, read into the Portal for you alone. Nobody else sees them — not the other admins, not the clients. Only the fact that a project's instalment is paid is shared, as it is today.": {
+  "hu": "A Számlázz.hu-s számláid és befizetéseid, csak neked behúzva a Portálba. Senki más nem látja őket — sem a többi admin, sem az ügyfelek. Csak az látszik másnak is, hogy egy projekt részlete ki van-e fizetve, ahogy eddig is.",
+  "en": "Your invoices and payments from Számlázz.hu, read into the Portal for you alone. Nobody else sees them — not the other admins, not the clients. Only the fact that a project's instalment is paid is shared, as it is today.",
+  "de": "Deine Rechnungen und Zahlungen aus Számlázz.hu, nur für dich ins Portal übernommen. Niemand sonst sieht sie — weder die anderen Admins noch die Kunden. Geteilt wird nur, ob eine Projektrate bezahlt ist, wie bisher."
+ },
+ "This feature is not installed on the database yet (20261211000100).": {
+  "hu": "Ez a funkció még nincs telepítve az adatbázisra (20261211000100).",
+  "de": "Diese Funktion ist in der Datenbank noch nicht installiert (20261211000100)."
+ },
+ "The invoicing connection could not be read.": {
+  "hu": "A számlázási kapcsolatot nem sikerült beolvasni.",
+  "de": "Die Rechnungsverbindung konnte nicht gelesen werden."
+ },
+ "The issuer could not be saved.": {
+  "hu": "A számlakibocsátót nem sikerült menteni.",
+  "de": "Der Rechnungssteller konnte nicht gespeichert werden."
+ },
+ "The issuer is saved; connect the key again below.": {
+  "hu": "A kibocsátó elmentve; lent add meg újra a kulcsot.",
+  "de": "Der Rechnungssteller ist gespeichert; gib den Schlüssel unten erneut ein."
+ },
+ "Connected. The first invoice ({number}) is read; the rest follows in the background, every five minutes.": {
+  "hu": "Összekapcsolva. Az első számla ({number}) beolvasva; a többi a háttérben jön, ötpercenként.",
+  "de": "Verbunden. Die erste Rechnung ({number}) ist gelesen; der Rest folgt im Hintergrund, alle fünf Minuten."
+ },
+ "Connected. The import runs in the background, every five minutes.": {
+  "hu": "Összekapcsolva. A beolvasás a háttérben fut, ötpercenként.",
+  "de": "Verbunden. Der Import läuft im Hintergrund, alle fünf Minuten."
+ },
+ "Issuer name": {
+  "hu": "Kibocsátó neve",
+  "de": "Name des Rechnungsstellers"
+ },
+ "As on your invoices, e.g. your sole proprietorship.": {
+  "hu": "Ahogy a számláidon szerepel, pl. az egyéni vállalkozásod.",
+  "de": "Wie auf deinen Rechnungen, z. B. dein Einzelunternehmen."
+ },
+ "VAT status": {
+  "hu": "ÁFA-státusz",
+  "de": "USt-Status"
+ },
+ "Exempt (alanyi adómentes)": {
+  "hu": "Alanyi adómentes",
+  "en": "Exempt (alanyi adómentes)",
+  "de": "Steuerbefreit (alanyi adómentes)"
+ },
+ "VAT registered": {
+  "hu": "ÁFA-körös",
+  "de": "Umsatzsteuerpflichtig"
+ },
+ "One of your invoice numbers": {
+  "hu": "Az egyik számlaszámod",
+  "de": "Eine deiner Rechnungsnummern"
+ },
+ "Type an invoice number like E-ABC-2026-12, or just its prefix (E-ABC).": {
+  "hu": "Írj be egy számlaszámot (pl. E-ABC-2026-12), vagy csak az előtagját (E-ABC).",
+  "de": "Gib eine Rechnungsnummer wie E-ABC-2026-12 ein oder nur ihr Präfix (E-ABC)."
+ },
+ "The import reads {prefix}-YEAR-1, -2, … in order.": {
+  "hu": "A beolvasás sorban kéri le: {prefix}-ÉV-1, -2, …",
+  "de": "Der Import liest {prefix}-JAHR-1, -2, … der Reihe nach."
+ },
+ "The import reads your invoices by number, in order, because Számlázz.hu cannot list them.": {
+  "hu": "A beolvasás számlaszám szerint, sorban kéri le a számláidat, mert a Számlázz.hu listázni nem tud.",
+  "en": "The import reads your invoices by number, in order, because Számlázz.hu cannot list them.",
+  "de": "Der Import liest deine Rechnungen nach Nummer, der Reihe nach, weil Számlázz.hu sie nicht auflisten kann."
+ },
+ "Read invoices from the year": {
+  "hu": "Számlák beolvasása ettől az évtől",
+  "de": "Rechnungen lesen ab dem Jahr"
+ },
+ "Számla Agent key": {
+  "hu": "Számla Agent kulcs",
+  "en": "Számla Agent key",
+  "de": "Számla-Agent-Schlüssel"
+ },
+ "Számlázz.hu → Beállítások → Számla Agent kulcsok → new key. It is stored encrypted and never shown again.": {
+  "hu": "Számlázz.hu → Beállítások → Számla Agent kulcsok → új kulcs. Titkosítva tároljuk, és többé nem jelenik meg.",
+  "en": "Számlázz.hu → Beállítások → Számla Agent kulcsok → new key. It is stored encrypted and never shown again.",
+  "de": "Számlázz.hu → Beállítások → Számla Agent kulcsok → neuer Schlüssel. Er wird verschlüsselt gespeichert und nie wieder angezeigt."
+ },
+ "Connect Számlázz.hu": {
+  "hu": "Számlázz.hu összekapcsolása",
+  "en": "Connect Számlázz.hu",
+  "de": "Számlázz.hu verbinden"
+ },
+ "Error": {
+  "hu": "Hiba",
+  "de": "Fehler"
+ },
+ "Key …{hint} · {n} invoices read · last read: {when}": {
+  "hu": "Kulcs …{hint} · {n} számla beolvasva · utolsó beolvasás: {when}",
+  "de": "Schlüssel …{hint} · {n} Rechnungen gelesen · zuletzt gelesen: {when}"
+ },
+ "The first import is running: a few dozen invoices every five minutes.": {
+  "hu": "Fut az első beolvasás: ötpercenként néhány tucat számla.",
+  "de": "Der erste Import läuft: alle fünf Minuten einige Dutzend Rechnungen."
+ },
+ "Számlázz.hu answered with an error: {why}": {
+  "hu": "A Számlázz.hu hibát jelzett: {why}",
+  "en": "Számlázz.hu answered with an error: {why}",
+  "de": "Számlázz.hu hat mit einem Fehler geantwortet: {why}"
+ },
+ "Payment notice URL (IPN)": {
+  "hu": "Fizetési értesítés címe (IPN)",
+  "de": "Adresse für Zahlungsbenachrichtigungen (IPN)"
+ },
+ "Paste it in Számlázz.hu → Fiók beállítások → Számlázás alapadatok → IPN URL, so a payment shows up here within minutes.": {
+  "hu": "Másold be a Számlázz.hu-ban: Fiók beállítások → Számlázás alapadatok → IPN URL. Így egy befizetés perceken belül itt is látszik.",
+  "en": "Paste it in Számlázz.hu → Fiók beállítások → Számlázás alapadatok → IPN URL, so a payment shows up here within minutes.",
+  "de": "Füge sie in Számlázz.hu ein: Fiók beállítások → Számlázás alapadatok → IPN URL. Dann erscheint eine Zahlung hier innerhalb von Minuten."
+ },
+ "Copy": {
+  "hu": "Másolás",
+  "de": "Kopieren"
+ },
+ "Up to date: {n} new, {m} read again.": {
+  "hu": "Naprakész: {n} új, {m} újraolvasva.",
+  "de": "Aktuell: {n} neu, {m} erneut gelesen."
+ },
+ "{n} invoices read; the rest follows in the background.": {
+  "hu": "{n} számla beolvasva; a többi a háttérben jön.",
+  "de": "{n} Rechnungen gelesen; der Rest folgt im Hintergrund."
+ },
+ "Sync now": {
+  "hu": "Szinkron most",
+  "de": "Jetzt synchronisieren"
+ },
+ "Disconnected. The invoices read so far stay; nothing new is read.": {
+  "hu": "Kapcsolat bontva. Az eddig beolvasott számlák megmaradnak; újat nem olvasunk be.",
+  "de": "Getrennt. Die bisher gelesenen Rechnungen bleiben; Neues wird nicht gelesen."
+ },
+ "That does not look like an invoice number. Paste one from the series, like D-ABC-2026-3.": {
+  "hu": "Ez nem tűnik számlaszámnak. Másolj be egyet a sorozatból, például: D-ABC-2026-3.",
+  "de": "Das sieht nicht wie eine Rechnungsnummer aus. Füge eine aus der Serie ein, etwa D-ABC-2026-3."
+ },
+ "The series {prefix} is already read.": {
+  "hu": "A(z) {prefix} sorozatot már olvassuk.",
+  "de": "Die Serie {prefix} wird bereits gelesen."
+ },
+ "Series {prefix} added. It is read from {year} on, in the background.": {
+  "hu": "A(z) {prefix} sorozat felvéve. {year}-től olvassuk be, a háttérben.",
+  "de": "Serie {prefix} hinzugefügt. Sie wird ab {year} im Hintergrund gelesen."
+ },
+ "Stop reading the series {prefix}? The invoices read so far stay.": {
+  "hu": "Leállítod a(z) {prefix} sorozat olvasását? Az eddig beolvasott számlák megmaradnak.",
+  "de": "Lesen der Serie {prefix} beenden? Die bisher gelesenen Rechnungen bleiben."
+ },
+ "The series {prefix} is no longer read.": {
+  "hu": "A(z) {prefix} sorozatot már nem olvassuk.",
+  "de": "Die Serie {prefix} wird nicht mehr gelesen."
+ },
+ "Number series read": {
+  "hu": "Beolvasott számlaszám-sorozatok",
+  "de": "Gelesene Nummernserien"
+ },
+ "Stop reading the series {prefix}": {
+  "hu": "A(z) {prefix} sorozat olvasásának leállítása",
+  "de": "Lesen der Serie {prefix} beenden"
+ },
+ "Another series": {
+  "hu": "További sorozat",
+  "de": "Weitere Serie"
+ },
+ "For pro formas (díjbekérő) or a second invoice book: paste any number from it.": {
+  "hu": "Díjbekérőkhöz vagy második számlatömbhöz: másolj be belőle bármelyik számot.",
+  "de": "Für Proformas (díjbekérő) oder ein zweites Rechnungsbuch: füge eine beliebige Nummer daraus ein.",
+  "en": "For pro formas (díjbekérő) or a second invoice book: paste any number from it."
+ },
+ "Add series": {
+  "hu": "Sorozat felvétele",
+  "de": "Serie hinzufügen"
+ }
+}

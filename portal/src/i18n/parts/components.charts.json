@@ -18,5 +18,13 @@
  "no comparison": {
   "hu": "nincs összevetés",
   "de": "kein Vergleich"
+ },
+ "Legend": {
+  "hu": "Jelmagyarázat",
+  "de": "Legende"
+ },
+ "Point at a column for its figures.": {
+  "hu": "Vidd az egeret egy oszlop fölé a számokért.",
+  "de": "Zeige auf eine Säule für ihre Werte."
  }
 }

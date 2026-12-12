@@ -34,9 +34,16 @@ execFileSync('npx', ['vite', 'build', '--outDir', BUNDLE, '--emptyOutDir', '--lo
   cwd: join(ROOT, 'portal'), stdio: 'inherit',
   env: { ...process.env, VITE_SUPABASE_URL: MOCK_URL, VITE_SUPABASE_ANON_KEY: 'mock-anon-key-not-shaped-like-one' },
 });
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp' };
 const server = createServer((req, res) => {
-  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/portal/, '');
+  const raw = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  // The site's own fonts and artwork, as production serves them beside the
+  // Portal — without them every check here would measure a fallback face.
+  if (raw.startsWith('/assets/') && !raw.includes('..') && existsSync(join(ROOT, raw))) {
+    res.writeHead(200, { 'content-type': TYPES[extname(raw)] || 'application/octet-stream' });
+    return res.end(readFileSync(join(ROOT, raw)));
+  }
+  const p = raw.replace(/^\/portal/, '');
   const file = join(BUNDLE, p === '/' || p === '' ? 'index.html' : p);
   const target = existsSync(file) && extname(file) ? file : join(BUNDLE, 'index.html');
   res.writeHead(200, { 'content-type': TYPES[extname(target)] || 'application/octet-stream' });
@@ -89,6 +96,14 @@ function freshState(over = {}) {
     approvals: [], asks: [], messages: [], surveys: [], calls: [],
     // Booking (20261018000100): /api/booking and client_portal_bookings.
     bookings: [], bookingCalls: [], bookingOff: false, takenStart: null,
+    // Számlázz.hu (20261212000100): client_portal_invoices and /api/szamlazz op 'pdf'.
+    invoices: [
+      { invoice_id: 'inv-1', project_id: P1, number: 'E-STR-2026-12', issued_on: '2026-11-03', due_on: '2026-11-11', currency: 'HUF',
+        gross: 300000, paid: 300000, paid_on: '2026-11-09', state: 'paid' },
+      { invoice_id: 'inv-2', project_id: P1, number: 'E-STR-2026-19', issued_on: '2026-12-01', due_on: '2026-12-09', currency: 'HUF',
+        gross: 300000, paid: 0, paid_on: null, state: 'overdue' },
+    ],
+    pdfCalls: [], pdfFail: false,
     ...over,
   };
 }
@@ -158,6 +173,12 @@ async function open(browser, { role = 'client', state = freshState(), viewport =
         return json(route, { ok: true, booking: { id: mine.booking_id, start: b.start } });
       }
       return json(route, { ok: false, code: 'ACTION' }, 400);
+    }
+    if (url.includes('/api/szamlazz')) {
+      const b = JSON.parse(req.postData() || '{}');
+      state.pdfCalls.push({ ...b, auth: req.headers().authorization ?? null });
+      if (b.op !== 'pdf' || state.pdfFail || !state.invoices.some((i) => i.invoice_id === b.invoice_id)) return json(route, { ok: false, code: 'NOT_FOUND' }, 404);
+      return route.fulfill({ status: 200, contentType: 'application/pdf', body: readFileSync(join(ROOT, 'scripts', 'fixtures', 'viewer-test.pdf')) });
     }
     if (url.includes('/api/portal-')) return json(route, { ok: false }, 503);
     if (url.startsWith(`http://127.0.0.1:${PORT}/`)) return route.continue();
@@ -230,6 +251,7 @@ async function open(browser, { role = 'client', state = freshState(), viewport =
     if (url.includes('/rest/v1/rpc/client_portal_approvals')) return json(route, role === 'client' ? state.approvals : []);
     if (url.includes('/rest/v1/rpc/client_portal_requests')) return json(route, role === 'client' ? state.asks : []);
     if (url.includes('/rest/v1/rpc/client_portal_messages')) return json(route, role === 'client' ? state.messages : []);
+    if (url.includes('/rest/v1/rpc/client_portal_invoices')) return json(route, role === 'client' ? state.invoices.filter((i) => state.projects.some((p) => p.project_id === i.project_id)) : []);
     if (url.includes('/rest/v1/rpc/client_portal_surveys')) return json(route, role === 'client' ? state.surveys : []);
     for (const fn of ['client_decide_demo', 'client_complete_request', 'client_send_message', 'client_answer_survey', 'client_survey_google']) {
       if (!url.includes(`/rest/v1/rpc/${fn}`)) continue;
@@ -546,6 +568,39 @@ await check('Projektjeim: a published demo is a clear card whose button opens a 
   await context.close();
 });
 
+await check('Számlák: the project\'s invoices with state and dates; the PDF is fetched with the client\'s own token', async () => {
+  const state = freshState();
+  const { page, context } = await open(browser, { state });
+  await page.goto(`${BASE}/`);
+  const list = page.locator('[data-client-invoices]');
+  await list.waitFor();
+  const paid = list.locator('[data-client-invoice="E-STR-2026-12"]');
+  await paid.getByText('Fizetve', { exact: true }).waitFor();
+  assert(/fizetve: 2026\. nov\. 9\./.test(await paid.innerText()), `paid date missing: ${await paid.innerText()}`);
+  const late = list.locator('[data-client-invoice="E-STR-2026-19"]');
+  await late.getByText('Lejárt', { exact: true }).waitFor();
+  assert(/fizetési határidő: 2026\. dec\. 9\./.test(await late.innerText()), `due date missing: ${await late.innerText()}`);
+  const download = page.waitForEvent('download');
+  await paid.getByRole('button', { name: 'E-STR-2026-12 letöltése PDF-ben' }).click();
+  assert((await download).suggestedFilename() === 'E-STR-2026-12.pdf', 'wrong file name');
+  assert(state.pdfCalls.length === 1 && state.pdfCalls[0].op === 'pdf' && state.pdfCalls[0].invoice_id === 'inv-1', JSON.stringify(state.pdfCalls));
+  assert(/^Bearer /.test(state.pdfCalls[0].auth ?? ''), 'the PDF request carried no session token');
+  await shot(page, 'projects-invoices');
+  state.pdfFail = true;
+  await late.getByRole('button', { name: 'E-STR-2026-19 letöltése PDF-ben' }).click();
+  await list.getByRole('alert').getByText('A PDF most nem tölthető le. Próbáld újra pár perc múlva.').waitFor();
+  await context.close();
+});
+
+await check('Számlák: access withdrawn or none linked — no invoice section at all', async () => {
+  const { page, context } = await open(browser, { state: freshState({ invoices: [] }) });
+  await page.goto(`${BASE}/`);
+  await page.getByText('Rapidkert weboldal').first().waitFor();
+  await page.waitForLoadState('networkidle');
+  assert(await page.locator('[data-client-invoices]').count() === 0, 'an empty invoice section is shown');
+  await context.close();
+});
+
 await check('meetings: the next one is highlighted with a Google Calendar button; a cancelled one has none; the sync caveat is said', async () => {
   const { page, context } = await open(browser);
   await page.goto(`${BASE}/`);
@@ -821,11 +876,11 @@ await check('Megjelenés: Rendszer follows the device, live; Világos/Sötét ar
   await sw.waitFor();
   assert(await sw.getByRole('radio', { name: 'Rendszer' }).getAttribute('aria-checked') === 'true', 'default is not Rendszer');
   let t = await themeOf(page);
-  assert(t.theme === 'light' && t.bg === 'rgb(244, 246, 249)' && t.stored === null, `system light: ${JSON.stringify(t)}`);
+  assert(t.theme === 'light' && t.bg === 'rgb(243, 242, 238)' && t.stored === null, `system light: ${JSON.stringify(t)}`);
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
   t = await themeOf(page);
-  assert(t.bg === 'rgb(11, 15, 22)', `system dark bg ${t.bg}`);
+  assert(t.bg === 'rgb(27, 27, 26)', `system dark bg ${t.bg}`);
   // Keyboard: the arrow keys move the choice.
   await sw.getByRole('radio', { name: 'Rendszer' }).focus();
   await page.keyboard.press('ArrowRight');

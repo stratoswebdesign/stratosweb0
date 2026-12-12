@@ -2,13 +2,14 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNod
 import { NavLink, Outlet, useLocation, useMatch } from 'react-router-dom';
 import {
   Activity, Building2, CalendarCheck, CalendarClock, ChartLine, Clock, FileStack, FolderKanban, HeartHandshake, Image, Inbox, LayoutDashboard, LifeBuoy, LogOut,
-  ArrowDownUp, Mail, Menu, NotebookPen, RefreshCw, ScrollText, Settings, Sparkles, Target, Trash2, Users, Wallet, X,
+  ArrowDownUp, Mail, Menu, NotebookPen, ReceiptText, RefreshCw, ScrollText, Settings, Sparkles, Target, Trash2, Users, Wallet, X,
 } from 'lucide-react';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { ThemeSwitch } from '@/components/ThemeSwitch';
 import { LanguageSwitch } from '@/features/i18n/LanguageGate';
 import { can, canAccess, ROLE_LABELS, type Capability } from '@/lib/permissions';
 import { useScope } from '@/lib/scope';
+import { useHasIssuer } from '@/lib/billing';
 import { supabase } from '@/lib/supabase';
 import { useHealth } from '@/lib/health';
 import { ENVIRONMENTS, RANGES } from '@/lib/analytics';
@@ -48,7 +49,7 @@ import { t } from '@/lib/i18n';
  * than as furniture belonging to whichever screen happened to draw them.
  */
 
-interface NavItem { to: string; label: string; icon: typeof LayoutDashboard; cap: Capability }
+interface NavItem { to: string; label: string; icon: typeof LayoutDashboard; cap: Capability; /** Shown only to an account that invoices as somebody (billing_issuers). */ issuerOnly?: boolean }
 
 /**
  * The products. Order is the reading order of the whole product, and it follows
@@ -90,6 +91,9 @@ const PRIMARY: NavItem[] = [
   { to: '/projects',  label: 'Projects',  icon: FolderKanban,    cap: 'view_projects' },
   // What came in and what is coming: built from the payments, owner-only.
   { to: '/revenue',   label: 'Revenue',   icon: Wallet,          cap: 'view_projects' },
+  // The invoices themselves, from Számlázz.hu: only for the account they are
+  // issued from — not the owner's delegates (supabase/BILLING.md).
+  { to: '/billing',   label: 'Invoicing', icon: ReceiptText,     cap: 'manage_settings', issuerOnly: true },
   // The free programme: its own pipeline and its own projects. Owner-only,
   // like Projects (see OWNER_CAPABILITIES).
   { to: '/impact',    label: 'Impact',    icon: HeartHandshake,  cap: 'view_impact' },
@@ -128,6 +132,7 @@ const TITLES: { path: string; title: string }[] = [
   { path: '/system', title: 'System' },
   { path: '/projects', title: 'Projects' },
   { path: '/revenue', title: 'Revenue' },
+  { path: '/billing', title: 'Invoicing' },
   { path: '/data', title: 'Import & export' },
   { path: '/impact', title: 'Impact' },
   { path: '/documents', title: 'Documents' },
@@ -205,7 +210,8 @@ export function PortalShell() {
     return () => window.removeEventListener('keydown', onKey);
   }, [jarvis, toggleJarvis]);
 
-  const primary = PRIMARY.filter((n) => canAccess(profile, n.cap));
+  const invoices = useHasIssuer(canAccess(profile, 'manage_settings'));
+  const primary = PRIMARY.filter((n) => canAccess(profile, n.cap) && (!n.issuerOnly || invoices));
   const secondary = SECONDARY.filter((n) => canAccess(profile, n.cap));
 
   const title = leadDetail ? t('Lead')
@@ -269,7 +275,10 @@ export function PortalShell() {
         {/* The mark only. The section name is the command bar's `h1`, which
             sits directly beneath this on a phone, and printing it twice in
             forty pixels of vertical space is two lines saying one thing. */}
-        <span className="font-mark text-[13px] tracking-[0.24em] text-paper">STRATOS</span>
+        <span className="flex items-center gap-2">
+          <img src="/assets/img/plane-cursor.png" alt="" width={20} height={20} className="brand-plane h-5 w-5 shrink-0" />
+          <span className="font-mark text-[13px] tracking-[0.24em] text-paper">STRATOS</span>
+        </span>
         <div className="flex items-center gap-2">
           {jarvis && <JarvisButton open={jarvisOpen} pending={jarvisPending} onClick={() => toggleJarvis()} />}
           <Button size="sm" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="portal-drawer">
@@ -341,11 +350,11 @@ function JarvisButton({ open, onClick, pending = 0, wide = false }: { open: bool
       <span>Jarvis</span>
       {/* Writes waiting for approval — the one number on this button. */}
       {pending > 0 && (
-        <span className="num rounded-sm bg-signal px-1 text-[10px] leading-4 tracking-normal text-black" data-jarvis-pending>
+        <span className="num rounded-full bg-signal px-1.5 text-[10px] leading-4 tracking-normal text-black" data-jarvis-pending>
           {pending}<span className="sr-only"> {t('waiting for approval')}</span>
         </span>
       )}
-      {wide && <kbd className="hidden font-data text-[9px] tracking-normal text-haze xl:inline">{keys}</kbd>}
+      {wide && <kbd className="hidden font-data text-[10px] tracking-normal text-haze xl:inline">{keys}</kbd>}
     </Button>
   );
 }
@@ -362,9 +371,13 @@ function JarvisButton({ open, onClick, pending = 0, wide = false }: { open: bool
  */
 function Lockup() {
   return (
-    <div className="border-b border-hairline px-4 py-3.5">
-      <p className="font-mark text-[15px] leading-none tracking-[0.26em] text-paper">STRATOS</p>
-      <p className="t-section mt-1.5 text-haze">{t('Portal')}</p>
+    <div className="flex items-center gap-2.5 border-b border-hairline px-4 py-4">
+      {/* The site header's lockup: the chrome plane and the wordmark. */}
+      <img src="/assets/img/plane-cursor.png" alt="" width={24} height={24} className="brand-plane h-6 w-6 shrink-0" />
+      <div className="min-w-0">
+        <p className="font-mark text-[15px] leading-none tracking-[0.26em] text-paper">STRATOS</p>
+        <p className="t-note mt-1 leading-none">{t('Portal')}</p>
+      </div>
     </div>
   );
 }
@@ -373,17 +386,17 @@ function Lockup() {
 
 function NavGroup({ items, label, subdued = false }: { items: NavItem[]; label: string; subdued?: boolean }) {
   return (
-    <nav aria-label={label} className="grid gap-px">
+    <nav aria-label={label} className="grid gap-0.5">
       {items.map(({ to, label: text, icon: Icon }) => (
         <NavLink
           key={to}
           to={to}
           end={to === '/'}
           className={({ isActive }) => cn(
-            'group relative flex items-center gap-2.5 rounded-sm py-1.5 pl-2.5 pr-2 transition-colors',
-            subdued ? 'text-[12px]' : 'text-[13px]',
+            'group relative flex items-center gap-2.5 rounded-sm py-[7px] pl-3 pr-2 transition-colors',
+            subdued ? 'text-[13px]' : 'text-[13.5px]',
             isActive
-              ? 'bg-flare text-paper'
+              ? 'bg-flare font-[520] text-paper'
               : cn('hover:bg-flare hover:text-paper', subdued ? 'text-haze' : 'text-haze'),
           )}
         >
@@ -394,7 +407,7 @@ function NavGroup({ items, label, subdued = false }: { items: NavItem[]; label: 
                   section am I in" is the question the sidebar exists to answer. */}
               <span
                 className={cn(
-                  'absolute inset-y-1 left-0 w-0.5 rounded-full',
+                  'absolute inset-y-2 left-1 w-[3px] rounded-full',
                   isActive ? 'bg-signal' : 'bg-transparent',
                 )}
                 aria-hidden="true"

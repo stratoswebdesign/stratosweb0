@@ -198,5 +198,9 @@
  "waiting for approval": {
   "hu": "jóváhagyásra vár",
   "de": "wartet auf Freigabe"
+ },
+ "Invoicing": {
+  "hu": "Számlázás",
+  "de": "Rechnungen"
  }
 }

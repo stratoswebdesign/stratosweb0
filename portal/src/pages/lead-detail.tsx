@@ -264,7 +264,7 @@ export function LeadDetailScreen() {
                       aria-pressed={lead.status === stage}
                       onClick={async () => setError(await mutate.setStatus(lead.id, stage as Stage))}
                       className={cn(
-                        'rounded-sm border px-2 py-1 font-data text-[10px] uppercase tracking-[0.12em]',
+                        'rounded-sm border px-2 py-1 text-[12px] font-[520]',
                         'transition-colors disabled:opacity-45',
                         lead.status === stage
                           ? 'border-signal/50 bg-signal/10 text-paper'
@@ -387,7 +387,7 @@ const META_LABEL: Record<string, string> = {
 };
 
 const KIND_TONE: Record<TimelineEntry['kind'], string> = {
-  received: 'bg-signal',
+  received: 'bg-warn',
   status: 'bg-chrome',
   note: 'bg-good',
   notified: 'bg-chrome/50',

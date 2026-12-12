@@ -87,7 +87,7 @@ function MyBooking({ b, onMove, onChanged }: { b: ClientBooking; onMove: () => v
       {!cancelled && (
         <div className="flex flex-wrap gap-2">
           {b.meet_url && (
-            <a className={cn('inline-flex items-center gap-1.5 rounded-sm border border-hair px-2.5 py-1.5 font-data text-[10px] uppercase tracking-[0.14em] text-paper hover:bg-flare', TOUCH)}
+            <a className={cn('inline-flex items-center gap-1.5 rounded-sm border border-hair px-2.5 py-1.5 text-[12px] font-[520] text-paper hover:bg-flare', TOUCH)}
                href={safeHttpsUrl(b.meet_url)} target="_blank" rel="noopener noreferrer"><Video size={11} aria-hidden="true" /> {t('Csatlakozás')}</a>
           )}
           {b.can_change && <Button size="sm" className={TOUCH} onClick={onMove} disabled={busy}>{t('Áthelyezés')}</Button>}

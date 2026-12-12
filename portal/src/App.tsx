@@ -105,6 +105,9 @@ const BookingsScreen = lazy(() => import('@/pages/bookings').then((m) => ({ defa
 const NewsletterScreen = lazy(() => import('@/pages/newsletter').then((m) => ({ default: m.NewsletterScreen })));
 const DataScreen = lazy(() => import('@/pages/data').then((m) => ({ default: m.DataScreen })));
 const RevenueScreen = lazy(() => import('@/pages/revenue').then((m) => ({ default: m.RevenueScreen })));
+// The invoices from Számlázz.hu, for the account they are issued from (supabase/BILLING.md).
+const BillingScreen = lazy(() => import('@/pages/billing').then((m) => ({ default: m.BillingScreen })));
+const IssueScreen = lazy(() => import('@/pages/billing-new').then((m) => ({ default: m.IssueScreen })));
 
 /**
  * Nothing below this should ever show a visitor a stack trace. React unmounts
@@ -128,13 +131,13 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean
     return (
       <div className="grid min-h-dvh place-items-center px-6 text-center">
         <div className="max-w-md">
-          <p className="font-data text-[11px] uppercase tracking-[0.18em] text-danger">{t('Something broke')}</p>
+          <p className="text-[12px] font-[520] text-danger">{t('Something broke')}</p>
           <p className="mt-2 text-sm text-haze">
             {t('The portal hit an error it could not recover from. Reloading usually clears it.')}
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 rounded-sm border border-hair px-4 py-2 font-data text-[11px] uppercase tracking-[0.14em] hover:bg-flare"
+            className="mt-4 rounded-sm border border-hair px-4 py-2 text-[12px] font-[520] hover:bg-flare"
           >
             {t('Reload')}
           </button>
@@ -203,6 +206,12 @@ export default function App() {
               {/* The revenue report: made of the payments, so owner-only like them. */}
               <Route path="revenue" element={
                 <ProtectedRoute capability="view_projects"><RevenueScreen /></ProtectedRoute>} />
+              {/* Invoicing: admins may open it, row security shows each only their own issuer's invoices. */}
+              <Route path="billing" element={
+                <ProtectedRoute capability="manage_settings"><BillingScreen /></ProtectedRoute>} />
+              {/* Issuing: the server reads the issuer with the person's session before it does anything. */}
+              <Route path="billing/new" element={
+                <ProtectedRoute capability="manage_settings"><IssueScreen /></ProtectedRoute>} />
 
               {/* ------------------------------------ the Impact Program */}
               <Route path="impact" element={

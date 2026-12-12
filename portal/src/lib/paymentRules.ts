@@ -26,7 +26,7 @@ export interface Instalment {
   invoiced_on: string | null;
   note: string | null;
   position: number;
-  origin: 'manual' | 'legacy';
+  origin: 'manual' | 'legacy' | 'szamlazz';
 }
 
 export interface Payment {
@@ -36,7 +36,7 @@ export interface Payment {
   amount: number;
   paid_on: string | null;
   note: string | null;
-  origin: 'manual' | 'legacy';
+  origin: 'manual' | 'legacy' | 'szamlazz';
   created_at: string;
 }
 
@@ -246,6 +246,8 @@ export function paymentRefusal(error: { code?: string | null; message?: string |
     ['stratos:payment_origin_fixed', t('Carried-over rows are written only by the migration.')],
     ['stratos:payment_project_fixed', t('An instalment or payment stays with its project.')],
     ['stratos:payment_legacy_fixed', t('The carried-over figures are a record and cannot be edited.')],
+    // 20261212000100: a payment mirrored from a linked Számlázz.hu invoice.
+    ['stratos:payment_from_szamlazz', t('This payment comes from Számlázz.hu. Change it there; it follows within minutes.')],
   ];
   for (const [key, text] of known) if (m.includes(key)) return text;
   if (error.code === '23001' || error.code === '23503') return t('This instalment has payments. Remove or move them first.');

@@ -1,0 +1,358 @@
+{
+ "{n} days": {
+  "hu": "{n} nap",
+  "de": "{n} Tage"
+ },
+ "The invoices could not be read.": {
+  "hu": "A számlákat nem sikerült beolvasni.",
+  "de": "Die Rechnungen konnten nicht gelesen werden."
+ },
+ "No invoicing connected to this account": {
+  "hu": "Ehhez a fiókhoz nincs számlázás kapcsolva",
+  "de": "Mit diesem Konto ist keine Rechnungsstellung verbunden"
+ },
+ "Invoices are shown only to the account they are issued from. Connect Számlázz.hu in Settings to see yours here.": {
+  "hu": "A számlákat csak az a fiók látja, amelyikből kiállítják őket. Kapcsold össze a Számlázz.hu-t a Beállításokban, és itt megjelennek a tieid.",
+  "de": "Rechnungen sieht nur das Konto, aus dem sie ausgestellt werden. Verbinde Számlázz.hu in den Einstellungen, um deine hier zu sehen.",
+  "en": "Invoices are shown only to the account they are issued from. Connect Számlázz.hu in Settings to see yours here."
+ },
+ "Open Settings": {
+  "hu": "Beállítások megnyitása",
+  "de": "Einstellungen öffnen"
+ },
+ "Issuer": {
+  "hu": "Kibocsátó",
+  "de": "Aussteller"
+ },
+ "No invoice read yet": {
+  "hu": "Még nincs beolvasott számla",
+  "de": "Noch keine Rechnung gelesen"
+ },
+ "The first import is running: invoices arrive in batches every few minutes. Settings shows how far it has got.": {
+  "hu": "Az első beolvasás fut: a számlák néhány percenként, adagokban érkeznek. A Beállításokban látod, hol tart.",
+  "de": "Der erste Import läuft: Rechnungen kommen alle paar Minuten in Stapeln. Die Einstellungen zeigen den Stand."
+ },
+ "This issuer is not connected to Számlázz.hu yet. Enter its Agent key in Settings.": {
+  "hu": "Ez a kibocsátó még nincs összekapcsolva a Számlázz.hu-val. Add meg az Agent kulcsát a Beállításokban.",
+  "de": "Dieser Aussteller ist noch nicht mit Számlázz.hu verbunden. Gib seinen Agent-Schlüssel in den Einstellungen ein.",
+  "en": "This issuer is not connected to Számlázz.hu yet. Enter its Agent key in Settings."
+ },
+ "Year": {
+  "hu": "Év",
+  "de": "Jahr"
+ },
+ "invoiced amounts are net": {
+  "hu": "a számlázott összegek nettók",
+  "de": "fakturierte Beträge sind netto"
+ },
+ "outside VAT: invoiced amounts are gross": {
+  "hu": "alanyi adómentes: a számlázott összegek bruttók",
+  "de": "umsatzsteuerbefreit: fakturierte Beträge sind brutto"
+ },
+ "read from Számlázz.hu {when}": {
+  "hu": "beolvasva a Számlázz.hu-ból: {when}",
+  "de": "aus Számlázz.hu gelesen: {when}",
+  "en": "read from Számlázz.hu {when}"
+ },
+ "The last read from Számlázz.hu failed, so the newest invoices or payments may be missing. Settings shows the error.": {
+  "hu": "A legutóbbi beolvasás a Számlázz.hu-ból nem sikerült, ezért a legújabb számlák vagy befizetések hiányozhatnak. A hibát a Beállításokban látod.",
+  "de": "Das letzte Lesen aus Számlázz.hu ist fehlgeschlagen; die neuesten Rechnungen oder Zahlungen können fehlen. Die Einstellungen zeigen den Fehler.",
+  "en": "The last read from Számlázz.hu failed, so the newest invoices or payments may be missing. Settings shows the error."
+ },
+ "Invoiced in {year}": {
+  "hu": "Számlázva {year}-ben",
+  "de": "Fakturiert {year}"
+ },
+ "{n} invoices": {
+  "hu": "{n} számla",
+  "de": "{n} Rechnungen"
+ },
+ "year before: {amount}": {
+  "hu": "előző év: {amount}",
+  "de": "Vorjahr: {amount}"
+ },
+ "Arrived in {year}": {
+  "hu": "Befolyt {year}-ben",
+  "de": "Eingegangen {year}"
+ },
+ "by the day each payment arrived": {
+  "hu": "a befizetések beérkezési napja szerint",
+  "de": "nach dem Eingangstag jeder Zahlung"
+ },
+ "Unpaid now": {
+  "hu": "Most kifizetetlen",
+  "de": "Derzeit unbezahlt"
+ },
+ "Overdue now": {
+  "hu": "Most lejárt",
+  "de": "Derzeit überfällig"
+ },
+ "Paid in, on average": {
+  "hu": "Átlagos fizetési idő",
+  "de": "Durchschnittliche Zahlungsdauer"
+ },
+ "from issue to full payment, invoices of {year}": {
+  "hu": "a kiállítástól a teljes kifizetésig, {year} számlái",
+  "de": "von Ausstellung bis vollständiger Zahlung, Rechnungen {year}"
+ },
+ "Per month": {
+  "hu": "Havonta",
+  "de": "Pro Monat"
+ },
+ "{year} · click a month to list its invoices": {
+  "hu": "{year} · kattints egy hónapra a számlái listájához",
+  "de": "{year} · klicke auf einen Monat für seine Rechnungen"
+ },
+ "Invoiced and arrived per month, {year}, {currency}": {
+  "hu": "Számlázott és befolyt összeg havonta, {year}, {currency}",
+  "de": "Fakturiert und eingegangen pro Monat, {year}, {currency}"
+ },
+ "Invoiced": {
+  "hu": "Számlázva",
+  "de": "Fakturiert"
+ },
+ "Arrived": {
+  "hu": "Befolyt",
+  "de": "Eingegangen"
+ },
+ "Invoices": {
+  "hu": "Számlák",
+  "de": "Rechnungen"
+ },
+ "Month": {
+  "hu": "Hónap",
+  "de": "Monat"
+ },
+ "Total": {
+  "hu": "Összesen",
+  "de": "Gesamt"
+ },
+ "Invoiced: by the invoice's date. Arrived: by the day of each payment, whichever year its invoice is from. Reversed invoices, their stornos and pro formas are left out.": {
+  "hu": "Számlázva: a számla kelte szerint. Befolyt: az egyes befizetések napja szerint, akármelyik évi számlához tartoznak. A sztornózott számlák, a sztornóik és a díjbekérők nem számítanak bele.",
+  "de": "Fakturiert: nach Rechnungsdatum. Eingegangen: nach dem Tag jeder Zahlung, gleich aus welchem Jahr die Rechnung stammt. Stornierte Rechnungen, ihre Stornos und Proformas bleiben außen vor."
+ },
+ "Clients": {
+  "hu": "Ügyfelek",
+  "de": "Kunden"
+ },
+ "{n} invoiced · the largest first": {
+  "hu": "{n} ügyfél · a legnagyobb elöl",
+  "de": "{n} fakturiert · der größte zuerst"
+ },
+ "Every year": {
+  "hu": "Minden év",
+  "de": "Alle Jahre"
+ },
+ "Period": {
+  "hu": "Időszak",
+  "de": "Zeitraum"
+ },
+ "Nothing invoiced in this period.": {
+  "hu": "Ebben az időszakban nincs számla.",
+  "de": "In diesem Zeitraum nichts fakturiert."
+ },
+ "Client": {
+  "hu": "Ügyfél",
+  "de": "Kunde"
+ },
+ "Pays in": {
+  "hu": "Fizetési idő",
+  "de": "Zahlt in"
+ },
+ "Owes": {
+  "hu": "Tartozik",
+  "de": "Schuldet"
+ },
+ "{n} paid late": {
+  "hu": "{n} késve fizetve",
+  "de": "{n} verspätet bezahlt"
+ },
+ "Show the first ten": {
+  "hu": "Csak az első tíz",
+  "de": "Nur die ersten zehn"
+ },
+ "Show all {n}": {
+  "hu": "Mind a(z) {n} megjelenítése",
+  "de": "Alle {n} anzeigen"
+ },
+ "When they pay": {
+  "hu": "Mikor fizetnek",
+  "de": "Wann sie zahlen"
+ },
+ "{n} paid invoices": {
+  "hu": "{n} kifizetett számla",
+  "de": "{n} bezahlte Rechnungen"
+ },
+ "No paid invoice in this period.": {
+  "hu": "Ebben az időszakban nincs kifizetett számla.",
+  "de": "In diesem Zeitraum keine bezahlte Rechnung."
+ },
+ "Average": {
+  "hu": "Átlag",
+  "de": "Durchschnitt"
+ },
+ "from issue to full payment": {
+  "hu": "a kiállítástól a teljes kifizetésig",
+  "de": "von Ausstellung bis vollständiger Zahlung"
+ },
+ "Typical (median)": {
+  "hu": "Jellemző (medián)",
+  "de": "Typisch (Median)"
+ },
+ "half are paid sooner": {
+  "hu": "a számlák fele ennél hamarabb fizetve",
+  "de": "die Hälfte wird schneller bezahlt"
+ },
+ "On time": {
+  "hu": "Határidőre",
+  "de": "Pünktlich"
+ },
+ "{n} late, by {days} on average": {
+  "hu": "{n} késett, átlagosan {days}",
+  "de": "{n} verspätet, im Schnitt um {days}"
+ },
+ "none late": {
+  "hu": "egy sem késett",
+  "de": "keine verspätet"
+ },
+ "Payments by day of the month": {
+  "hu": "Fizetések a hónap napjai szerint",
+  "de": "Zahlungen nach Tag des Monats"
+ },
+ "day {n} of the month": {
+  "hu": "a hónap {n}. napja",
+  "de": "{n}. Tag des Monats"
+ },
+ "invoices settled": {
+  "hu": "kifizetett számla",
+  "de": "beglichene Rechnungen"
+ },
+ "Most invoices were settled on day {day} of the month ({n}).": {
+  "hu": "A legtöbb számlát a hónap {day}. napján fizették ki ({n}).",
+  "de": "Die meisten Rechnungen wurden am {day}. des Monats beglichen ({n})."
+ },
+ "Unpaid invoices": {
+  "hu": "Kifizetetlen számlák",
+  "de": "Unbezahlte Rechnungen"
+ },
+ "{n} · the longest overdue first": {
+  "hu": "{n} · a legrégebben lejárt elöl",
+  "de": "{n} · die am längsten überfällige zuerst"
+ },
+ "{n} days overdue": {
+  "hu": "{n} napja lejárt",
+  "de": "{n} Tage überfällig"
+ },
+ "due today": {
+  "hu": "ma esedékes",
+  "de": "heute fällig"
+ },
+ "due in {n} days": {
+  "hu": "{n} nap múlva esedékes",
+  "de": "fällig in {n} Tagen"
+ },
+ "Clear filter: {label}": {
+  "hu": "Szűrő törlése: {label}",
+  "de": "Filter entfernen: {label}"
+ },
+ "{n} listed · {amount} gross": {
+  "hu": "{n} a listában · bruttó {amount}",
+  "de": "{n} aufgelistet · {amount} brutto"
+ },
+ "State": {
+  "hu": "Állapot",
+  "de": "Status"
+ },
+ "Unpaid": {
+  "hu": "Kifizetetlen",
+  "de": "Unbezahlt"
+ },
+ "Search by invoice number or client": {
+  "hu": "Keresés számlaszámra vagy ügyfélre",
+  "de": "Nach Rechnungsnummer oder Kunde suchen"
+ },
+ "Number or client": {
+  "hu": "Számlaszám vagy ügyfél",
+  "de": "Nummer oder Kunde"
+ },
+ "Showing": {
+  "hu": "Szűrés",
+  "de": "Anzeige"
+ },
+ "every year": {
+  "hu": "minden év",
+  "de": "alle Jahre"
+ },
+ "No invoice matches.": {
+  "hu": "Nincs a szűrésnek megfelelő számla.",
+  "de": "Keine passende Rechnung."
+ },
+ "Issued": {
+  "hu": "Kelt",
+  "de": "Ausgestellt"
+ },
+ "Amount": {
+  "hu": "Összeg",
+  "de": "Betrag"
+ },
+ "Paid on": {
+  "hu": "Fizetve",
+  "de": "Bezahlt am"
+ },
+ "In": {
+  "hu": "Ennyi alatt",
+  "de": "In"
+ },
+ "Actions": {
+  "hu": "Műveletek",
+  "de": "Aktionen"
+ },
+ "project": {
+  "hu": "projekt",
+  "de": "Projekt"
+ },
+ "{amount} so far": {
+  "hu": "eddig {amount}",
+  "de": "bisher {amount}"
+ },
+ "{n} late": {
+  "hu": "{n} nap késés",
+  "de": "{n} Tage zu spät"
+ },
+ "Show {n} more": {
+  "hu": "Még {n} megjelenítése",
+  "de": "{n} weitere anzeigen"
+ },
+ "Advance invoice": {
+  "hu": "Előlegszámla",
+  "de": "Anzahlungsrechnung"
+ },
+ "Final invoice": {
+  "hu": "Végszámla",
+  "de": "Schlussrechnung"
+ },
+ "Corrective invoice": {
+  "hu": "Helyesbítő számla",
+  "de": "Korrekturrechnung"
+ },
+ "Storno": {
+  "hu": "Sztornó",
+  "de": "Storno"
+ },
+ "Pro forma": {
+  "hu": "Díjbekérő",
+  "de": "Proforma"
+ },
+ "Delivery note": {
+  "hu": "Szállítólevél",
+  "de": "Lieferschein"
+ },
+ "Other document": {
+  "hu": "Egyéb bizonylat",
+  "de": "Sonstiger Beleg"
+ },
+ "Share of total": {
+  "hu": "Részarány",
+  "de": "Anteil"
+ }
+}

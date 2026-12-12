@@ -45,7 +45,7 @@ export function ProtectedRoute({
     return (
       <div className="grid min-h-dvh place-items-center p-8 text-center">
         <div className="max-w-md">
-          <p className="font-data text-[11px] uppercase tracking-[0.18em] text-danger">{t('No profile')}</p>
+          <p className="text-[12px] font-[520] text-danger">{t('No profile')}</p>
           <p className="mt-2 text-sm text-haze">
             {t('You are signed in, but this account has no profile record. An administrator needs to finish setting it up.')}
           </p>

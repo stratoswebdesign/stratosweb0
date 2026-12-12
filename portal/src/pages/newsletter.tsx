@@ -278,7 +278,7 @@ function CampaignRow({ c, open, onOpen, onChanged }: { c: Campaign; open: boolea
           <div className="grid gap-1" data-newsletter-progress>
             <div className="h-1 w-full rounded-full bg-flare" role="progressbar" aria-label={t('Sending progress')}
                  aria-valuemin={0} aria-valuemax={c.recipients} aria-valuenow={done}>
-              <div className="h-full rounded-full bg-signal transition-[width]" style={{ width: `${pct}%` }} />
+              <div className="h-full rounded-full bg-data transition-[width]" style={{ width: `${pct}%` }} />
             </div>
             <p className="t-note">
               {t('{sent} of {total} sent', { sent: c.sent, total: c.recipients })}
@@ -751,7 +751,7 @@ function SeriesPanel({ reloadToken }: { reloadToken: number }) {
                   <button key={l} type="button" role="tab" aria-selected={l === lang} onClick={() => choose(l)}
                     title={t('{on} of {n} switched on', { on: lit, n: of.length })} data-newsletter-series-tab={l}
                     className={cn('rounded-sm px-2.5 py-1 text-[12px]', l === lang ? 'bg-flare text-paper' : 'text-haze hover:text-paper')}>
-                    {langLabel(l)} <span className="font-data text-[10px] text-haze">{lit}/{of.length}</span>
+                    {langLabel(l)} <span className="num text-[11px] text-haze">{lit}/{of.length}</span>
                   </button>
                 );
               })}
@@ -774,7 +774,7 @@ function SeriesPanel({ reloadToken }: { reloadToken: number }) {
                     data-newsletter-step={s.id} data-enabled={s.enabled}>
                   <div className="grid min-w-0 gap-1">
                     <p className="flex flex-wrap items-center gap-2">
-                      <span className="font-data text-[12px] text-haze">{s.position}.</span>
+                      <span className="num text-[12px] text-haze">{s.position}.</span>
                       <span className="min-w-0 break-words text-paper">{s.subject}</span>
                       <Badge tone={s.enabled ? 'good' : 'neutral'}>{s.enabled ? t('Switched on') : t('Off')}</Badge>
                     </p>

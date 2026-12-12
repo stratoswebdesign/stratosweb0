@@ -666,7 +666,7 @@ test.describe('the P2 modules', () => {
     const primary = /const PRIMARY: NavItem\[\] = \[([\s\S]*?)\];/.exec(shell);
     const labels = [...primary![1].matchAll(/label: '([^']+)'/g)].map((m) => m[1]);
     expect(labels).toEqual([
-      'Dashboard', 'Today', 'Bookings', 'Analytics', 'Leads', 'Newsletter', 'Sales', 'Clients', 'Notes', 'Hours', 'Projects', 'Revenue', 'Impact', 'Documents', 'System',
+      'Dashboard', 'Today', 'Bookings', 'Analytics', 'Leads', 'Newsletter', 'Sales', 'Clients', 'Notes', 'Hours', 'Projects', 'Revenue', 'Invoicing', 'Impact', 'Documents', 'System',
     ]);
 
     // Sales does NOT get four sidebar children. Its four views are one screen

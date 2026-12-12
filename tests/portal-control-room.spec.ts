@@ -65,9 +65,11 @@ test.describe('the shell', () => {
     // Today (what is due now) sits under the Dashboard, and Bookings (the calls
     // booked from the public page and by clients, 20261018000100) under Today;
     // Notes beside Clients, whose meetings they are mostly written in; the
-    // Newsletter (20261019000100) after Leads, the website's other sign-ups.
+    // Newsletter (20261019000100) after Leads, the website's other sign-ups;
+    // Invoicing (Számlázz.hu, phase 3) after Revenue, and only for an account
+    // that has an issuer of its own.
     expect(labels).toEqual([
-      'Dashboard', 'Today', 'Bookings', 'Analytics', 'Leads', 'Newsletter', 'Sales', 'Clients', 'Notes', 'Hours', 'Projects', 'Revenue', 'Impact', 'Documents', 'System',
+      'Dashboard', 'Today', 'Bookings', 'Analytics', 'Leads', 'Newsletter', 'Sales', 'Clients', 'Notes', 'Hours', 'Projects', 'Revenue', 'Invoicing', 'Impact', 'Documents', 'System',
     ]);
   });
 
@@ -98,11 +100,12 @@ test.describe('the shell', () => {
 
   test('every navigation item is capability-guarded', () => {
     const shell = code('components', 'shell', 'PortalShell.tsx');
-    const items = [...shell.matchAll(/\{ to: '[^']+',\s*label: '[^']+',\s*icon: \w+,\s*cap: '(\w+)' \}/g)];
+    const items = [...shell.matchAll(/\{ to: '[^']+',\s*label: '[^']+',\s*icon: \w+,\s*cap: '(\w+)'(?:, issuerOnly: true)? \}/g)];
     expect(items.length, 'every nav item declares a capability').toBeGreaterThanOrEqual(10);
     // `canAccess`, not `can`: it is the role matrix for every capability except
     // the owner-only project ones, which follow `is_owner()` instead.
-    expect(shell).toMatch(/PRIMARY\.filter\(\(n\) => canAccess\(profile, n\.cap\)\)/);
+    // An issuer-only item (Invoicing) is narrowed further, never widened.
+    expect(shell).toMatch(/PRIMARY\.filter\(\(n\) => canAccess\(profile, n\.cap\) && \(!n\.issuerOnly \|\| invoices\)\)/);
     expect(shell).toMatch(/SECONDARY\.filter\(\(n\) => canAccess\(profile, n\.cap\)\)/);
   });
 
@@ -448,7 +451,7 @@ test.describe('one design system', () => {
     expect(shell).toContain('/assets/css/type.css');
   });
 
-  test('the mark is the only Aboreto in the product', () => {
+  test('font-mark draws the wordmark only; titles take the display face through .t-page and .t-head', () => {
     const files: string[] = [];
     const walk = (dir: string) => {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -465,8 +468,12 @@ test.describe('one design system', () => {
         .map(() => path.relative(SRC, file)));
     // The sidebar lockup, the mobile top bar, the drawer header, the sign-in
     // lockup and (phase 4) the client portal's header. Five places, all of them
-    // the brand, none of them a page title, a section label or a figure.
+    // the brand. Since the 2026-12 restyle a screen's name and a section's name
+    // are Aboreto too, as the public site's headlines are — but only through
+    // the two ladder classes, so a figure or a label can never pick it up.
     expect(sites.length, `font-mark appears in ${sites.join(', ')}`).toBeLessThanOrEqual(5);
+    const styles = fs.readFileSync(path.join(SRC, 'styles.css'), 'utf8');
+    expect([...styles.matchAll(/fontFamily\.mark/g)].length, 'the display face is set by .t-page and .t-head alone').toBe(2);
   });
 
   test('charts share one system and no chart library was added', () => {
@@ -478,13 +485,13 @@ test.describe('one design system', () => {
     const charts = code('components', 'charts.tsx');
     // One accent, one axis colour, declared once and used by every chart.
     expect(charts).toContain("const AXIS = ");
-    // The accent is the theme's signal-ink: the brand yellow in dark, amber in light.
-    expect(charts).toContain("const ACCENT = 'rgb(var(--c-signal-ink))'");
+    // The accent is the theme's data ink: the brand yellow in dark, the site's ink on paper.
+    expect(charts).toContain("const ACCENT = 'rgb(var(--c-data))'");
   });
 
-  test('the typographic ladder is six levels and they are defined once', () => {
+  test('the typographic ladder is seven levels and they are defined once', () => {
     const styles = fs.readFileSync(path.join(SRC, 'styles.css'), 'utf8');
-    for (const level of ['.t-page', '.t-section', '.t-metric', '.t-row', '.t-meta', '.t-note']) {
+    for (const level of ['.t-page', '.t-head', '.t-section', '.t-metric', '.t-row', '.t-meta', '.t-note']) {
       expect(styles, `${level} must be defined`).toContain(level);
     }
   });

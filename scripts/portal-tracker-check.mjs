@@ -47,9 +47,16 @@ execFileSync('npx', ['vite', 'build', '--outDir', BUNDLE, '--emptyOutDir', '--lo
   env: { ...process.env, VITE_SUPABASE_URL: MOCK_URL, VITE_SUPABASE_ANON_KEY: 'mock-anon-key-not-shaped-like-one' },
 });
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp' };
 const server = createServer((req, res) => {
-  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/portal/, '');
+  const raw = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  // The site's own fonts and artwork, as production serves them beside the
+  // Portal — without them every check here would measure a fallback face.
+  if (raw.startsWith('/assets/') && !raw.includes('..') && existsSync(join(ROOT, raw))) {
+    res.writeHead(200, { 'content-type': TYPES[extname(raw)] || 'application/octet-stream' });
+    return res.end(readFileSync(join(ROOT, raw)));
+  }
+  const p = raw.replace(/^\/portal/, '');
   const file = join(BUNDLE, p === '/' || p === '' ? 'index.html' : p);
   const target = existsSync(file) && extname(file) ? file : join(BUNDLE, 'index.html');
   res.writeHead(200, { 'content-type': TYPES[extname(target)] || 'application/octet-stream' });
@@ -154,6 +161,8 @@ function freshState() {
       { id: 'pay-1', instalment_id: 'in-1', project_id: 'p-late', amount: 200000, paid_on: day(-5), note: null, origin: 'manual', created_at: new Date().toISOString() },
       { id: 'pay-2', instalment_id: 'in-3', project_id: 'p-done', amount: 1000000, paid_on: null, note: null, origin: 'legacy', created_at: new Date().toISOString() },
     ],
+    // Számlázz.hu (20261212000100): no issuer unless a check gives one.
+    billingIssuers: [], billingInvoices: [], billingReads: 0,
     legacy: [
       { project_id: 'p-done', currency: 'HUF', value: 1500000, payment_state: 'paid', invoiced_amount: 1500000, paid_amount: 1000000,
         outcome: 'review', issues: ['payment_date_unknown', 'marked_paid_amount_short', 'state_changed:paid->partially_paid'], derived_state: 'partially_paid', reviewed_at: null },
@@ -467,6 +476,30 @@ async function open(browser, { owner = true, reducedMotion = 'no-preference', st
       if (method === 'POST') { state.writes.push({ table: path, method, body }); state[key].push({ id: `${key}-${state.writes.length}`, revoked_at: null, cancelled_at: null, updated_at: new Date().toISOString(), ...body }); return json(route, [], 201); }
       if (method === 'PATCH') { state.writes.push({ table: path, method, url, body }); for (const r of applyFilters(url, state[key])) Object.assign(r, body); return json(route, []); }
       return answer(applyFilters(url, state[key]));
+    }
+    // The ledger, as RLS answers it: the issuer's own account only.
+    if (url.includes('/rest/v1/billing_issuers')) {
+      state.billingReads += 1;
+      const rows = owner ? state.billingIssuers : [];
+      return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'content-range': `0-${Math.max(rows.length - 1, 0)}/${rows.length}`, 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range' },
+        body: method === 'HEAD' ? '' : JSON.stringify(rows) });
+    }
+    if (url.includes('/rest/v1/billing_invoices')) {
+      state.billingInvoiceReads = (state.billingInvoiceReads ?? 0) + 1;
+      if (!owner || !state.billingIssuers.length) return answer([]);
+      if (method === 'PATCH') {
+        const body = JSON.parse(req.postData() || '{}');
+        state.writes.push({ table: 'billing_invoices', method, url, body });
+        for (const r of applyFilters(url, state.billingInvoices)) {
+          Object.assign(r, body);
+          // What the mirror trigger does: the invoice's payments enter the schedule.
+          state.payments = state.payments.filter((x) => x.billing_invoice_id !== r.id);
+          if (r.instalment_id) state.payments.push({ id: `pay-${r.id}`, instalment_id: r.instalment_id, project_id: r.project_id, amount: r.paid, paid_on: r.paid_on,
+            note: `Számlázz.hu · ${r.number}`, origin: 'szamlazz', billing_invoice_id: r.id, created_at: new Date().toISOString() });
+        }
+        return json(route, []);
+      }
+      return answer(applyFilters(url, state.billingInvoices));
     }
     // The schedule tables, as RLS answers them: the owner's rows, nobody else's.
     for (const [path, key] of [['project_instalments', 'instalments'], ['project_payments', 'payments'], ['project_finance_legacy', 'legacy']]) {
@@ -995,6 +1028,50 @@ await check('payments: an instalment and a part payment are recorded by keyboard
   const pay = state.writes.find((w) => w.table === 'project_payments');
   assert(pay.body.amount === 1600000 && pay.body.paid_on === day(0), `payment ${JSON.stringify(pay.body)}`);
   await shot(page, 'payments-overpaid');
+  await context.close();
+});
+
+await check('Számlázz.hu: the issuer links an invoice to an instalment; its payment enters the schedule and cannot be edited here', async () => {
+  const state = freshState();
+  state.billingIssuers = [{ id: 'iss-1' }];
+  const inv = (id, number, gross, paid, paid_on, buyer, extra = {}) => ({ id, number, kind: 'invoice', issued_on: day(-9), due_on: day(-1), currency: 'HUF', gross, paid, paid_on,
+    buyer_name: buyer, project_id: null, instalment_id: null, client_visible: true, billing_state: paid_on ? 'paid' : 'open', cancelled: false, test: false, ...extra });
+  state.billingInvoices = [inv('b-1', 'E-STR-2026-7', 120000, 0, null, 'Más Kft.'), inv('b-2', 'E-STR-2026-8', 1000000, 1000000, day(-2), 'Kiss Kft.')];
+  const { page, context } = await open(browser, { state });
+  await page.goto(`${BASE}/projects/p-late`);
+  const panel = page.getByRole('region', { name: 'Payment schedule' });
+  await panel.getByText('Végszámla').waitFor();
+  await panel.getByRole('button', { name: 'Link an invoice to Végszámla' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Link a Számlázz.hu invoice' });
+  await dialog.waitFor();
+  // The invoice whose amount matches the instalment is offered first.
+  const first = await dialog.locator('#li-invoice option').first().textContent();
+  assert(first?.includes('E-STR-2026-8') && first.includes('amount matches'), `first offer: ${first}`);
+  await shot(page, 'billing-link-dialog');
+  await dialog.getByRole('button', { name: 'Link invoice' }).click();
+  await dialog.waitFor({ state: 'detached' });
+  const w = state.writes.find((x) => x.table === 'billing_invoices');
+  assert(w && w.url.includes('id=eq.b-2') && w.body.project_id === 'p-late' && w.body.instalment_id === 'in-2' && Object.keys(w.body).length === 2, `link sent ${JSON.stringify(w)}`);
+  const row = panel.locator('[data-invoice="E-STR-2026-8"]');
+  await row.waitFor();
+  assert(await row.getAttribute('data-invoice-state') === 'paid', 'linked invoice state');
+  // The mirrored payment: labelled by its invoice, with no edit or remove button.
+  const mirrored = panel.getByText('Számlázz.hu · E-STR-2026-8').locator('xpath=ancestor::li[1]');
+  await mirrored.waitFor();
+  assert(await mirrored.getByRole('button').count() === 0, 'a mirrored payment offers edit or remove');
+  await shot(page, 'billing-linked');
+  await context.close();
+});
+
+await check('Számlázz.hu: an owner with no issuer of their own (a delegate) sees no invoice button and reads no invoice', async () => {
+  const state = freshState();
+  const { page, context } = await open(browser, { state });
+  await page.goto(`${BASE}/projects/p-late`);
+  await page.getByRole('region', { name: 'Payment schedule' }).getByText('Végszámla').waitFor();
+  await page.waitForLoadState('networkidle');
+  assert(state.billingReads >= 1, 'the issuer was not asked');
+  assert(await page.getByRole('button', { name: /Link an invoice|Link a Számlázz.hu invoice/ }).count() === 0, 'an invoice button');
+  assert(!state.billingInvoiceReads, `invoices read ${state.billingInvoiceReads} times`);
   await context.close();
 });
 

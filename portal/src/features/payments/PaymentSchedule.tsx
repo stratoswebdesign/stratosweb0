@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { FilePlus, FileText, Pencil, Plus, Trash2 } from 'lucide-react';
 import {
   Badge, Button, DataLine, DataState, Dialog, ErrorState, Field, Input, Panel, SectionHeader, Select, Skeleton, Textarea, cn,
 } from '@/components/ui';
@@ -8,6 +8,8 @@ import { money } from '@/lib/money';
 import { shortDate } from '@/lib/pipeline';
 import { t } from '@/lib/i18n';
 import { usePaymentMutations, usePaymentOverview, usePaymentSchedule } from '@/lib/payments';
+import { useProjectInvoices } from '@/lib/billing';
+import { InvoiceRow, LinkInvoiceDialog } from '@/features/billing/ProjectInvoices';
 import {
   INSTALMENT_STATE_LABEL, budapestToday, hasScheduleMismatch, legacyIssueText, nextMonth, parseAmount, scheduleTotals, totalsByCurrency,
   type InstalmentView, type Payment,
@@ -49,7 +51,11 @@ export function PaymentSchedule({
 }) {
   const monthly = monthlyFee !== null;
   const s = usePaymentSchedule(projectId);
-  const reloadAll = () => { void s.reload(); onChanged(); };
+  // Számlázz.hu (20261212000100): the issuer's own account sees the invoices;
+  // everyone else sees only the payments they bring into this schedule.
+  const billing = useProjectInvoices(projectId);
+  const [linkFor, setLinkFor] = useState<string | null | undefined>(undefined);
+  const reloadAll = () => { void s.reload(); void billing.reload(); onChanged(); };
   const ops = usePaymentMutations(projectId, reloadAll);
   const [error, setError] = useState<string | null>(null);
   const [instalmentDraft, setInstalmentDraft] = useState<Partial<InstalmentView> | null>(null);
@@ -188,6 +194,18 @@ export function PaymentSchedule({
                         <Button size="sm" onClick={() => setPaymentDraft({ instalment: v })}>
                           <Plus size={11} aria-hidden="true" /> {t('Payment')}
                         </Button>
+                        {billing.available && (
+                          <Button size="sm" variant="quiet" aria-label={t('Link an invoice to {label}', { label: v.label })} onClick={() => setLinkFor(v.id)}>
+                            <FileText size={11} aria-hidden="true" /> {t('Invoice')}
+                          </Button>
+                        )}
+                        {billing.available && !v.invoiced && (
+                          <Link to={`/billing/new?project=${projectId}&instalment=${v.id}`} data-issue-for={v.id}
+                                aria-label={t('Issue an invoice for {label}', { label: v.label })} title={t('Issue an invoice for {label}', { label: v.label })}
+                                className="inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-haze hover:bg-flare hover:text-paper focus-visible:outline-2 focus-visible:outline-signal">
+                            <FilePlus size={11} aria-hidden="true" />
+                          </Link>
+                        )}
                         <Button size="sm" variant="quiet" aria-label={t('Edit instalment {label}', { label: v.label })} onClick={() => setInstalmentDraft(v)}>
                           <Pencil size={11} aria-hidden="true" />
                         </Button>
@@ -200,6 +218,13 @@ export function PaymentSchedule({
                       </div>
                     )}
                   </div>
+                  {billing.linked.some((i) => i.instalment_id === v.id) && (
+                    <ul className="mt-2 grid gap-1 border-l border-signal/40 pl-3" aria-label={t('Invoices for {label}', { label: v.label })}>
+                      {billing.linked.filter((i) => i.instalment_id === v.id).map((i) => (
+                        <InvoiceRow key={i.id} inv={i} onChanged={reloadAll} onError={setError} />
+                      ))}
+                    </ul>
+                  )}
                   {v.payments.length > 0 && (
                     <ul className="mt-2 grid gap-1 border-l border-hairline pl-3" aria-label={t('Payments for {label}', { label: v.label })}>
                       {v.payments.map((p) => (
@@ -212,7 +237,8 @@ export function PaymentSchedule({
                             {p.origin === 'legacy' && <span className="t-note"> · {t('carried over')}</span>}
                             {p.note && <span className="t-note"> · {p.note}</span>}
                           </span>
-                          {mayEdit && (
+                          {/* Mirrored from a linked Számlázz.hu invoice: changed there, not here. */}
+                          {mayEdit && p.origin !== 'szamlazz' && (
                             <span className="flex gap-1">
                               <Button size="sm" variant="quiet" aria-label={t('Edit payment')} onClick={() => setPaymentDraft({ instalment: v, payment: p })}>
                                 <Pencil size={11} aria-hidden="true" />
@@ -230,6 +256,20 @@ export function PaymentSchedule({
                 </li>
               ))}
             </ul>
+          )}
+          {(billing.linked.some((i) => !i.instalment_id) || (billing.available && mayEdit)) && (
+            <div className="grid gap-1 border-t border-hairline px-4 py-3" data-project-invoices>
+              {billing.linked.some((i) => !i.instalment_id) && (
+                <ul className="grid gap-1" aria-label={t('Invoices for the project')}>
+                  {billing.linked.filter((i) => !i.instalment_id).map((i) => <InvoiceRow key={i.id} inv={i} onChanged={reloadAll} onError={setError} />)}
+                </ul>
+              )}
+              {billing.available && mayEdit && (
+                <Button size="sm" variant="quiet" className="justify-self-start" onClick={() => setLinkFor(null)}>
+                  <FileText size={11} aria-hidden="true" /> {t('Link a Számlázz.hu invoice')}
+                </Button>
+              )}
+            </div>
           )}
           {error && <p role="alert" className="border-t border-hairline px-4 py-2 text-xs text-danger">{error}</p>}
           <p className="t-note border-t border-hairline px-4 py-2">
@@ -249,6 +289,17 @@ export function PaymentSchedule({
             if (!problem) setInstalmentDraft(null);
             return problem;
           }}
+        />
+      )}
+      {mayEdit && billing.available && linkFor !== undefined && (
+        <LinkInvoiceDialog
+          projectId={projectId}
+          currency={currency}
+          instalments={tot.views.map((v) => ({ id: v.id, label: v.label, amount: v.amount }))}
+          initialInstalment={linkFor}
+          free={billing.free}
+          onClose={() => setLinkFor(undefined)}
+          onLinked={() => { setLinkFor(undefined); reloadAll(); }}
         />
       )}
       {mayEdit && paymentDraft && (

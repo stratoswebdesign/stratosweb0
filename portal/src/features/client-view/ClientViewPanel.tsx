@@ -69,7 +69,7 @@ function Demos({ projectId, tick, onChanged }: { projectId: string; tick: number
   return (
     <section aria-label={t('Demo links')} className="border-b border-hairline">
       <div className="flex items-center justify-between gap-2 px-4 pt-3">
-        <h3 className="t-section text-chrome">{t('Demo links')}</h3>
+        <h3 className="t-head">{t('Demo links')}</h3>
         <Button size="sm" onClick={() => setEditing({ published: false })}><Plus size={11} aria-hidden="true" /> {t('Demo link')}</Button>
       </div>
       <p className="t-note px-4 pb-2 pt-1" data-demo-public-warning>
@@ -265,7 +265,7 @@ function Meetings({ projectId, projectName, tick, onChanged }: { projectId: stri
   return (
     <section aria-label={t('Meetings')}>
       <div className="flex items-center justify-between gap-2 px-4 pt-3">
-        <h3 className="t-section text-chrome">{t('Meetings')}</h3>
+        <h3 className="t-head">{t('Meetings')}</h3>
         <Button size="sm" onClick={() => setEditing({ time_zone: 'Europe/Budapest' })}><Plus size={11} aria-hidden="true" /> {t('Meeting')}</Button>
       </div>
       <p className="t-note px-4 pb-2 pt-1">
