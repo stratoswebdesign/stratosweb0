@@ -58,6 +58,7 @@ export function prefixOf(input: string): string | null {
 export async function createIssuer(v: { name: string; vat_status: 'aam' | 'vat'; prefixes: string[]; first_year: number }) {
   const { data, error } = await supabase.from('billing_issuers').insert(v).select('id').single();
   if (error) { console.error('[billing_issuers insert]', error.code); return { error: t('The issuer could not be saved.') }; }
+  window.dispatchEvent(new Event(ISSUER_MADE));
   return { id: (data as { id: string }).id };
 }
 
@@ -220,6 +221,7 @@ export function useBillingLedger(reloadToken = 0) {
   return { issuers, rows, state, reload: load };
 }
 
+const ISSUER_MADE = 'stratos:billing-issuer-made';
 let issuerAsked: Promise<boolean> | null = null;
 /** Whether this account invoices as anybody — decides if the Invoicing screen is in the menu. Asked once per page load. */
 export function useHasIssuer(enabled: boolean): boolean {
@@ -230,7 +232,10 @@ export function useHasIssuer(enabled: boolean): boolean {
       .then(({ count, error }) => !error && (count ?? 0) > 0, () => false);
     let live = true;
     void issuerAsked.then((v) => { if (live) setHas(v); });
-    return () => { live = false; };
+    // An issuer made on this page load (Settings) puts the item in the menu at once, without a reload.
+    const made = () => { issuerAsked = Promise.resolve(true); if (live) setHas(true); };
+    window.addEventListener(ISSUER_MADE, made);
+    return () => { live = false; window.removeEventListener(ISSUER_MADE, made); };
   }, [enabled]);
   return has;
 }
