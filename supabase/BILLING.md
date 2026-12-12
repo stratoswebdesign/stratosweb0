@@ -133,7 +133,9 @@ számla jóváírásaiból jön, ehhez nem kell külön bekapcsolni semmit.
    (`szamlazz`), a meglévő sorokat nem változtatja; a harmadik egy új táblát hoz létre
    (`billing_drafts`), máshoz nem nyúl.
 3. **Deploy.**
-4. **Számla Agent kulcs.** Számlázz.hu → Beállítások → Számla Agent kulcsok → új kulcs.
+4. **Számla Agent kulcs.** Számlázz.hu → **Vezérlőpult** (bal felső számla ikon) → az oldal
+   alján, a felhasználók alatt: **Számla Agent kulcsok** → a blokk jobb oldalán a kulcs ikon.
+   Csak fiókgazda vagy adminisztrátor látja (tudastar.szamlazz.hu/gyik/kulcs).
    A kulcsot csak te másolod be a Portálba, senki más nem látja.
 5. **Portál → Beállítások → Számlázz.hu.** Add meg a nevet, az ÁFA-státuszt (alanyi
    adómentes), az egyik számlaszámodat (ebből derül ki az előtag), az első évet és a kulcsot,
