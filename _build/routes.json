@@ -105,6 +105,11 @@
    "en": "work-kontyos.html",
    "de": "projekt-kontyos.html"
   },
+  "case-duna": {
+   "hu": "munka-duna-hajok.html",
+   "en": "work-duna-hajok.html",
+   "de": "projekt-duna-hajok.html"
+  },
   "blog": {
    "hu": "blog.html",
    "en": "blog.html",
@@ -312,6 +317,11 @@
    "en": "/en/work-kontyos",
    "de": "/de/projekt-kontyos"
   },
+  "case-duna": {
+   "hu": "/munka-duna-hajok",
+   "en": "/en/work-duna-hajok",
+   "de": "/de/projekt-duna-hajok"
+  },
   "blog": {
    "hu": "/blog",
    "en": "/en/blog",
@@ -439,6 +449,7 @@
   "case-o2": "summary",
   "case-reverb": "summary",
   "case-kontyos": "summary",
+  "case-duna": "summary",
   "blog": "full",
   "post-seo": "full",
   "post-arak": "full",

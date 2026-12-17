@@ -449,5 +449,8 @@ test('the breadcrumb trail matches the one the page renders', () => {
   // „Főoldal / Ajánlatkérés” (copy pack, G3) — every route but the homepage.
   // 104 on 2026-10-24: the Pest vármegye page went (second copy pack).
   // 107 on 2026-12-01: the Reverb Content case study, in three languages.
-  expect(withTrail, 'every route but the homepage renders a trail').toBe(107);
+  // 110 on 2026-12-02: the Kontyos Borház case study, in three languages
+  // (the count was not raised with it).
+  // 113 on 2026-12-17: the Duna Hajók case study, in three languages.
+  expect(withTrail, 'every route but the homepage renders a trail').toBe(113);
 });
