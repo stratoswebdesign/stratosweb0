@@ -395,6 +395,28 @@
      "url": "/de/projekt-kontyos"
     }
    }
+  },
+  {
+   "key": "case-duna",
+   "type": "case",
+   "published": null,
+   "langs": {
+    "hu": {
+     "title": "Duna Hajók: 3D-s weboldal egy győri hajóépítőnek | Stratos Webdesign",
+     "desc": "LiDAR-ral mért, kézzel újraépített 3D-s hajók egy fehér stúdióban, négy nyelven, keresőbarát oldalakon. A dunahajok.hu esettanulmánya.",
+     "url": "/munka-duna-hajok"
+    },
+    "en": {
+     "title": "Duna Hajók: a 3D website for a boatbuilder in Győr | Stratos Webdesign",
+     "desc": "Boats measured with LiDAR and rebuilt by hand in 3D, in a white studio, in four languages, on search-friendly pages. The dunahajok.hu case study.",
+     "url": "/en/work-duna-hajok"
+    },
+    "de": {
+     "title": "Duna Hajók: eine 3D-Website für einen Bootsbauer in Győr | Stratos Webdesign",
+     "desc": "Mit LiDAR vermessene, von Hand in 3D neu aufgebaute Boote in einem weißen Studio, in vier Sprachen, auf suchmaschinenfreundlichen Seiten. Die Fallstudie zu dunahajok.hu.",
+     "url": "/de/projekt-duna-hajok"
+    }
+   }
   }
  ]
 }

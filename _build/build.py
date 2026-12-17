@@ -58,6 +58,7 @@ SLUGS = {
     "case-o2":           {"hu": "munka-o2-tanacsado.html", "en": "work-o2-tanacsado.html",    "de": "projekt-o2-tanacsado.html"},
     "case-reverb":       {"hu": "munka-reverb-content.html", "en": "work-reverb-content.html", "de": "projekt-reverb-content.html"},
     "case-kontyos":      {"hu": "munka-kontyos.html",      "en": "work-kontyos.html",         "de": "projekt-kontyos.html"},
+    "case-duna":         {"hu": "munka-duna-hajok.html",   "en": "work-duna-hajok.html",      "de": "projekt-duna-hajok.html"},
     "blog":        {"hu": "blog.html",                     "en": "blog.html",                  "de": "blog.html"},
     "post-seo":       {"hu": "blog-google-elso-oldal.html",     "en": "blog-google-first-page.html",       "de": "blog-google-erste-seite.html"},
     "post-arak":      {"hu": "blog-weboldal-arak.html",         "en": "blog-website-cost.html",            "de": "blog-website-kosten.html"},
@@ -121,7 +122,7 @@ SERVICES = NAV_SERVICES + ("impact",)
 # The case studies and the articles are reachable from their index routes and
 # from the pages they belong to, not from the global navigation — a nav that
 # lists every leaf is a sitemap, not a navigation.
-CASES = ("case-rapidkert", "case-barbershop", "case-mentaltrening", "case-godatafusion", "case-honeygarden", "case-o2", "case-reverb", "case-kontyos")
+CASES = ("case-rapidkert", "case-barbershop", "case-mentaltrening", "case-godatafusion", "case-honeygarden", "case-o2", "case-reverb", "case-kontyos", "case-duna")
 
 # ---------------------------------------------------------- case-study status
 #
@@ -192,6 +193,11 @@ CASE_STATUS = {
     # the page. `summary` until the client has approved the figures, the named
     # third parties and the screenshots; then `full`.
     "case-kontyos": "summary",
+    # 2026-12-17: measurement, modelling, the 3D studio, content, search and
+    # the technical account, the timeline and the lessons are on the page,
+    # with three scroll videos of the live site. dunahajok.hu moved to its own
+    # address that day, so there are no results yet. `summary` until there are.
+    "case-duna": "summary",
 }
 
 

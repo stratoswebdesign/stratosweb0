@@ -631,9 +631,9 @@ main > section:last-child .launch:not(.launch--quiet) :focus-visible { outline-c
 
 /* ------------------------------------------------------------- media */
 .frame { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--c-bg-recess); }
-.frame img { width: 100%; height: auto; display: block; }
+.frame img, .frame video { width: 100%; height: auto; display: block; }
 .frame--shot { max-width: 920px; margin-inline: auto; overflow: visible; background: none; border-radius: 0; }
-.frame--shot img { border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--c-line), 0 30px 60px -48px rgba(20, 20, 19, 0.45); }
+.frame--shot img, .frame--shot video { border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--c-line), 0 30px 60px -48px rgba(20, 20, 19, 0.45); }
 .frame figcaption { margin-top: 0.75rem; font-size: var(--t-micro); color: var(--c-ink-2); text-transform: none; letter-spacing: 0.01em; }
 .shots { display: grid; gap: clamp(1.5rem, 4vw, 2.5rem); }
 @media (min-width: 900px) { .shots--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

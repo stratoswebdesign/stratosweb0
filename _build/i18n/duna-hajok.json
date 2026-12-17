@@ -1,0 +1,615 @@
+{
+ "_comment": "Duna Hajók esettanulmány (munka-duna-hajok.html) és a Munkáink-kártyája: HU egység -> [EN, DE]. A tulajdonos 2026-12-17-i csomagjából (duna-hajok.json, szoveg-en.md, szoveg-de.md), a build egységeire összerakva; a közös címkék (Szektor, Hova tovább …) az oldal meglévő fordításait viszik. A 02-es „A forma a hajóépítőé” tétel az ügyfél jóváhagyásáig nincs az oldalon.",
+ "Duna Hajók: 3D-s weboldal egy győri hajóépítőnek | Stratos Webdesign": [
+  "Duna Hajók: a 3D website for a boatbuilder in Győr | Stratos Webdesign",
+  "Duna Hajók: eine 3D-Website für einen Bootsbauer in Győr | Stratos Webdesign"
+ ],
+ "LiDAR-ral mért, kézzel újraépített 3D-s hajók egy fehér stúdióban, négy nyelven, keresőbarát oldalakon. A dunahajok.hu esettanulmánya.": [
+  "Boats measured with LiDAR and rebuilt by hand in 3D, in a white studio, in four languages, on search-friendly pages. The dunahajok.hu case study.",
+  "Mit LiDAR vermessene, von Hand in 3D neu aufgebaute Boote in einem weißen Studio, in vier Sprachen, auf suchmaschinenfreundlichen Seiten. Die Fallstudie zu dunahajok.hu."
+ ],
+ "<a href=\"index.html\">Főoldal</a> / <a href=\"munkaink.html\" data-transition=\"case-to-work\">Munkáink</a> / <b>Duna Hajók</b>": [
+  "<a href=\"index.html\">Home</a> / <a href=\"munkaink.html\" data-transition=\"case-to-work\">Work</a> / <b>Duna Hajók</b>",
+  "<a href=\"index.html\">Startseite</a> / <a href=\"munkaink.html\" data-transition=\"case-to-work\">Projekte</a> / <b>Duna Hajók</b>"
+ ],
+ "Duna Hajók — hajóépítés, Győr": [
+  "Duna Hajók — boatbuilding, Győr",
+  "Duna Hajók — Bootsbau, Győr"
+ ],
+ "Kézzel építik. <span class=\"sig\">Mi lemértük.</span>": [
+  "They build them by hand. <span class=\"sig\">We measured them.</span>",
+  "Von Hand gebaut. <span class=\"sig\">Von uns vermessen.</span>"
+ ],
+ "A Duna Hajók Győrben épít kézzel hajót: a Duna 6.1 két változatát, a nyitott Kadétot és a zárt Cabint. Egy ilyen hajót a vevő körbejár, mielőtt dönt. Mi a bemutatóteremben LiDAR-ral lemértük mindkettőt, a mérésből újraépítettük őket, és a főoldalt fehér stúdióvá tettük: a látogató itt választ, aztán görgetve körbejárja a hajót. Mellé négy nyelven, keresőbarát oldalakon került a márka története, a mesterség és a Suzuki Marine márkakereskedés.": [
+  "Duna Hajók builds boats by hand in Győr: the two versions of the Duna 6.1, the open Kadét and the closed Cabin. A buyer walks round a boat like this before deciding. We measured both with LiDAR in the showroom, rebuilt them from the measurements, and turned the home page into a white studio where the visitor chooses one, then scrolls round it. Alongside it, in four languages and on pages search engines can read: the brand's story, the craft and the Suzuki Marine dealership.",
+  "Duna Hajók baut in Győr Boote von Hand: die zwei Versionen der Duna 6.1, die offene Kadét und die geschlossene Cabin. Ein solches Boot umrundet der Käufer, bevor er sich entscheidet. Wir haben beide im Showroom mit LiDAR vermessen, aus den Messungen neu aufgebaut und die Startseite zu einem weißen Studio gemacht: Hier wählt der Besucher ein Boot und umrundet es dann scrollend. Dazu kamen, in vier Sprachen und auf suchmaschinenfreundlichen Seiten, die Geschichte der Marke, das Handwerk und der Suzuki-Marine-Vertragshandel."
+ ],
+ "<span>Webdesign</span><span>Egyedi fejlesztés</span><span>3D-s szkennelés</span><span>Interaktív webélmény</span><span>Keresőoptimalizálás</span><span>Négy nyelv</span>": [
+  "<span>Web design</span><span>Custom development</span><span>3D scanning</span><span>Interactive web experience</span><span>SEO</span><span>Four languages</span>",
+  "<span>Webdesign</span><span>Individuelle Entwicklung</span><span>3D-Scan</span><span>Interaktives Weberlebnis</span><span>SEO</span><span>Vier Sprachen</span>"
+ ],
+ "<span><b>Szektor</b> hajóépítés, Suzuki Marine márkakereskedés és szerviz</span> <span><b>Amit készítettünk</b> 3D-s szkennelés és modellezés, weboldal, interaktív 3D-s stúdió, négynyelvű tartalom, keresőoptimalizálás, domain-átállás</span> <span><b>Időtartam</b> 2026. augusztus – december, élesítés: 2026. december 17.</span> <span><b>Nyelv</b> magyar, angol, német, francia</span> <span><b>Élő cím</b> <a href=\"https://dunahajok.hu/\" target=\"_blank\" rel=\"noopener\">dunahajok.hu</a></span>": [
+  "<span><b>Sector</b> boatbuilding, Suzuki Marine dealership and service</span> <span><b>What we made</b> 3D scanning and modelling, website, interactive 3D studio, content in four languages, SEO, domain move</span> <span><b>Duration</b> August – December 2026, live on 17 December 2026</span> <span><b>Languages</b> Hungarian, English, German, French</span> <span><b>Live at</b> <a href=\"https://dunahajok.hu/\" target=\"_blank\" rel=\"noopener\">dunahajok.hu</a></span>",
+  "<span><b>Branche</b> Bootsbau, Suzuki-Marine-Vertragshändler und Service</span> <span><b>Was wir gemacht haben</b> 3D-Scan und Modellierung, Website, interaktives 3D-Studio, Inhalte in vier Sprachen, Suchmaschinenoptimierung, Domainumzug</span> <span><b>Dauer</b> August – Dezember 2026, live seit 17. Dezember 2026</span> <span><b>Sprachen</b> Ungarisch, Englisch, Deutsch, Französisch</span> <span><b>Live unter</b> <a href=\"https://dunahajok.hu/\" target=\"_blank\" rel=\"noopener\">dunahajok.hu</a></span>"
+ ],
+ "A dunahajok.hu nyitóképernyője: törtfehér stúdióban lebeg a Duna 6.1 két változata, balra a nyitott Kadét teakfa fedélzettel és világoskék-fehér testtel, jobbra a fekete-fehér Cabin, mögöttük a „Válassz magadnak hajót” cím, alul a két hajó neve és a „Megnézem” gombok.": [
+  "The opening screen of dunahajok.hu: the two versions of the Duna 6.1 float in an off-white studio, the open Kadét with its teak deck on the left, the black-and-white Cabin on the right, the title “Válassz magadnak hajót” (Choose your boat) behind them, and the boats' names with “Megnézem” (View) buttons below.",
+  "Der Startbildschirm von dunahajok.hu: In einem gebrochen weißen Studio schweben die zwei Versionen der Duna 6.1, links die offene Kadét mit Teakdeck, rechts die schwarz-weiße Cabin, dahinter der Titel „Válassz magadnak hajót“ (Wählen Sie Ihr Boot), darunter die Namen der Boote und die Schaltflächen „Megnézem“ (Ansehen)."
+ ],
+ "Nyitóképernyő · dunahajok.hu": [
+  "Opening screen · dunahajok.hu",
+  "Startbildschirm · dunahajok.hu"
+ ],
+ "Egy hajót körbejárnak, <span class=\"sig\">mielőtt megveszik.</span>": [
+  "A boat gets walked round <span class=\"sig\">before it is bought.</span>",
+  "Ein Boot wird umrundet, <span class=\"sig\">bevor man es kauft.</span>"
+ ],
+ "A Duna Hajók 1991-ben asztalosműhelyként indult egy győri garázsban. 2016-ban döntöttek úgy, hogy saját hajót terveznek, és 2020-ban elkészült a Duna 6.1. A Cabin 2023-ban elnyerte a BIG SEE Product Design Awardot, a Kadét ugyanabban az évben második lett a Budapest Boat Show újdonságpályázatán.": [
+  "Duna Hajók started in 1991 as a joinery workshop in a garage in Győr. In 2016 they decided to design a boat of their own, and in 2020 the Duna 6.1 was finished. In 2023 the Cabin won the BIG SEE Product Design Award, and the same year the Kadét came second in the Budapest Boat Show's new-product competition.",
+  "Duna Hajók begann 1991 als Tischlerwerkstatt in einer Garage in Győr. 2016 fiel die Entscheidung, ein eigenes Boot zu konstruieren, und 2020 war die Duna 6.1 fertig. 2023 gewann die Cabin den BIG SEE Product Design Award, und im selben Jahr wurde die Kadét Zweite im Neuheitenwettbewerb der Budapest Boat Show."
+ ],
+ "A hajó minősége a részletekben van: a kézzel rakott teakfa fedélzetben, a kétszínű fényezés osztóvonalában, a Cabin hajótestbe engedett üvegsávjában. Ezt a vevő a bemutatóteremben a saját szemével nézi meg. Egy fotógalériában ugyanez lapos marad.": [
+  "The boat's quality is in the details: the hand-laid teak deck, the dividing line of the two-tone paint, the band of glass let into the Cabin's hull. A buyer looks at that with their own eyes in the showroom. In a photo gallery the same thing stays flat.",
+  "Die Qualität des Bootes steckt in den Details: im von Hand verlegten Teakdeck, in der Trennlinie der zweifarbigen Lackierung, im Glasband, das in den Rumpf der Cabin eingelassen ist. Das sieht sich der Käufer im Showroom mit eigenen Augen an. In einer Fotogalerie bleibt dasselbe flach."
+ ],
+ "Közben az oldalnak három üzletágat kellett elvinnie egy márka alatt: a hajóépítést, a Suzuki Marine márkakereskedést és szervizt, és a hajófelújítást. A hajók 2020 óta öt országban jártak kiállításon, ezért négy nyelvre volt szükség.": [
+  "The site also had to carry three businesses under one brand: boatbuilding, the Suzuki Marine dealership and service, and boat refits. The boats have been shown in five countries since 2020, so it needed four languages.",
+  "Zugleich musste die Website drei Geschäftsbereiche unter einer Marke tragen: den Bootsbau, den Suzuki-Marine-Vertragshandel mit Service und die Bootsrestaurierung. Die Boote waren seit 2020 in fünf Ländern auf Ausstellungen, daher brauchte es vier Sprachen."
+ ],
+ "Amit elveknek választottunk": [
+  "The principles we chose",
+  "Die Prinzipien, die wir gewählt haben"
+ ],
+ "Ami a képernyőn van, azt megmértük": [
+  "What is on screen was measured",
+  "Was auf dem Bildschirm ist, haben wir gemessen"
+ ],
+ "A modellek a valódi hajókról készült mérésből épültek, nem rajz vagy kép alapján.": [
+  "The models were built from measurements of the real boats, not from drawings or pictures.",
+  "Die Modelle entstanden aus Messungen der echten Boote, nicht nach Zeichnungen oder Bildern."
+ ],
+ "A fotó dönt": [
+  "The photo decides",
+  "Das Foto entscheidet"
+ ],
+ "Egy alkatrész csak akkor maradt, ha a valódi fénykép mellett, ugyanabból a kameraállásból is megállta a helyét.": [
+  "A part stayed only if it held up next to a real photograph, from the same camera position.",
+  "Ein Teil blieb nur, wenn es neben einem echten Foto aus derselben Kameraposition bestand."
+ ],
+ "Amit nem tudunk hitelesen, azt kihagyjuk": [
+  "What we can't show truthfully, we leave out",
+  "Was wir nicht wahrheitsgetreu zeigen können, lassen wir weg"
+ ],
+ "Víz nincs az oldalon. A képernyőn csak találgatás lenne.": [
+  "There is no water on the site. On a screen it would only be a guess.",
+  "Auf der Website gibt es kein Wasser. Auf dem Bildschirm wäre es nur geraten."
+ ],
+ "Előbb a szöveg, aztán a 3D": [
+  "Words first, then 3D",
+  "Erst der Text, dann 3D"
+ ],
+ "Minden oldal kész HTML-ként érkezik. A kereső és a lassú telefon is olvassa, mielőtt a 3D betöltene.": [
+  "Every page arrives as finished HTML. Search engines and slow phones read it before the 3D has loaded.",
+  "Jede Seite kommt als fertiges HTML an. Suchmaschinen und langsame Handys lesen sie, bevor das 3D geladen ist."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">02</span><span class=\"smark__t\">Mérés és modellezés</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">02</span><span class=\"smark__t\">Measuring and modelling</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">02</span><span class=\"smark__t\">Messung und Modellierung</span>"
+ ],
+ "Telefonnal mértük, <span class=\"sig\">kézzel építettük újra.</span>": [
+  "Measured with a phone, <span class=\"sig\">rebuilt by hand.</span>",
+  "Mit dem Handy vermessen, <span class=\"sig\">von Hand neu aufgebaut.</span>"
+ ],
+ "2026. december 3-án a győri bemutatóteremben egy telefon LiDAR-érzékelőjével szkenneltük be a két hajót, egyszer kívülről, egyszer a kokpitból. A szkennelés pontfelhő: minden pont egy hely és egy szín, ahonnan a fény visszaért a hajóról.": [
+  "On 3 December 2026 we scanned both boats in the Győr showroom with a phone's LiDAR sensor, once from outside and once from the cockpit. A scan is a point cloud: every point is a place and a colour where light came back from the boat.",
+  "Am 3. Dezember 2026 haben wir beide Boote im Showroom in Győr mit dem LiDAR-Sensor eines Handys gescannt, einmal von außen und einmal aus dem Cockpit. Ein Scan ist eine Punktwolke: Jeder Punkt ist ein Ort und eine Farbe, wo Licht vom Boot zurückkam."
+ ],
+ "Pontfelhőt nem lehet a weben hajóként mutatni: túl nagy, és nincs benne se él, se felület. A mért formákból ezért kézzel építettük újra mindkét hajót, alkatrészről alkatrészre.": [
+  "A point cloud can't be shown on the web as a boat: it is too large and has no edges or surfaces. So we rebuilt both boats by hand from the measured forms, part by part.",
+  "Eine Punktwolke lässt sich im Web nicht als Boot zeigen: Sie ist zu groß und hat weder Kanten noch Flächen. Deshalb haben wir beide Boote aus den gemessenen Formen von Hand neu aufgebaut, Teil für Teil."
+ ],
+ "Az „Így készült” oldal görgetés közben: a Kadét pontfelhője, a 39 szelvény, a fény, a betűk, a felhasznált könyvtárak és a készítők.": [
+  "The Colophon page while scrolling: the Kadét's point cloud, the 39 sections, the light, the typefaces, the libraries used and the credits.",
+  "Die Kolophon-Seite beim Scrollen: die Punktwolke der Kadét, die 39 Spanten, das Licht, die Schriften, die verwendeten Bibliotheken und die Mitwirkenden."
+ ],
+ "Így készült · pontfelhő, szelvények, készítők, görgetve": [
+  "Colophon · point cloud, sections, credits, scrolled",
+  "Kolophon · Punktwolke, Spanten, Mitwirkende, gescrollt"
+ ],
+ "Metszetben olvasva": [
+  "Read in section",
+  "Im Schnitt gelesen"
+ ],
+ "Minden alkatrész előtt átvágtuk a pontfelhőt, és a formát a metszetből olvastuk le, nem a felszínéről.": [
+  "Before each part we cut the point cloud and read the form from the section, not from its surface.",
+  "Vor jedem Teil haben wir die Punktwolke geschnitten und die Form aus dem Schnitt abgelesen, nicht von ihrer Oberfläche."
+ ],
+ "Ahol a szkenner bizonytalan": [
+  "Where the scanner is unsure",
+  "Wo der Scanner unsicher ist"
+ ],
+ "Fényes lakkon és üvegen a LiDAR téved. Ott a fotók döntöttek, több kameraállásból összevetve.": [
+  "LiDAR gets gloss lacquer and glass wrong. There the photos decided, compared from several camera positions.",
+  "Auf Glanzlack und Glas irrt LiDAR. Dort entschieden die Fotos, verglichen aus mehreren Kamerapositionen."
+ ],
+ "Két oldal, egy forma": [
+  "Two sides, one form",
+  "Zwei Seiten, eine Form"
+ ],
+ "A szkennelés pár centis eltéréseit nem építettük be: a két oldal egymás tükörképe, ahogy a valódi hajón.": [
+  "We didn't build in the scan's few centimetres of difference: the two sides mirror each other, as on the real boat.",
+  "Die wenigen Zentimeter Abweichung des Scans haben wir nicht übernommen: Die beiden Seiten spiegeln einander, wie beim echten Boot."
+ ],
+ "Előre kiszámolt árnyékolás": [
+  "Shading worked out in advance",
+  "Schattierung im Voraus berechnet"
+ ],
+ "A hajók belső árnyékait előre kiszámoltuk, így ezt nem a látogató telefonjának kell elvégeznie.": [
+  "The boats' inner shadows were calculated beforehand, so the visitor's phone doesn't have to.",
+  "Die inneren Schatten der Boote wurden vorab berechnet, damit das Handy des Besuchers es nicht tun muss."
+ ],
+ "Kis letöltés, veszteség nélkül": [
+  "A small download, without loss",
+  "Kleiner Download, verlustfrei"
+ ],
+ "A két hajó modelljei az árnyékolással együtt tömörítve kb. 7 MB-ot töltenek le, és a böngésző bájtra ugyanazt csomagolja ki.": [
+  "Both boats' models, shading included, come to about 7 MB compressed, and the browser unpacks them byte for byte.",
+  "Die Modelle beider Boote laden mit Schattierung komprimiert rund 7 MB, und der Browser entpackt sie Byte für Byte."
+ ],
+ "Az „Így készült” oldal első szakasza: balra a „Megszkenneltük a hajóinkat” cím és a szkennelés leírása, jobbra a Kadét pontfelhője a bemutatóterem nélkül, alul a kirajzolt pontok száma és a szkennelés dátuma, 2026-12-03, Győr.": [
+  "The first section of the Colophon: on the left the title “Megszkenneltük a hajóinkat” (We scanned our boats) and a description of the scan, on the right the Kadét's point cloud without the showroom, and below it the number of points drawn and the scan date, 2026-12-03, Győr.",
+  "Der erste Abschnitt des Kolophons: links der Titel „Megszkenneltük a hajóinkat“ (Wir haben unsere Boote gescannt) und die Beschreibung des Scans, rechts die Punktwolke der Kadét ohne den Showroom, darunter die Zahl der gezeichneten Punkte und das Scandatum, 2026-12-03, Győr."
+ ],
+ "Így készült · a Kadét pontfelhője, 317 859 pont": [
+  "Colophon · the Kadét's point cloud, 317,859 points",
+  "Kolophon · die Punktwolke der Kadét, 317.859 Punkte"
+ ],
+ "Az „Így készült” oldal „39 szelvény” szakasza: a Kadét pontfelhője harminckilenc keresztsíkra rendezve, mellette a magyarázat és „A vonalak” link.": [
+  "The “39 szelvény” (39 sections) part of the Colophon: the Kadét's point cloud gathered onto thirty-nine cross-sections, with the explanation and a link to the lines.",
+  "Der Abschnitt „39 szelvény“ (39 Spanten) des Kolophons: die Punktwolke der Kadét auf neununddreißig Querschnitte gesammelt, daneben die Erklärung und ein Link zu den Linien."
+ ],
+ "Így készült · a pontfelhő 39 szelvényben": [
+  "Colophon · the point cloud in 39 sections",
+  "Kolophon · die Punktwolke in 39 Spanten"
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">03</span><span class=\"smark__t\">Stúdió és webélmény</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">03</span><span class=\"smark__t\">Studio and web experience</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">03</span><span class=\"smark__t\">Studio und Web-Erlebnis</span>"
+ ],
+ "Fehér stúdió, két hajó, <span class=\"sig\">egy kérdés.</span>": [
+  "A white studio, two boats, <span class=\"sig\">one question.</span>",
+  "Ein weißes Studio, zwei Boote, <span class=\"sig\">eine Frage.</span>"
+ ],
+ "A főoldal egyetlen kérdés: „Válassz magadnak hajót”. A két hajó a fehér teremben lebeg, és ha az egér föléjük ér, megemelkednek. Az első változatban a hajó még a folyón állt. Decemberben kivettük a vízből, mert a víz a képernyőn csak díszlet lett volna.": [
+  "The home page is a single question: “Choose your boat”. The two boats float in a white room and lift when the pointer reaches them. In the first version the boat stood on the river. In December we took it out of the water, because on screen the water would only have been scenery.",
+  "Die Startseite ist eine einzige Frage: „Wählen Sie Ihr Boot“. Die zwei Boote schweben im weißen Raum und heben sich, wenn der Mauszeiger sie erreicht. In der ersten Version lag das Boot noch auf dem Fluss. Im Dezember haben wir es aus dem Wasser genommen, denn auf dem Bildschirm wäre das Wasser nur Kulisse gewesen."
+ ],
+ "A választás után a hajó betölti a képet, a terem elsötétül, egy fénycsík fut végig a mennyezeten, és felkapcsolnak a lámpák. Innen a görgetés vezeti a kamerát.": [
+  "Once a boat is chosen it fills the screen, the room goes dark, a strip of light runs along the ceiling and the lamps come on. From there the scroll moves the camera.",
+  "Nach der Wahl füllt das Boot das Bild, der Raum wird dunkel, ein Lichtstreifen läuft die Decke entlang, und die Lampen gehen an. Von da an führt das Scrollen die Kamera."
+ ],
+ "A dunahajok.hu főoldala görgetés közben: a két hajó a fehér stúdióban, a Kadét kiválasztása, a sötét belépő a fénycsíkkal, a körbejárás tíz beállítása és a galéria gyűrűje.": [
+  "The dunahajok.hu home page while scrolling: the two boats in the white studio, choosing the Kadét, the dark opening with its strip of light, the ten shots of the walk round and the gallery ring.",
+  "Die Startseite von dunahajok.hu beim Scrollen: die zwei Boote im weißen Studio, die Wahl der Kadét, der dunkle Auftakt mit dem Lichtstreifen, die zehn Einstellungen des Rundgangs und der Galerie-Ring."
+ ],
+ "Főoldal · választás, belépő, körbejárás, galéria": [
+  "Home page · the choice, the opening, the walk round, the gallery",
+  "Startseite · Auswahl, Auftakt, Rundgang, Galerie"
+ ],
+ "Körbejárás görgetéssel": [
+  "A walk round by scrolling",
+  "Rundgang per Scrollen"
+ ],
+ "Hajónként tíz beállítás, mindegyik mellett egy-két mondat arról, amit a kamera lát: a teakfa fedélzet, az osztóvonal, az analóg órák, a taton a plató.": [
+  "Ten shots per boat, each with a sentence or two about what the camera sees: the teak deck, the dividing line, the analogue gauges, the platform at the stern.",
+  "Zehn Einstellungen pro Boot, jede mit ein, zwei Sätzen zu dem, was die Kamera sieht: das Teakdeck, die Trennlinie, die analogen Instrumente, die Plattform am Heck."
+ ],
+ "A galéria gyűrűből indul": [
+  "The gallery starts as a ring",
+  "Die Galerie beginnt als Ring"
+ ],
+ "A körbejárás végén a fotók gyűrűbe rendeződnek, aztán oldalra futnak: a Kadétnál 16, a Cabinnál 24 kép, vázlattól a vízig.": [
+  "At the end of the walk the photos gather into a ring, then run sideways: 16 for the Kadét, 24 for the Cabin, from sketch to water.",
+  "Am Ende des Rundgangs ordnen sich die Fotos zu einem Ring und laufen dann seitwärts: 16 bei der Kadét, 24 bei der Cabin, von der Skizze bis aufs Wasser."
+ ],
+ "Öt réteg, egy hajó": [
+  "Five layers, one boat",
+  "Fünf Schichten, ein Boot"
+ ],
+ "A második felvonásban a hajó szétnyílik: hajótest, fedélzet, fa, fém, üveg. A rétegekből vonalrajz lesz, a vonalrajzból a hajók útjának térképe.": [
+  "In the second act the boat opens up: hull, deck, wood, metal, glass. The layers become the lines plan, and the lines plan becomes the map of where the boats have been.",
+  "Im zweiten Akt öffnet sich das Boot: Rumpf, Deck, Holz, Metall, Glas. Aus den Schichten wird der Linienriss, aus dem Linienriss die Karte der Reisen der Boote."
+ ],
+ "Úton, térképen": [
+  "On the road, on a map",
+  "Unterwegs, auf der Karte"
+ ],
+ "14 kiállítás, tárlat és díjátadó 2020 és 2026 között, öt országban, időrendben összekötve.": [
+  "14 boat shows, exhibitions and award ceremonies between 2020 and 2026, in five countries, joined in order.",
+  "14 Bootsmessen, Ausstellungen und Preisverleihungen zwischen 2020 und 2026, in fünf Ländern, in zeitlicher Folge verbunden."
+ ],
+ "Hang, ha kéred": [
+  "Sound, if you want it",
+  "Ton, wenn Sie ihn wollen"
+ ],
+ "A fejlécben bekapcsolható hang a böngészőben születik: öt szintetizált hang, hangfájl nélkül. Alapból ki van kapcsolva.": [
+  "The sound you can switch on in the header is made in the browser: five synthesised sounds, no audio files. It is off by default.",
+  "Der Ton, den man in der Kopfzeile einschaltet, entsteht im Browser: fünf synthetisierte Klänge, keine Audiodateien. Standardmäßig ist er aus."
+ ],
+ "Mozgás csak annak, aki kéri": [
+  "Motion only for those who want it",
+  "Bewegung nur für alle, die sie wollen"
+ ],
+ "Ha a látogató telefonján be van kapcsolva a mozgáscsökkentés, a pontfelhő állókép lesz, és a görgetés csak az oldalt mozgatja.": [
+  "If the visitor's device asks for reduced motion, the point cloud becomes a still and the scroll moves only the page.",
+  "Hat der Besucher auf seinem Gerät reduzierte Bewegung eingestellt, wird die Punktwolke zum Standbild, und das Scrollen bewegt nur die Seite."
+ ],
+ "A Cabin a sötét stúdióban: a hajót egyetlen, a mennyezeten végigfutó fénycsík világítja meg, a teakfa fedélzet és a fekete-fehér test kiemelkedik a sötétből.": [
+  "The Cabin in the dark studio, lit by a single strip of light running along the ceiling; the teak deck and the black-and-white hull stand out from the dark.",
+  "Die Cabin im dunklen Studio, beleuchtet von einem einzigen Lichtstreifen, der die Decke entlangläuft; Teakdeck und schwarz-weißer Rumpf heben sich aus dem Dunkel ab."
+ ],
+ "A belépő · sötét terem, egy fénycsík": [
+  "The opening · a dark room, one strip of light",
+  "Der Auftakt · ein dunkler Raum, ein Lichtstreifen"
+ ],
+ "A körbejárás egyik beállítása: a Kadét felülről, ferdén, a kézzel rakott teakfa fedélzettel és a világoskék ülésekkel, balra fent a „Kézzel rakott teakfa” cím és egy mutatóvonal a fedélzetre.": [
+  "One shot of the walk round: the Kadét from above at an angle, with its hand-laid teak deck and pale blue seats, the title “Kézzel rakott teakfa” (Hand-laid teak) at top left and a leader line to the deck.",
+  "Eine Einstellung des Rundgangs: die Kadét schräg von oben, mit ihrem von Hand verlegten Teakdeck und den hellblauen Sitzen, links oben der Titel „Kézzel rakott teakfa“ (Von Hand verlegtes Teak) und eine Hinweislinie zum Deck."
+ ],
+ "Körbejárás · Kadét, kézzel rakott teakfa": [
+  "The walk round · Kadét, hand-laid teak",
+  "Rundgang · Kadét, von Hand verlegtes Teak"
+ ],
+ "A körbejárás egyik beállítása: a Cabin oldala közelről, a fekete-fehér hajótestbe engedett sötét üvegsávval, balra „A testbe engedett üvegsáv” cím és rövid leírás.": [
+  "One shot of the walk round: the side of the Cabin close up, with the dark band of glass let into the black-and-white hull, the title “A testbe engedett üvegsáv” (The glass band in the hull) and a short description on the left.",
+  "Eine Einstellung des Rundgangs: die Seite der Cabin aus der Nähe, mit dem dunklen Glasband im schwarz-weißen Rumpf, links der Titel „A testbe engedett üvegsáv“ (Das in den Rumpf eingelassene Glasband) und eine kurze Beschreibung."
+ ],
+ "Körbejárás · Cabin, a testbe engedett üvegsáv": [
+  "The walk round · Cabin, the glass band in the hull",
+  "Rundgang · Cabin, das Glasband im Rumpf"
+ ],
+ "A körbejárás végén a Kadét fotói kör alakban rendeződnek a fehér háttéren, mielőtt oldalra futó galériává nyílnak.": [
+  "At the end of the walk round the Kadét's photos gather into a circle on the white ground, before opening into a gallery that runs sideways.",
+  "Am Ende des Rundgangs ordnen sich die Fotos der Kadét auf dem weißen Grund zu einem Kreis, bevor sie sich zu einer seitwärts laufenden Galerie öffnen."
+ ],
+ "Galéria · a fotók gyűrűben": [
+  "Gallery · the photos in a ring",
+  "Galerie · die Fotos im Ring"
+ ],
+ "A dunahajok.hu második felvonása görgetés közben: az 1991-es és a 2016-os mondat, az öt rétegre szétnyíló hajó, a vonalrajz, a hajók útja a térképen 2020 és 2026 között, a díjak és a „Nézd meg élőben” zárókép.": [
+  "The second act of dunahajok.hu while scrolling: the 1991 and 2016 sentence, the boat opening into five layers, the lines plan, the boats' travels on the map from 2020 to 2026, the awards and the closing “Nézd meg élőben” (See it in person) screen.",
+  "Der zweite Akt von dunahajok.hu beim Scrollen: der Satz über 1991 und 2016, das Boot, das sich in fünf Schichten öffnet, der Linienriss, die Reisen der Boote auf der Karte von 2020 bis 2026, die Auszeichnungen und das Schlussbild „Nézd meg élőben“ (Live ansehen)."
+ ],
+ "Második felvonás · rétegek, vonalrajz, térkép, díjak": [
+  "Second act · layers, lines plan, map, awards",
+  "Zweiter Akt · Schichten, Linienriss, Karte, Auszeichnungen"
+ ],
+ "A Kadét szétnyitott rétegekben: alul a hajótest, felette a fedélzet, a teakfa, a rozsdamentes acél és az üveg, mindegyik mellett a neve és az anyaga.": [
+  "The Kadét opened into layers: the hull at the bottom, above it the deck, the teak, the stainless steel and the glass, each with its name and material.",
+  "Die Kadét in Schichten geöffnet: unten der Rumpf, darüber Deck, Teak, Edelstahl und Glas, jeweils mit Name und Material."
+ ],
+ "Második felvonás · öt réteg, egy hajó": [
+  "Second act · five layers, one boat",
+  "Zweiter Akt · fünf Schichten, ein Boot"
+ ],
+ "„Egy test, két hajó.” cím és a Duna 6.1 egyszerűsített vonalrajza oldalnézetben, felülnézetben és szelvényekben, adattáblával.": [
+  "The title “Egy test, két hajó.” (One hull, two boats.) and the simplified lines plan of the Duna 6.1 in side view, plan view and sections, with a data table.",
+  "Der Titel „Egy test, két hajó.“ (Ein Rumpf, zwei Boote.) und der vereinfachte Linienriss der Duna 6.1 in Seitenansicht, Draufsicht und Spanten, mit Datentabelle."
+ ],
+ "Második felvonás · a vonalrajz": [
+  "Second act · the lines plan",
+  "Zweiter Akt · der Linienriss"
+ ],
+ "„Úton.” cím és Közép-Európa térképe a Duna vonalával: Győrből kék ívek vezetnek a kiállítások és díjátadók helyszíneire, Ljubljanától Szófiáig.": [
+  "The title “Úton.” (On the road.) and a map of Central Europe with the line of the Danube: blue arcs lead from Győr to the boat shows and award ceremonies, from Ljubljana to Sofia.",
+  "Der Titel „Úton.“ (Unterwegs.) und eine Karte Mitteleuropas mit dem Lauf der Donau: Blaue Bögen führen von Győr zu den Bootsmessen und Preisverleihungen, von Ljubljana bis Sofia."
+ ],
+ "Második felvonás · Úton, 2020–2026": [
+  "Second act · On the road, 2020–2026",
+  "Zweiter Akt · Unterwegs, 2020–2026"
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">04</span><span class=\"smark__t\">Tartalom és szerkezet</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">04</span><span class=\"smark__t\">Content and structure</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">04</span><span class=\"smark__t\">Inhalt und Struktur</span>"
+ ],
+ "Öt oldal, <span class=\"sig\">négy nyelv.</span>": [
+  "Five pages, <span class=\"sig\">four languages.</span>",
+  "Fünf Seiten, <span class=\"sig\">vier Sprachen.</span>"
+ ],
+ "A menüben öt pont van: Mesterség, Történet, Suzuki Marine, Projektek, Kapcsolat. Hajónként külön aloldal nincs: a hajókat a főoldal mutatja, minden más egy-egy oldal saját szakasza.": [
+  "The menu has five items: Craft, Story, Suzuki Marine, Projects, Contact. There is no separate page per boat: the home page shows the boats, and everything else is a section of one of the pages.",
+  "Das Menü hat fünf Punkte: Handwerk, Geschichte, Suzuki Marine, Projekte, Kontakt. Eine eigene Seite je Boot gibt es nicht: Die Boote zeigt die Startseite, alles andere ist ein Abschnitt einer der Seiten."
+ ],
+ "Három telefonos képernyő világos alapon: balra a főoldal a két egymás alatti hajóval, középen a körbejárásból a Kadét teakfa fedélzete, jobbra az „Így készült” oldal a pontfelhővel.": [
+  "Three phone screens on a light ground: on the left the home page with the two boats one above the other, in the middle the Kadét's teak deck from the walk round, on the right the Colophon with the point cloud.",
+  "Drei Handybildschirme auf hellem Grund: links die Startseite mit den zwei Booten übereinander, in der Mitte das Teakdeck der Kadét aus dem Rundgang, rechts das Kolophon mit der Punktwolke."
+ ],
+ "Telefonon · nyitókép, körbejárás, Így készült": [
+  "On a phone · opening screen, walk round, Colophon",
+  "Auf dem Handy · Startbildschirm, Rundgang, Kolophon"
+ ],
+ "Díjak forrással": [
+  "Awards with sources",
+  "Preise mit Quelle"
+ ],
+ "A Történet oldalon minden díj mellett ott az év, a hajó, a helyezés és a forrás linkje.": [
+  "On the Story page every award carries its year, the boat, the placing and a link to the source.",
+  "Auf der Seite Geschichte stehen bei jedem Preis das Jahr, das Boot, die Platzierung und ein Link zur Quelle."
+ ],
+ "Mesterség anyagonként": [
+  "Craft, material by material",
+  "Handwerk, Material für Material"
+ ],
+ "Laminált hajótest, ragasztott fedélzet, kézzel gyártott teakfa, üvegsáv, rozsdamentes acél, a műhely saját fotóival.": [
+  "Laminated hull, bonded deck, handmade teak, glass band, stainless steel, with the workshop's own photos.",
+  "Laminierter Rumpf, verklebtes Deck, handgefertigtes Teak, Glasband, Edelstahl, mit den eigenen Fotos der Werkstatt."
+ ],
+ "Az árlista, ahogy a Suzuki kiadja": [
+  "The price list as Suzuki publishes it",
+  "Die Preisliste, wie Suzuki sie herausgibt"
+ ],
+ "A márkakereskedés oldalán a Suzuki kétoldalas árlistája nagyítható nézőben, alatta kereső. Külön oldalt kapott a motorkínálat, a szerviz és téliesítés, és a galéria.": [
+  "On the dealership pages, Suzuki's two-page price list in a viewer that zooms, with a search under it. The engines, service and winterising, and the gallery each got their own page.",
+  "Auf den Seiten des Vertragshändlers die zweiseitige Preisliste von Suzuki in einem zoombaren Viewer, darunter eine Suche. Motoren, Service und Einwinterung sowie die Galerie bekamen je eine eigene Seite."
+ ],
+ "Projektek és napló": [
+  "Projects and journal",
+  "Projekte und Journal"
+ ],
+ "A Hableány teraszának átépítése saját oldalt kapott, a napló három cikkel indult.": [
+  "The rebuild of the Hableány's terrace has its own page, and the journal started with three articles.",
+  "Der Umbau der Terrasse der Hableány hat eine eigene Seite, das Journal startete mit drei Artikeln."
+ ],
+ "Egyéni bemutató": [
+  "A private viewing",
+  "Private Besichtigung"
+ ],
+ "A főoldal végéről és a díjak mellől is az egyéni bemutató egyeztetése vezet tovább, egy rövid űrlappal.": [
+  "From the end of the home page and from beside the awards, the next step is booking a private viewing, with a short form.",
+  "Vom Ende der Startseite und neben den Preisen führt der nächste Schritt zur Vereinbarung einer privaten Besichtigung, mit einem kurzen Formular."
+ ],
+ "Négy betűtípus, négy feladat": [
+  "Four typefaces, four jobs",
+  "Vier Schriften, vier Aufgaben"
+ ],
+ "Fraunces a címekhez, Instrument Serif a dőlthöz, Archivo a folyó szöveghez, IBM Plex Mono a számokhoz.": [
+  "Fraunces for titles, Instrument Serif for italics, Archivo for running text, IBM Plex Mono for numbers.",
+  "Fraunces für Titel, Instrument Serif für Kursives, Archivo für den Fließtext, IBM Plex Mono für Zahlen."
+ ],
+ "A Történet oldal díjszakasza: „Díjak és elismerések” cím, alatta „Hatméteres győri hajónk megnyerte a kategóriáját Ljubljanában”, és a 2023-as BIG SEE Product Design Award forráslinkkel.": [
+  "The awards part of the Story page: the title “Díjak és elismerések” (Awards and recognition), the line about winning the category in Ljubljana, and the 2023 BIG SEE Product Design Award with a link to the source.",
+  "Der Preisabschnitt der Seite Geschichte: der Titel „Díjak és elismerések“ (Preise und Auszeichnungen), darunter „Hatméteres győri hajónk megnyerte a kategóriáját Ljubljanában“ (Unser sechs Meter langes Boot aus Győr gewann in Ljubljana seine Kategorie) und der BIG SEE Product Design Award 2023 mit Link zur Quelle."
+ ],
+ "Történet · díjak és elismerések": [
+  "Story · awards and recognition",
+  "Geschichte · Preise und Auszeichnungen"
+ ],
+ "A Suzuki Marine árlista-oldal: a Suzuki eredeti, kétoldalas árlistája egy nagyítható nézőben, alatta a motorkereső.": [
+  "The Suzuki Marine price list page: Suzuki's original two-page price list in a viewer that zooms, with the engine search below.",
+  "Die Preislisten-Seite von Suzuki Marine: die originale zweiseitige Preisliste von Suzuki in einem zoombaren Viewer, darunter die Motorsuche."
+ ],
+ "Suzuki Marine · az árlista nagyítható nézőben": [
+  "Suzuki Marine · the price list in a zooming viewer",
+  "Suzuki Marine · die Preisliste im zoombaren Viewer"
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">05</span><span class=\"smark__t\">Keresőoptimalizálás és technika</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">05</span><span class=\"smark__t\">SEO and technology</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">05</span><span class=\"smark__t\">Suchmaschinenoptimierung und Technik</span>"
+ ],
+ "A 3D mellett <span class=\"sig\">a kereső is mindent lát.</span>": [
+  "Next to the 3D, <span class=\"sig\">search engines see everything.</span>",
+  "Neben dem 3D <span class=\"sig\">sieht die Suchmaschine alles.</span>"
+ ],
+ "Egy 3D-s főoldal könnyen üres a keresőnek. Itt minden oldal előre elkészített HTML: a szöveg ott van, mielőtt egyetlen szkript lefutna, a 3D csak utána érkezik.": [
+  "A 3D home page can easily look empty to a search engine. Here every page is pre-built HTML: the words are there before a single script runs, and the 3D arrives after them.",
+  "Eine 3D-Startseite wirkt auf Suchmaschinen leicht leer. Hier ist jede Seite vorab erzeugtes HTML: Der Text ist da, bevor ein einziges Skript läuft, das 3D kommt danach."
+ ],
+ "Négy nyelv, saját címen": [
+  "Four languages, each at its own address",
+  "Vier Sprachen, jede unter eigener Adresse"
+ ],
+ "/en/, /de/, /fr/, nyelvi jelöléssel és alapértelmezett változattal. Az oldaltérképen 72 cím.": [
+  "/en/, /de/, /fr/, with language tags and a default version. 72 addresses in the sitemap.",
+  "/en/, /de/, /fr/, mit Sprachauszeichnung und Standardversion. 72 Adressen in der Sitemap."
+ ],
+ "Helyi vállalkozás címmel és nyitvatartással, morzsamenü minden aloldalon.": [
+  "A local business with address and opening hours, and breadcrumbs on every sub-page.",
+  "Ein lokales Unternehmen mit Adresse und Öffnungszeiten, Breadcrumbs auf jeder Unterseite."
+ ],
+ "Terv B a 3D-hez": [
+  "A plan B for the 3D",
+  "Ein Plan B für das 3D"
+ ],
+ "Ahol nincs videokártya, például a PageSpeed tesztgépén, a főoldal a stúdióból készült állóképet mutatja. Minden más gépen a 3D fut.": [
+  "Where there is no graphics card, such as PageSpeed's test machine, the home page shows a still taken from the studio. Every other machine runs the 3D.",
+  "Wo keine Grafikkarte da ist, etwa auf dem Testrechner von PageSpeed, zeigt die Startseite ein Standbild aus dem Studio. Alle anderen Rechner zeigen das 3D."
+ ],
+ "Telefonon könnyebben": [
+  "Lighter on a phone",
+  "Leichter auf dem Handy"
+ ],
+ "Telefonon könnyebb képkockák és átrendezett nyitókép. A pontfelhőből a telefon 120 000 pontot rajzol ki a 317 859-ből, és így is az egész hajót látja.": [
+  "On a phone the frames are lighter and the opening screen is rearranged. The phone draws 120,000 of the point cloud's 317,859 points and still sees the whole boat.",
+  "Auf dem Handy sind die Bilder leichter und der Startbildschirm ist neu angeordnet. Das Handy zeichnet 120.000 der 317.859 Punkte der Punktwolke und sieht trotzdem das ganze Boot."
+ ],
+ "Szerver nélkül": [
+  "No server",
+  "Ohne Server"
+ ],
+ "Az oldal statikus fájlokból áll: szerver és havidíjas 3D-platform nélkül fut.": [
+  "The site is static files: it runs without a server or a monthly 3D platform.",
+  "Die Website besteht aus statischen Dateien: Sie läuft ohne Server und ohne monatliche 3D-Plattform."
+ ],
+ "Költözés a levelezés érintése nélkül": [
+  "A domain move that left the email alone",
+  "Domainumzug, ohne die E-Mail anzufassen"
+ ],
+ "A dunahajok.hu átköltözött az új oldalra, HTTPS-sel. A céges levelezés beállításai érintetlenek maradtak.": [
+  "dunahajok.hu moved to the new site with HTTPS. The company's email settings were not touched.",
+  "dunahajok.hu ist mit HTTPS auf die neue Website umgezogen. Die E-Mail-Einstellungen des Unternehmens blieben unberührt."
+ ],
+ "Nyáron a folyón, <span class=\"sig\">decemberben a stúdióban.</span>": [
+  "On the river in summer, <span class=\"sig\">in the studio in December.</span>",
+  "Im Sommer auf dem Fluss, <span class=\"sig\">im Dezember im Studio.</span>"
+ ],
+ "Az oldal két nagy körben készült. Az első nyáron a hajót vízre tette. A második decemberben a valódi hajók méréséből indult, és fehér stúdiót kapott.": [
+  "The site was built in two big rounds. The first, in summer, put the boat on the water. The second, in December, started from measuring the real boats and gave them a white studio.",
+  "Die Website entstand in zwei großen Runden. Die erste im Sommer setzte das Boot aufs Wasser. Die zweite im Dezember begann mit der Vermessung der echten Boote und gab ihnen ein weißes Studio."
+ ],
+ "2026. augusztus 13. — első változat": [
+  "13 August 2026 — first version",
+  "13. August 2026 — erste Version"
+ ],
+ "Az oldal váza és az első közzététel.": [
+  "The site's skeleton and first publication.",
+  "Das Gerüst der Website und die erste Veröffentlichung."
+ ],
+ "Augusztus 15–20. — a hajó a folyón": [
+  "15–20 August — the boat on the river",
+  "15.–20. August — das Boot auf dem Fluss"
+ ],
+ "Az első 3D-s változat: a Duna 6.1 vízen, esti fényekkel.": [
+  "The first 3D version: the Duna 6.1 on the water, with evening light.",
+  "Die erste 3D-Version: die Duna 6.1 auf dem Wasser, im Abendlicht."
+ ],
+ "December 3. — LiDAR-szkennelés": [
+  "3 December — LiDAR scan",
+  "3. Dezember — LiDAR-Scan"
+ ],
+ "A két hajó felmérése a győri bemutatóteremben, kívülről és a kokpitból.": [
+  "Both boats surveyed in the Győr showroom, from outside and from the cockpit.",
+  "Beide Boote im Showroom in Győr vermessen, von außen und aus dem Cockpit."
+ ],
+ "December 13. — a stúdió": [
+  "13 December — the studio",
+  "13. Dezember — das Studio"
+ ],
+ "Új főoldal: fehér stúdió, csak a két új hajó, négy nyelven.": [
+  "New home page: a white studio, only the two new boats, in four languages.",
+  "Neue Startseite: ein weißes Studio, nur die zwei neuen Boote, in vier Sprachen."
+ ],
+ "December 15. — végleges modellek": [
+  "15 December — final models",
+  "15. Dezember — finale Modelle"
+ ],
+ "A Kadét és a Cabin végleges modellje, a címek Fraunces betűvel.": [
+  "The final Kadét and Cabin models, titles set in Fraunces.",
+  "Die finalen Modelle von Kadét und Cabin, Titel in Fraunces."
+ ],
+ "December 16. — Suzuki Marine": [
+  "16 December — Suzuki Marine",
+  "16. Dezember — Suzuki Marine"
+ ],
+ "Árlista, motorok, szerviz és galéria saját oldalon; a vonalrajz egyszerűsítve.": [
+  "Price list, engines, service and gallery on pages of their own; the lines plan simplified.",
+  "Preisliste, Motoren, Service und Galerie auf eigenen Seiten; der Linienriss vereinfacht."
+ ],
+ "December 17. — élesítés": [
+  "17 December — live",
+  "17. Dezember — live"
+ ],
+ "A dunahajok.hu az új oldalra mutat, HTTPS-sel; 3D nélküli főoldal a videokártya nélküli gépeknek.": [
+  "dunahajok.hu points to the new site, with HTTPS; a home page without 3D for machines with no graphics card.",
+  "dunahajok.hu zeigt auf die neue Website, mit HTTPS; eine Startseite ohne 3D für Rechner ohne Grafikkarte."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">07</span><span class=\"smark__t\">Tanulságok</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">07</span><span class=\"smark__t\">What we learned</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">07</span><span class=\"smark__t\">Was wir gelernt haben</span>"
+ ],
+ "A szkennelés mérés, nem modell": [
+  "A scan is a measurement, not a model",
+  "Ein Scan ist eine Messung, kein Modell"
+ ],
+ "A pontfelhőből nem lesz magától weboldal. Abból lesz, amit kiolvasunk belőle.": [
+  "A point cloud doesn't turn into a website by itself. What we read from it does.",
+  "Aus einer Punktwolke wird nicht von selbst eine Website. Sondern aus dem, was wir aus ihr ablesen."
+ ],
+ "A fotó a végső bíró": [
+  "The photo is the final judge",
+  "Das Foto ist der letzte Richter"
+ ],
+ "Ha a mérés és a fénykép vitatkozik, a fénykép nyer, ugyanabból a kameraállásból nézve.": [
+  "When the measurement and the photograph disagree, the photograph wins, seen from the same camera position.",
+  "Wenn Messung und Foto sich widersprechen, gewinnt das Foto, aus derselben Kameraposition gesehen."
+ ],
+ "A víz kikerült. A hajó fehér teremben hihetőbb, mint egy kitalált folyón.": [
+  "The water went. A boat is more believable in a white room than on an invented river.",
+  "Das Wasser ist raus. Ein Boot wirkt im weißen Raum glaubwürdiger als auf einem erfundenen Fluss."
+ ],
+ "A 3D-nek kell egy terv B": [
+  "3D needs a plan B",
+  "3D braucht einen Plan B"
+ ],
+ "A PageSpeed addig mérni sem tudta a főoldalt, amíg a videokártya nélküli gépek nem kaptak állóképet.": [
+  "PageSpeed couldn't even measure the home page until machines without a graphics card got a still.",
+  "PageSpeed konnte die Startseite nicht einmal messen, bis Rechner ohne Grafikkarte ein Standbild bekamen."
+ ],
+ "A szöveg ne várjon a 3D-re": [
+  "Words shouldn't wait for the 3D",
+  "Der Text soll nicht auf das 3D warten"
+ ],
+ "Ami előre kész HTML, azt a kereső és a lassú telefon is azonnal olvassa.": [
+  "What is pre-built HTML, search engines and slow phones can read at once.",
+  "Was vorab erzeugtes HTML ist, lesen Suchmaschinen und langsame Handys sofort."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">08</span><span class=\"smark__t\">Ami még nincs itt</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">08</span><span class=\"smark__t\">Not here yet</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">08</span><span class=\"smark__t\">Noch nicht hier</span>"
+ ],
+ "Az oldal 2026. december 17-én került a saját címére, ezért eredményszámot még nem közlünk. Amint van mért adat, például érdeklődések vagy egyéni bemutatók száma, ide kerül, forrással.": [
+  "The site moved to its own address on 17 December 2026, so we don't publish results yet. As soon as there is measured data, such as the number of enquiries or private viewings, it goes here, with its source.",
+  "Die Website ist am 17. Dezember 2026 auf ihre eigene Adresse umgezogen, deshalb veröffentlichen wir noch keine Ergebniszahlen. Sobald es gemessene Daten gibt, etwa die Zahl der Anfragen oder privaten Besichtigungen, stehen sie hier, mit Quelle."
+ ],
+ "Az oldallal Az Év Honlapja 2026 pályázatra neveztünk, Márkasite kategóriában.": [
+  "We entered the site for Az Év Honlapja 2026 (Website of the Year, Hungary) in the Brand Site category.",
+  "Wir haben die Website für Az Év Honlapja 2026 (Website des Jahres, Ungarn) in der Kategorie Markenwebsite eingereicht."
+ ],
+ "<span class=\"smark__n\" aria-hidden=\"true\">09</span><span class=\"smark__t\">Hova tovább</span>": [
+  "<span class=\"smark__n\" aria-hidden=\"true\">09</span><span class=\"smark__t\">Where to next</span>",
+  "<span class=\"smark__n\" aria-hidden=\"true\">09</span><span class=\"smark__t\">Wie geht es weiter</span>"
+ ],
+ "<a href=\"3d-weboldal-konfigurator.html\"><span><span class=\"related__t\">3D weboldal és termékkonfigurátor</span><span class=\"related__w\">Amikor a terméket látni kell, nem elég leírni.</span></span><span class=\"related__a\">Szolgáltatás</span></a>": [
+  "<a href=\"3d-weboldal-konfigurator.html\"><span><span class=\"related__t\">3D website and product configurator</span><span class=\"related__w\">When the product has to be seen, describing it isn't enough.</span></span><span class=\"related__a\">Service</span></a>",
+  "<a href=\"3d-weboldal-konfigurator.html\"><span><span class=\"related__t\">3D-Website und Produktkonfigurator</span><span class=\"related__w\">Wenn man das Produkt sehen muss, reicht Beschreiben nicht.</span></span><span class=\"related__a\">Leistung</span></a>"
+ ],
+ "<a href=\"munka-mentaltrening.html\"><span><span class=\"related__t\">MindForge</span><span class=\"related__w\">Egy szakember, egy ígéret, egy gomb.</span></span><span class=\"related__a\">Következő projekt</span></a>": [
+  "<a href=\"munka-mentaltrening.html\"><span><span class=\"related__t\">MindForge</span><span class=\"related__w\">One practitioner, one promise, one button.</span></span><span class=\"related__a\">Next project</span></a>",
+  "<a href=\"munka-mentaltrening.html\"><span><span class=\"related__t\">MindForge</span><span class=\"related__w\">Ein Experte, ein Versprechen, ein Button.</span></span><span class=\"related__a\">Nächstes Projekt</span></a>"
+ ],
+ "Ha a terméked a formáján és az anyagán múlik, egy rövid, ingyenes beszélgetésben megnézzük, mit tud ebből megmutatni a weboldalad.": [
+  "If your product lives on its form and its materials, in a short, free conversation we'll look at what your website can show of it.",
+  "Wenn Ihr Produkt von seiner Form und seinem Material lebt, schauen wir in einem kurzen, kostenlosen Gespräch, was Ihre Website davon zeigen kann."
+ ],
+ "Kilenc projekt, kilenc szerkezet": [
+  "Nine projects, nine structures",
+  "Neun Projekte, neun Strukturen"
+ ],
+ "Duna Hajók · hajóépítés": [
+  "Duna Hajók · boatbuilding",
+  "Duna Hajók · Bootsbau"
+ ],
+ "A dunahajok.hu nyitóképernyője: a Kadét és a Cabin a fehér stúdióban, mögöttük a „Válassz magadnak hajót” cím.": [
+  "The opening screen of dunahajok.hu: the Kadét and the Cabin in the white studio, with the title “Choose your boat” behind them.",
+  "Der Startbildschirm von dunahajok.hu: die Kadét und die Cabin im weißen Studio, dahinter der Titel „Wählen Sie Ihr Boot“."
+ ],
+ "Kézzel építik. Mi lemértük.": [
+  "They build them by hand. We measured them.",
+  "Von Hand gebaut. Von uns vermessen."
+ ],
+ "LiDAR-ral mért, kézzel újraépített 3D-s hajók egy fehér stúdióban, görgetéssel körbejárva, négy nyelven, keresőbarát oldalakon.": [
+  "Boats measured with LiDAR and rebuilt by hand in 3D, in a white studio, walked round by scrolling, in four languages, on pages search engines can read.",
+  "Mit LiDAR vermessene, von Hand in 3D neu aufgebaute Boote in einem weißen Studio, scrollend umrundet, in vier Sprachen, auf suchmaschinenfreundlichen Seiten."
+ ],
+ "Interaktív 3D-s stúdió": [
+  "Interactive 3D studio",
+  "Interaktives 3D-Studio"
+ ],
+ "3D-s szkennelés": [
+  "3D scanning",
+  "3D-Scan"
+ ],
+ "dunahajok.hu": [
+  "dunahajok.hu",
+  "dunahajok.hu"
+ ]
+}
