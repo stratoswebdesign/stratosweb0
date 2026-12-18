@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useRows } from '@/lib/useRows';
 import { useAuth } from '@/features/auth/AuthProvider';
@@ -28,6 +28,7 @@ import {
 import { intlLocale, t } from '@/lib/i18n';
 import { useHasIssuer } from '@/lib/billing';
 import { MoneySection, WeekStrip } from '@/features/dashboard/DayAndMoney';
+import { RevenueByMonth, TodayBlock, UpcomingCalls, useActionMoney, type MoneyItem } from '@/features/dashboard/ActionLayout';
 
 /**
  * THE DASHBOARD — decisions.
@@ -102,6 +103,7 @@ export function DashboardScreen() {
   // The money and the week (features/dashboard/DayAndMoney.tsx).
   const mayDay = canAccess(profile, 'manage_clients');
   const issuer = useHasIssuer(canAccess(profile, 'manage_settings'));
+  const [params] = useSearchParams();
 
   const leads = useRows<Lead>('leads', LEAD_COLUMNS, 'created_at', reloadToken, 'trashed_at');
   const { state: analytics } = useAnalytics(range, environment, mayAnalytics, reloadToken);
@@ -122,6 +124,12 @@ export function DashboardScreen() {
   // and the block degrades to nothing rather than to a table of zeroes.
   const wonExists = bucket(summary.rows, 'won_all').some((r) => r.items > 0);
   const attribution = useAttribution('source', maySales && wonExists, reloadToken);
+
+  // PROTOTYPE: the action-first layout, for the owner to compare (2026-12-18).
+  if (params.get('layout') === 'action') {
+    const props = { rows, leadsReady: ready, analytics, health, summary, operations, maySales, mayProjects, mayDay, issuer, reloadToken };
+    return mayProjects ? <ActionWithMoney {...props} /> : <ActionDashboard {...props} money={null} />;
+  }
 
   return (
     <div className="grid gap-4">
@@ -533,10 +541,10 @@ function TopRevenueSources({
  * matters is the first one.
  */
 function ActiveProjects({
-  projects, state,
-}: { projects: ReturnType<typeof useDashboardOperations>['projects']; state: string }) {
+  projects, state, className = 'lg:col-span-5',
+}: { projects: ReturnType<typeof useDashboardOperations>['projects']; state: string; className?: string }) {
   return (
-    <Panel className="col-span-12 min-w-0 lg:col-span-5">
+    <Panel className={cn('col-span-12 min-w-0', className)}>
       <SectionHeader
         title={t('Active projects')}
         note={projects.length > 0 ? t('{n} live', { n: projects.length }) : undefined}
@@ -952,8 +960,10 @@ interface Item { id: string; text: string; to: string; urgent?: boolean; because
  * panel for "nothing is wrong" is a panel that trains you to skip the section.
  */
 function Attention({
-  rows, leadsReady, analytics, health, deals, projects, maySales,
+  rows, leadsReady, analytics, health, deals, projects, maySales, extra = [], className = 'lg:col-span-8',
 }: {
+  extra?: Item[];
+  className?: string;
   rows: Lead[];
   leadsReady: boolean;
   analytics: AnalyticsState;
@@ -1031,6 +1041,8 @@ function Attention({
       }
     }
 
+    out.push(...extra);
+
     if (analytics.kind === 'unconfigured') {
       out.push({ id: 'ga4', to: '/analytics', text: t('Analytics is not configured') });
     } else if (analytics.kind === 'error' && analytics.code !== 'DISABLED') {
@@ -1067,10 +1079,10 @@ function Attention({
     return rankAttention(out.map((item) => ({
       ...item, record: '', to: item.to, because: item.because ?? '', urgent: Boolean(item.urgent),
     }))) as Item[];
-  }, [rows, leadsReady, analytics, health, deals, projects, maySales]);
+  }, [rows, leadsReady, analytics, health, deals, projects, maySales, extra]);
 
   return (
-    <Panel className="col-span-12 min-w-0 lg:col-span-8">
+    <Panel className={cn('col-span-12 min-w-0', className)} data-dash-attention>
       <SectionHeader
         title={t('Needs attention')}
         note={items.length > 8 ? t('showing 8 of {n}', { n: items.length }) : items.length > 0 ? `${items.length}` : undefined}
@@ -1147,5 +1159,94 @@ function SystemLine({
         <ArrowRight size={12} className="shrink-0 text-haze" aria-hidden="true" />
       </Link>
     </Panel>
+  );
+}
+
+/* ============================================ PROTOTYPE: action first ==== */
+
+type ActionProps = {
+  rows: Lead[]; leadsReady: boolean; analytics: AnalyticsState; health: ReturnType<typeof useHealth>['state'];
+  summary: ReturnType<typeof useSalesSummary>; operations: ReturnType<typeof useDashboardOperations>;
+  maySales: boolean; mayProjects: boolean; mayDay: boolean; issuer: boolean; reloadToken: number;
+};
+
+/** The owner's variant: the money is read once, here, for the figures, the list and the chart. */
+function ActionWithMoney(props: ActionProps) {
+  const money = useActionMoney(props.reloadToken, props.issuer);
+  return <ActionDashboard {...props} money={money} />;
+}
+
+/**
+ * The action-first Dashboard (the research's proposal): what needs action,
+ * five figures with a comparison each, today and the work in hand, one chart.
+ * Traffic, sources, the funnel and the week's figures live on their sections.
+ */
+function ActionDashboard({
+  rows, leadsReady, analytics, health, summary, operations, maySales, mayProjects, mayDay, reloadToken, money,
+}: ActionProps & { money: ReturnType<typeof useActionMoney> | null }) {
+  const extra: MoneyItem[] = money?.items ?? [];
+  return (
+    <div className="grid gap-4" data-dash-layout="action">
+      <Grid>
+        <Attention rows={rows} leadsReady={leadsReady} analytics={analytics} health={health}
+          deals={operations.deals} projects={operations.projects} maySales={maySales} extra={extra} className="lg:col-span-12" />
+      </Grid>
+      <ActionFigures rows={rows} leadsReady={leadsReady} summary={summary} maySales={maySales} money={money} />
+      <Grid>
+        {mayDay && (
+          <Grid className={cn('col-span-12 content-start', mayProjects && 'lg:col-span-6')}>
+            <TodayBlock maySales={maySales} mayProjects={mayProjects} reloadToken={reloadToken} className="" />
+            <UpcomingCalls reloadToken={reloadToken} className="" />
+          </Grid>
+        )}
+        {mayProjects && <ActiveProjects projects={operations.projects} state={operations.state} className={mayDay ? 'lg:col-span-6 self-start' : 'lg:col-span-12'} />}
+      </Grid>
+      {money && <RevenueByMonth money={money} />}
+      <Grid>
+        <RecentLeads rows={rows} state={leadsReady ? 'ready' : 'loading'} />
+        {maySales && <PipelineBlock summary={summary} />}
+      </Grid>
+    </div>
+  );
+}
+
+function ActionFigures({
+  rows, leadsReady, summary, maySales, money,
+}: { rows: Lead[]; leadsReady: boolean; summary: ReturnType<typeof useSalesSummary>; maySales: boolean; money: ReturnType<typeof useActionMoney> | null }) {
+  const now = new Date();
+  const first = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const firstBefore = new Date(now.getFullYear(), now.getMonth() - 1, 1).getTime();
+  const thisMonth = rows.filter((l) => new Date(l.created_at).getTime() >= first).length;
+  const lastMonth = rows.filter((l) => { const x = new Date(l.created_at).getTime(); return x >= firstBefore && x < first; }).length;
+  const openTotal = primaryTotal(sumByCurrency(bucket(summary.rows, 'open'))).total;
+  const wonTotal = primaryTotal(sumByCurrency(bucket(summary.rows, 'won_mtd'))).total;
+  const wait = <Skeleton className="h-7 w-20" />;
+  const ready = money?.state === 'ready';
+  return (
+    <MetricStrip label={t('Key figures')} className="xl:grid-cols-5">
+      {money && (
+        <MetricCell label={t('Came in this month')} value={ready ? moneyCompact(money.month, money.currency) : wait}
+          delta={ready && money.monthYearAgo > 0 ? <Delta value={(money.month - money.monthYearAgo) / money.monthYearAgo} /> : undefined}
+          note={ready ? t('same month last year: {amount}', { amount: moneyCompact(money.monthYearAgo, money.currency) ?? '—' }) : undefined} />
+      )}
+      {money && (
+        <MetricCell label={money.fromInvoices ? t('Unpaid invoices') : t('Overdue instalments')}
+          value={ready ? moneyCompact(money.receivable.total, money.currency) : wait}
+          note={money.receivable.overdueCount > 0
+            ? <span className="text-danger">{t('{n} overdue · {amount}', { n: money.receivable.overdueCount, amount: moneyCompact(money.receivable.overdue, money.currency) ?? '' })}</span>
+            : t('nothing overdue')} />
+      )}
+      {maySales && (
+        <MetricCell label={t('Pipeline')}
+          value={summary.state === 'loading' ? wait : openTotal ? moneyCompact(openTotal.value, openTotal.currency) : '0'}
+          note={t('won this month: {amount}', { amount: wonTotal ? (moneyCompact(wonTotal.value, wonTotal.currency) ?? '0') : '0' })} />
+      )}
+      <MetricCell label={t('New leads this month')} value={leadsReady ? thisMonth : wait}
+        delta={leadsReady && lastMonth > 0 ? <Delta value={(thisMonth - lastMonth) / lastMonth} /> : undefined}
+        note={t('last month: {n}', { n: lastMonth })} />
+      {money && (
+        <MetricCell label={t('Monthly fees now')} value={ready ? moneyCompact(money.mrr, money.currency) : wait} note={t('running monthly contracts')} />
+      )}
+    </MetricStrip>
   );
 }

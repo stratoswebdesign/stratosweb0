@@ -137,6 +137,30 @@ const LEDGER = [
   inv('LA-2026-16', 'O2 Tanácsadó Kft.', day(-3), day(5), 150000, 50000, 'partial'),
   inv('LA-2026-15', 'Rapidkert Kft.', day(-40), day(-32), 450000, 450000, 'paid'),
 ];
+const RICH_PROJECTS = [];
+// RICH=1: a fuller year, for the side-by-side pictures of the two layouts (COMPARE=1).
+if (process.env.RICH) {
+  const wave = (i) => Math.round((620 + 380 * Math.sin(i * 1.3) + 90 * (i % 4)) / 10) * 10000;
+  for (let o = -23; o <= -1; o += 1) if (o !== -12 && o !== -1) REVENUE.push({ section: 'collected', month: month(o), key: null, label: null, currency: 'HUF', amount: wave(o + 30) });
+  for (let o = -11; o <= -2; o += 1) {
+    const d = month(o);
+    LEDGER.push(inv(`LA-2026-${String(o + 13).padStart(2, '0')}`, ['Rapidkert Kft.', 'Kontyos Borház', 'GoDataFusion', 'O2 Tanácsadó Kft.', 'Duna Hajók'][(o + 11) % 5], d.slice(0, 8) + '12', d.slice(0, 8) + '20', wave(o + 7), wave(o + 7), 'paid'));
+  }
+  LEADS.push(
+    { id: 'l3', name: 'Szabó Eszter', email: 'e@example.invalid', company: 'HoneyGarden', status: 'new', created_at: at(-1, 16), form_type: 'quote', source: 'google / organic', locale: 'hu', trashed_at: null, meta: {}, payload: {} },
+    { id: 'l4', name: 'Nagy Bence', email: 'b@example.invalid', company: 'Duna Hajók', status: 'qualified', created_at: at(-5, 11), form_type: 'quote', source: 'linkedin', locale: 'hu', trashed_at: null, meta: {}, payload: {} },
+    { id: 'l5', name: 'Kiss Dóra', email: 'd@example.invalid', company: 'Selyemgubó', status: 'contacted', created_at: at(-9, 10), form_type: 'contact', source: '(direct)', locale: 'hu', trashed_at: null, meta: {}, payload: {} },
+    { id: 'l6', name: 'Varga Máté', email: 'm@example.invalid', company: null, status: 'contacted', created_at: at(-24, 10), form_type: 'contact', source: 'google / organic', locale: 'hu', trashed_at: null, meta: {}, payload: {} },
+    { id: 'l7', name: 'Horváth Lili', email: 'l@example.invalid', company: 'O2 Tanácsadó', status: 'won', created_at: at(-28, 10), form_type: 'quote', source: 'google / cpc', locale: 'hu', trashed_at: null, meta: {}, payload: {} },
+  );  LEADS.sort((x, y) => y.created_at.localeCompare(x.created_at));
+  RICH_PROJECTS.push(
+    { id: 'p1', name: 'HoneyGarden weboldal', status: 'active', value: 900000, currency: 'HUF', target_date: day(12), archived_at: null, client: { id: 'o1', name: 'HoneyGarden Bt.' } },
+    { id: 'p5', name: 'Duna Hajók 3D stúdió', status: 'active', value: 2400000, currency: 'HUF', target_date: day(30), archived_at: null, client: { id: 'o2', name: 'Duna Hajók' } },
+    { id: 'p3', name: 'Selyemgubó arculat', status: 'blocked', value: 400000, currency: 'HUF', target_date: day(-3), archived_at: null, client: { id: 'o3', name: 'Selyemgubó' } },
+    { id: 'p6', name: 'O2 kampányoldal', status: 'planned', value: 350000, currency: 'HUF', target_date: day(45), archived_at: null, client: { id: 'o4', name: 'O2 Tanácsadó Kft.' } },
+  );
+
+}
 const WEEK = [
   { id: 'h1', user_id: USER.id, work_date: day(0), hours: 6.5, project_id: null, label: null, note: null },
   { id: 'h2', user_id: 'u2', work_date: day(0), hours: 4, project_id: null, label: null, note: null },
@@ -185,6 +209,7 @@ async function open(browser, { role = 'super_admin', owner = true, issuer = true
     if (url.includes('/rest/v1/opportunities') && url.includes('next_action_on=lte')) return json(route, TODAY.opportunities);
     if (url.includes('/rest/v1/bookings')) return json(route, BOOKINGS);
     if (url.includes('/rest/v1/time_entries')) return json(route, WEEK);
+    if (RICH_PROJECTS.length && url.includes('/rest/v1/projects') && url.includes('program=eq.paid')) return json(route, RICH_PROJECTS);
     // Anything else: nothing — an empty list, or no row where one row is asked for.
     if (url.includes('/rest/v1/')) return json(route, req.headers().accept?.includes('vnd.pgrst.object') ? null : []);
     return route.abort();
@@ -223,6 +248,24 @@ const tallShot = async (page, name) => {
   await page.screenshot({ path: join(SHOTS, `DASH-${name}.png`) });
   await page.setViewportSize(size);
 };
+
+
+// COMPARE=1 (with RICH=1 SHOTS=…): the two Dashboard layouts with the same data —
+// one screen (1440×900, what is seen without scrolling) and the whole page each.
+if (process.env.COMPARE) {
+  for (const [name, path, ready] of [['forgalom', '/', '[data-dash-traffic]'], ['teendo', '/?layout=action', '[data-dash-revenue-year] [data-columns]']]) {
+    const { page, context, logs } = await open(browser);
+    await page.goto(`${BASE}${path}`);
+    await page.locator(ready).first().waitFor();
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: join(SHOTS, `CMP-${name}-kepernyo.png`) });
+    await tallShot(page, `CMP-${name}-teljes`.replace(/^/, ''));
+    if (logs.length) console.log(name, 'errors:', logs.join(' | '));
+    await context.close();
+  }
+  await browser.close(); server.close(); process.exit(0);
+}
 
 await check('the owner\'s sidebar: seven sections and Settings, in the reading order of the business', async () => {
   const { page, context, logs } = await open(browser);
