@@ -478,5 +478,9 @@
  "{n} systems require attention": {
   "hu": "{n} rendszer figyelmet igényel",
   "de": "{n} Systeme erfordern Aufmerksamkeit"
+ },
+ "The lead list could not be read": {
+  "hu": "A leadlista nem olvasható",
+  "de": "Die Lead-Liste konnte nicht gelesen werden"
  }
 }

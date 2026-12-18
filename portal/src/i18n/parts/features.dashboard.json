@@ -187,5 +187,50 @@
  "Invoicing in {year}": {
   "hu": "Számlázás, {year}",
   "de": "Rechnungen {year}"
+ },
+ "Money in by month": {
+  "hu": "Befolyt havonta",
+  "de": "Eingang pro Monat"
+ },
+ "Money in by month, {year}": {
+  "hu": "Befolyt havonta, {year}",
+  "de": "Eingang pro Monat, {year}"
+ },
+ "Money in by month, {year}, against {before}": {
+  "hu": "Befolyt havonta, {year}, {before}-hoz mérve",
+  "de": "Eingang pro Monat, {year}, gegenüber {before}"
+ },
+ "New leads this month": {
+  "hu": "Új leadek ebben a hónapban",
+  "de": "Neue Leads diesen Monat"
+ },
+ "last month: {n}": {
+  "hu": "múlt hónapban: {n}",
+  "de": "letzten Monat: {n}"
+ },
+ "won this month: {amount}": {
+  "hu": "e havi megnyert: {amount}",
+  "de": "diesen Monat gewonnen: {amount}"
+ },
+ "{amount} overdue in the payment schedule": {
+  "hu": "{amount} lejárt a fizetési ütemtervben",
+  "de": "{amount} im Zahlungsplan überfällig"
+ },
+ "{amount} so far · same months last year: {before}": {
+  "hu": "eddig {amount} · tavaly ugyanezekben a hónapokban: {before}",
+  "de": "bisher {amount} · dieselben Monate im Vorjahr: {before}"
+ },
+ "{amount} unpaid, from Számlázz.hu": {
+  "en": "{amount} unpaid, from Számlázz.hu",
+  "hu": "{amount} kifizetetlen, a Számlázz.hu szerint",
+  "de": "{amount} unbezahlt, laut Számlázz.hu"
+ },
+ "{client}: invoice {number} is {n} days overdue": {
+  "hu": "{client}: a(z) {number} számla {n} napja lejárt",
+  "de": "{client}: Rechnung {number} ist seit {n} Tagen überfällig"
+ },
+ "{project}: an instalment is overdue": {
+  "hu": "{project}: lejárt egy részlet",
+  "de": "{project}: eine Rate ist überfällig"
  }
 }

@@ -184,84 +184,83 @@ test.describe('routes', () => {
 
 test.describe('the Dashboard hierarchy', () => {
   const dashboard = code('pages', 'dashboard.tsx');
+  // Where each block is USED: the body of the layout, not where it is defined.
+  const layout = dashboard.slice(dashboard.indexOf('function Dashboard('), dashboard.indexOf('function KeyFigures'));
 
-  test('the six sections appear in the prescribed order', () => {
-    // 2026-12-18: traffic straight after the executive strip (where Today and
-    // Next calls were briefly), then the year's invoicing and the money, then the week.
-    const order = ['ExecutiveStrip', 'TrafficPulse', 'LivePanel', 'MoneySection', 'WeekStrip', 'ConversionPath', 'Acquisition',
-      'RecentLeads', 'Attention', 'SystemLine'];
-    // Where each component is USED, not where it is defined.
-    const render = dashboard.slice(
-      dashboard.indexOf('export function DashboardScreen'),
-      dashboard.indexOf('/* ================================================== 01'),
-    );
-    const positions = order.map((name) => ({ name, at: render.indexOf(`<${name}`) }));
+  test('the blocks appear in the order the owner chose', () => {
+    // 2026-12-18 — the action-first layout, chosen from two pictures: what
+    // needs doing, the figures, the day and the work, money by month, then
+    // the leads and the pipeline.
+    const order = ['Attention', 'KeyFigures', 'TodayBlock', 'UpcomingCalls', 'ActiveProjects',
+      'RevenueByMonth', 'RecentLeads', 'PipelineBlock'];
+    const positions = order.map((name) => ({ name, at: layout.indexOf(`<${name}`) }));
     for (const { name, at } of positions) {
       expect(at, `${name} must be rendered on the Dashboard`).toBeGreaterThan(-1);
     }
     const ats = positions.map((p) => p.at);
-    expect(ats, 'the Dashboard reads business → traffic → conversion → work → action → systems')
+    expect(ats, 'the Dashboard reads action → figures → the day → money → the work coming')
       .toEqual([...ats].sort((a, b) => a - b));
+    expect(dashboard, 'one layout: the comparison switch is gone').not.toContain("'layout'");
   });
 
-  test('the executive summary is one surface, not five cards', () => {
+  test('the website figures live on Analytics, not here', () => {
+    for (const gone of ['TrafficPulse', 'LivePanel', 'ConversionPath', 'Acquisition', 'ExecutiveStrip']) {
+      expect(dashboard, `${gone} moved off the Dashboard`).not.toContain(`<${gone}`);
+    }
+    const analytics = code('pages', 'analytics.tsx');
+    expect(analytics).toContain('<LivePanel');
+    expect(analytics).toContain("{ id: 'live'");
+  });
+
+  test('the key figures are one surface, not five cards', () => {
     // A MetricStrip is one bounded region with internal dividers. Five `Panel`s
-    // in a row is the shape this phase removed and must not come back.
-    expect(dashboard).toContain('<MetricStrip label="Executive summary">');
+    // in a row is the shape P2 removed and must not come back.
+    expect(dashboard).toContain('<MetricStrip label="Key figures"');
     const strip = dashboard.slice(
-      dashboard.indexOf('<MetricStrip label="Executive summary">'),
+      dashboard.indexOf('<MetricStrip label="Key figures"'),
       dashboard.indexOf('</MetricStrip>'),
     );
     expect(strip, 'no cell may be its own panel').not.toContain('<Panel');
     expect([...strip.matchAll(/<MetricCell/g)].length).toBeGreaterThanOrEqual(5);
+    // Every figure carries its comparison: last year, last month, or what it is made of.
+    expect(strip).toContain("'same month last year: {amount}'");
+    expect(strip).toContain("'last month: {n}'");
   });
 
-  test('Traffic takes eight columns and Live takes four', () => {
-    expect(dashboard).toMatch(/Panel className="col-span-12 min-w-0 lg:col-span-8"[\s\S]{0,400}?title="Traffic"/);
-    expect(dashboard).toMatch(/Panel className="col-span-12 min-w-0 lg:col-span-4"[\s\S]{0,400}?title="Live"/);
-  });
-
-  test('yellow is scarce: it marks live, the last funnel stage and nothing else', () => {
+  test('yellow is scarce on the Dashboard', () => {
     // Every `text-signal` the Dashboard PAINTS, counted. A budget rather than a
-    // ban: the accent means something only while it is rare.
-    //
-    // `hover:text-signal` is excluded, and that is a sharpening rather than a
-    // loosening. A hover state is an affordance on a link the visitor is already
-    // pointing at; it is not the screen painting a figure yellow, which is what
-    // the test name says and what the budget is protecting.
-    //
-    // P2 held the budget, and it did so by giving something up: the executive
-    // strip has NO yellow figure at all now. `tone="live"` was briefly reused for
-    // Won this month, this test caught it, and the reuse was wrong — that token
-    // is for the one figure true RIGHT NOW, and a month-to-date total is not.
+    // ban: the accent means something only while it is rare. Hover states are
+    // affordances, not painted figures, and are excluded.
     const painted = [...dashboard.matchAll(/(?<!hover:)text-signal/g)].length;
     expect(painted, 'the Dashboard must not paint figures yellow by default')
       .toBeLessThanOrEqual(4);
-
-    // And the live token is spent on exactly one cell: the realtime count.
-    const live = [...dashboard.matchAll(/tone="live"/g)].length;
-    expect(live, 'only a figure that is true right now may be tone="live"').toBeLessThanOrEqual(1);
+    // The live token belongs to the one figure true right now, which is on Analytics.
+    expect([...dashboard.matchAll(/tone="live"/g)].length).toBe(0);
   });
 
-  test('the system status on the Dashboard is one line, not the full readout', () => {
-    const section = dashboard.slice(dashboard.indexOf('function SystemLine'));
+  test('a broken service reaches the attention list, which links to System', () => {
+    // SystemLine left with the traffic-first layout; health still reaches the
+    // first block on the screen, as something to do.
+    const section = dashboard.slice(dashboard.indexOf('function Attention'));
+    expect(section).toContain('health.data.services');
+    expect(section).toContain("to: '/system'");
     expect(section, 'the Dashboard must not draw per-service rows').not.toContain('HealthRow');
-    expect(section, 'it links to the screen that explains it').toContain('to="/system"');
-    expect(section).toContain('All systems operational');
   });
 
   test('attention items are derived from data, never invented', () => {
     const section = dashboard.slice(
-      dashboard.indexOf('function Attention'), dashboard.indexOf('function SystemLine'),
+      dashboard.indexOf('function Attention'), dashboard.indexOf('/* ==', dashboard.indexOf('function Attention')),
     );
     // Everything it can say is computed from a lead's status and age, an
-    // analytics failure kind, or a health service state.
+    // analytics failure kind, a health service state — or handed in from the
+    // money (overdue invoices and instalments, features/dashboard/ActionLayout.tsx).
     expect(section).toContain("l.status === 'new'");
     expect(section).toContain("l.status === 'proposal'");
     expect(section).toContain("analytics.kind === 'unconfigured'");
     expect(section).toContain('health.data.services');
-    // The categories that have no source of truth in this system.
-    for (const invented of ['invoice', 'deadline', 'overdue', 'renewal']) {
+    expect(section).toContain('...extra');
+    // Categories with no source of truth in this system.
+    for (const invented of ['deadline', 'renewal']) {
       expect(section.toLowerCase(), `${invented} has no data behind it`).not.toContain(invented);
     }
     expect(section, 'an empty attention list is one restrained line')
@@ -281,18 +280,16 @@ test.describe('zero, empty, unavailable and not configured are four things', () 
   });
 
   test('an unconfigured analytics property never renders as a zero', () => {
+    // The Live panel (on Analytics since 2026-12-18) says which of the two it is.
+    const live = code('features', 'analytics', 'LivePanel.tsx');
+    expect(live).toContain('title="Analytics not configured"');
+    expect(live).toContain('title="Realtime unavailable"');
+    // The Dashboard's figures obey the same rule: a report that could not be
+    // read is an em dash with a reason, never a zero.
     const dashboard = code('pages', 'dashboard.tsx');
-    // The strip's fallback is NoFigure plus a reason, for every analytics cell.
-    expect(dashboard).toContain('<NoFigure reason="Analytics not configured" />');
-    expect(dashboard).toContain('<NoFigure reason="Analytics unavailable" />');
-    // And the Live panel says which of the two it is. The realtime figure left
-    // the strip in P2 (§8) and lives here, so this is where its unavailable
-    // state is now asserted — the state did not go away with the cell.
-    expect(dashboard).toContain('title="Analytics not configured"');
-    expect(dashboard).toContain('title="Realtime unavailable"');
-    // P2's commercial cells obey the same rule: a summary that could not be read
-    // is an em dash with a reason, never a zero pipeline.
     expect(dashboard).toContain('<NoFigure reason="The pipeline summary could not be read" />');
+    expect(dashboard).toContain('<NoFigure reason="The revenue report could not be read" />');
+    expect(dashboard).toContain('<NoFigure reason="The lead list could not be read" />');
   });
 
   test('every screen distinguishes not-connected from empty', () => {

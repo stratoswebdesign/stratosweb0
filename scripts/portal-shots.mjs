@@ -887,37 +887,27 @@ console.log('capturing…');
 
 await shoot('dashboard-1920', '/', W1920, {
   async assert(page) {
-    // 01 — the executive summary is one strip, and every figure in it is real.
-    await expectVisible(page, page.getByRole('region', { name: 'Executive summary' }),
-      'dashboard: the executive strip must exist');
-    // The P2 composition. `Active users` and `Realtime` left the strip and
-    // `Pipeline` and `Won this month` arrived — see the note on ExecutiveStrip
-    // in pages/dashboard.tsx and §8, which permits exactly this trade. The
-    // realtime figure is still on the screen, larger, in the Live panel, and the
-    // check for it is still below.
-    for (const label of ['Sessions', 'Leads', 'Conversion', 'Pipeline', 'Won this month']) {
+    // 2026-12-18 — the action-first Dashboard the owner chose (see the note at
+    // the top of pages/dashboard.tsx): what needs doing first, then the figures.
+    await expectVisible(page, page.getByRole('region', { name: 'Key figures' }),
+      'dashboard: the key figures must exist');
+    for (const label of ['New leads this month', 'Pipeline']) {
       await expectVisible(page, page.getByText(label, { exact: true }),
         `dashboard: the strip must show ${label}`);
     }
-    // 02-07 — the sections, in the order §47 fixes.
     const headings = await page.getByRole('heading', { level: 2 }).allTextContents();
-    const wanted = ['Traffic', 'Live', 'Pipeline', 'Conversion path', 'Acquisition',
-      'Top revenue sources', 'Recent leads', 'Active projects', 'Needs attention'];
+    const wanted = ['Needs attention', 'Active projects', 'Recent leads', 'Pipeline'];
     for (const h of wanted) {
       check(headings.includes(h), `dashboard: section "${h}" is missing`);
     }
     const order = wanted.map((h) => headings.indexOf(h));
     check(order.every((v, i) => i === 0 || v > order[i - 1]),
       `dashboard: sections are out of order — ${headings.join(' → ')}`);
-
-    // The Dashboard shows ONE system line, never the full readout.
-    await expectVisible(page, page.getByText(/systems? (operational|requires? attention)/i),
-      'dashboard: the one-line system status is missing');
+    // The website's figures live on Analytics now.
+    await expectAbsent(page, page.getByText('active now'),
+      'dashboard: the live count belongs on Analytics');
     await expectAbsent(page, page.getByText('GA4 Data API', { exact: true }),
       'dashboard: the full health readout must live on /system');
-
-    // The realtime figure is present and is the live signal.
-    await expectVisible(page, page.getByText('active now'), 'dashboard: the live count is missing');
   },
 });
 
@@ -925,16 +915,11 @@ await shoot('dashboard-1440', '/', W1440);
 await shoot('dashboard-macbook-scan', '/', MACBOOK, {
   viewport: true,
   async assert(page) {
-    // §39 / §50 / §56 — the fifteen-second scan. On the viewport this is read
-    // on, the summary, the traffic pulse and the live panel must be above the
-    // fold. The pipeline is one scroll below and is deliberately not required
-    // here: §47 asks that the Dashboard stay decision-oriented rather than that
-    // everything fit in 945px.
+    // The first screen answers "what do I do, and where is the money".
     const fold = MACBOOK.height;
     for (const [name, locator] of [
-      ['executive strip', page.getByRole('region', { name: 'Executive summary' })],
-      ['Traffic', page.getByRole('heading', { name: 'Traffic', exact: true })],
-      ['Live', page.getByRole('heading', { name: 'Live', exact: true })],
+      ['attention list', page.getByRole('heading', { name: 'Needs attention', exact: true })],
+      ['key figures', page.getByRole('region', { name: 'Key figures' })],
     ]) {
       const box = await locator.first().boundingBox();
       check(box && box.y < fold, `dashboard: ${name} is below the fold at ${MACBOOK.width}×${fold}`);
@@ -1018,13 +1003,12 @@ await shoot('analytics-not-connected', '/analytics', W1440, {
 await shoot('analytics-1920', '/analytics', W1920, {
   async assert(page) {
     // §19 — six sections, in order, as a vertical document.
-    const sections = ['Overview', 'Traffic', 'Acquisition', 'Content', 'Conversion', 'Audience'];
+    const sections = ['Overview', 'Live', 'Traffic', 'Acquisition', 'Content', 'Conversion', 'Audience'];
     for (const id of sections) {
       await expectVisible(page, page.locator(`#${id.toLowerCase()}`), `analytics: #${id} is missing`);
     }
-    // §19 — Analytics is NOT the Dashboard. Realtime lives there, not here.
-    await expectAbsent(page, page.getByText('active now'),
-      'analytics: realtime belongs on the Dashboard');
+    // Realtime moved here from the Dashboard on 2026-12-18.
+    await expectVisible(page, page.getByText('active now'), 'analytics: the live count is missing');
     await expectAbsent(page, page.getByRole('heading', { name: 'Needs attention' }),
       'analytics: the attention list belongs on the Dashboard');
   },
