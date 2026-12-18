@@ -2,18 +2,18 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { DataState, MetricCell, MetricStrip, NoFigure, Panel, SectionHeader, Skeleton, cn } from '@/components/ui';
-import { Delta } from '@/components/charts';
+import { Columns, Delta } from '@/components/charts';
 import { shortDate } from '@/lib/pipeline';
 import { intlLocale, t } from '@/lib/i18n';
 import { money, moneyCompact } from '@/lib/money';
 import { supabase, isConfigured } from '@/lib/supabase';
-import { useToday } from '@/lib/notes';
 import { useBookings } from '@/lib/booking';
 import { mondayOf, showHours, todayIso, useWeek } from '@/lib/hours';
 import { byMonth, currencies, monthOf, useRevenueReport } from '@/lib/revenue';
 import { usePaymentOverview } from '@/lib/payments';
 import { useBillingLedger } from '@/lib/billing';
-import { headline, unpaid } from '@/lib/billingStats';
+import { currenciesOf, headline, monthly, unpaid, type Basis } from '@/lib/billingStats';
+import { budapestToday } from '@/lib/paymentRules';
 import { useImpactSummary } from '@/lib/impact';
 
 /**
@@ -34,8 +34,6 @@ import { useImpactSummary } from '@/lib/impact';
  *                   newsletter subscribers, Impact projects
  */
 
-const time = (iso: string) => new Date(iso).toLocaleTimeString(intlLocale('en-GB'), { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Budapest' });
-const dayOf = (iso: string) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Budapest' }).format(new Date(iso));
 
 function More({ to, children }: { to: string; children: string }) {
   return (
@@ -45,103 +43,8 @@ function More({ to, children }: { to: string; children: string }) {
   );
 }
 
-function Loading({ rows = 3 }: { rows?: number }) {
-  return (
-    <div className="space-y-1.5 p-4" aria-busy="true">
-      {Array.from({ length: rows }, (_, i) => <Skeleton key={i} className="h-8 w-full" />)}
-    </div>
-  );
-}
+/* ========================================================== the money == */
 
-/* ============================================================ the day == */
-
-interface DueLine { key: string; kind: string; text: string; detail: string | null; to: string; day: string; at?: string }
-
-/** Everything due today or late, as one list: the oldest first, today's meetings by the clock. */
-export function TodayBlock({ maySales, mayProjects, reloadToken }: { maySales: boolean; mayProjects: boolean; reloadToken: number }) {
-  const today = useToday(reloadToken, { sales: maySales, projects: mayProjects });
-  const day = todayIso();
-  const lines = useMemo<DueLine[]>(() => ([] as DueLine[]).concat(
-    today.meetings.map((m) => ({ key: `m${m.id}`, kind: t('Meeting'), text: m.title, detail: m.project?.name ?? null, to: m.project ? `/projects/${m.project.id}` : '/today', day, at: m.starts_at })),
-    today.tasks.map((x) => ({ key: `t${x.id}`, kind: t('Task'), text: x.text, detail: x.note ? (x.note.client ? `${x.note.client.name} · ${x.note.title}` : x.note.title) : null, to: x.note ? `/notes?note=${x.note.id}` : '/today', day: x.due_on ?? day })),
-    today.followUps.map((d) => ({ key: `f${d.id}`, kind: t('Follow-up'), text: d.next_action || d.title, detail: d.company_name ?? d.title, to: `/sales/${d.id}`, day: d.next_action_on ?? day })),
-    today.checkpoints.map((c) => ({ key: `c${c.id}`, kind: t('Checkpoint'), text: c.title, detail: c.project?.name ?? null, to: c.project ? `/projects/${c.project.id}` : '/today', day: c.due_on ?? day })),
-  ).sort((a, b) => (a.at && b.at ? a.at.localeCompare(b.at) : a.at ? -1 : b.at ? 1 : (a.day ?? '').localeCompare(b.day ?? ''))), [today.meetings, today.tasks, today.followUps, today.checkpoints, day]);
-  const late = lines.filter((l) => l.day < day).length;
-
-  return (
-    <Panel className="col-span-12 min-w-0 lg:col-span-7" aria-label={t('Today')} data-dash-today>
-      <SectionHeader
-        title={t('Today')}
-        note={today.state === 'ready' && lines.length > 0
-          ? (late > 0 ? t('{n} due · {late} late', { n: lines.length, late }) : t('{n} due', { n: lines.length }))
-          : undefined}
-        action={<More to="/today">{t('All to-dos')}</More>}
-      />
-      {today.state === 'loading' ? <Loading /> : today.state === 'error' ? (
-        <p className="t-note p-4">{t('Today could not be read.')}</p>
-      ) : today.state === 'unconfigured' ? (
-        <DataState kind="unconfigured" title={t('Not connected')} />
-      ) : lines.length === 0 ? (
-        <DataState kind="empty" title={t('Nothing due today')} body={t('No task, follow-up, checkpoint or meeting is due today or late.')} />
-      ) : (
-        <ul className="grid">
-          {lines.slice(0, 7).map((l) => (
-            <li key={l.key} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 border-b border-hairline px-4 py-2 last:border-0" data-due={l.key[0]}>
-              <span className="t-note w-20 shrink-0">{l.kind}</span>
-              <Link to={l.to} className="min-w-0 flex-1 text-[13px] text-paper hover:text-signal">
-                {l.text}{l.detail ? <span className="t-note"> · {l.detail}</span> : null}
-              </Link>
-              <span className={cn('num whitespace-nowrap text-[11px]', l.day < day ? 'text-danger' : 'text-haze')}>
-                {l.at ? time(l.at) : l.day < day ? t('late · {date}', { date: shortDate(l.day) }) : t('today')}
-              </span>
-            </li>
-          ))}
-          {lines.length > 7 && (
-            <li className="px-4 py-2"><More to="/today">{t('{n} more', { n: lines.length - 7 })}</More></li>
-          )}
-        </ul>
-      )}
-    </Panel>
-  );
-}
-
-/** The next calls booked — the diary's head. */
-export function UpcomingCalls({ reloadToken }: { reloadToken: number }) {
-  const bookings = useBookings(reloadToken);
-  const now = Date.now();
-  const next = bookings.rows.filter((b) => b.status === 'confirmed' && new Date(b.ends_at).getTime() > now).slice(0, 5);
-  const day = todayIso();
-  const tomorrow = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Budapest' }).format(new Date(now + 864e5));
-  const when = (iso: string) => {
-    const d = dayOf(iso);
-    return d === day ? t('today {time}', { time: time(iso) }) : d === tomorrow ? t('tomorrow {time}', { time: time(iso) }) : `${shortDate(d)} ${time(iso)}`;
-  };
-  return (
-    <Panel className="col-span-12 min-w-0 lg:col-span-5" aria-label={t('Next calls')} data-dash-calls>
-      <SectionHeader title={t('Next calls')} action={<More to="/bookings">{t('Bookings')}</More>} />
-      {bookings.state === 'loading' ? <Loading /> : bookings.state === 'missing' ? (
-        <DataState kind="empty" title={t('Booking is not installed on the database yet.')} />
-      ) : bookings.state !== 'ready' ? (
-        <p className="t-note p-4">{t('The bookings could not be read.')}</p>
-      ) : next.length === 0 ? (
-        <DataState kind="empty" title={t('No call booked')} body={t('Calls booked on the website and by clients appear here.')} />
-      ) : (
-        <ul className="grid">
-          {next.map((b) => (
-            <li key={b.id} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 border-b border-hairline px-4 py-2 last:border-0" data-call={b.id}>
-              <span className="min-w-0 text-[13px] text-paper">
-                {b.guest_company || b.guest_name}
-                <span className="t-note"> · {b.kind === 'client' ? (b.project?.name ?? t('client')) : (b.topic || t('first call'))}</span>
-              </span>
-              <span className={cn('num whitespace-nowrap text-[11px]', dayOf(b.starts_at) === day ? 'text-paper' : 'text-haze')}>{when(b.starts_at)}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Panel>
-  );
-}
 
 /* =========================================================== the money == */
 
@@ -151,10 +54,60 @@ export function UpcomingCalls({ reloadToken }: { reloadToken: number }) {
  * the one most of the money is in (HUF for this business) — the Revenue and
  * Invoicing screens switch between currencies, this headline does not add them.
  */
-export function MoneyBlock({ reloadToken, invoices }: { reloadToken: number; invoices: boolean }) {
+/**
+ * The money, and above it the year's invoicing: the two read one ledger, so it
+ * is read once here. The yearly chart is only the issuer's, as on Invoicing.
+ */
+export function MoneySection({ reloadToken, invoices }: { reloadToken: number; invoices: boolean }) {
+  const ledger = useBillingLedger(reloadToken);
+  return (
+    <>
+      {invoices && <YearInvoicing ledger={ledger} />}
+      <MoneyBlock reloadToken={reloadToken} invoices={invoices} ledger={ledger} />
+    </>
+  );
+}
+
+type Ledger = ReturnType<typeof useBillingLedger>;
+
+/** This year's invoiced and arrived per month: the chart of the Invoicing screen, for the first issuer. */
+function YearInvoicing({ ledger }: { ledger: Ledger }) {
+  const year = Number(budapestToday().slice(0, 4));
+  const issuer = ledger.issuers[0];
+  const rows = useMemo(() => (issuer ? ledger.rows.filter((r) => r.issuer_id === issuer.id) : []), [ledger.rows, issuer]);
+  const found = currenciesOf(rows);
+  const currency = found.includes('HUF') || found.length === 0 ? 'HUF' : found[0];
+  const basis: Basis = issuer?.vat_status === 'vat' ? 'net' : 'gross';
+  const data = useMemo(() => monthly(rows, year, currency, basis), [rows, year, currency, basis]);
+  const monthName = (m: string, form: 'short' | 'long') =>
+    new Date(`${m}-01T00:00:00Z`).toLocaleDateString(intlLocale('en-GB'), form === 'short' ? { month: 'short', timeZone: 'UTC' } : { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+  if (ledger.state === 'none' || ledger.state === 'unconfigured' || ledger.state === 'missing') return null;
+  return (
+    <Panel aria-label={t('Invoicing in {year}', { year })} data-dash-invoicing>
+      <SectionHeader title={t('Invoicing in {year}', { year })}
+        note={issuer ? `${issuer.name} · ${basis === 'net' ? t('invoiced amounts are net') : t('outside VAT: invoiced amounts are gross')}` : undefined}
+        action={<More to="/billing">{t('Invoicing')}</More>} />
+      {ledger.state === 'loading' ? (
+        <div className="p-4" aria-busy="true"><Skeleton className="h-[200px] w-full" /></div>
+      ) : ledger.state === 'error' ? (
+        <DataState kind="unavailable" title={t('The invoices could not be read')} />
+      ) : (
+        <Columns label={t('Invoiced and arrived per month, {year}, {currency}', { year, currency })}
+          ticks={data.map((r) => monthName(r.month, 'short'))} titles={data.map((r) => monthName(r.month, 'long'))}
+          series={[
+            { id: 'invoiced', label: t('Invoiced'), values: data.map((r) => r.invoiced), tone: 'signal' },
+            { id: 'collected', label: t('Arrived'), values: data.map((r) => r.collected), tone: 'chrome' },
+          ]}
+          format={(v) => money(Math.round(v), currency) ?? '—'} compact={(v) => moneyCompact(v, currency) ?? ''} />
+      )}
+    </Panel>
+  );
+}
+
+function MoneyBlock({ reloadToken, invoices, ledger }: { reloadToken: number; invoices: boolean; ledger: Ledger }) {
   const report = useRevenueReport(reloadToken);
   const overview = usePaymentOverview(true, reloadToken);
-  const ledger = useBillingLedger(invoices ? reloadToken : -1);
   const found = currencies(report.rows);
   const currency = found.includes('HUF') || found.length === 0 ? 'HUF' : found[0];
   const day = todayIso();

@@ -37,6 +37,16 @@ const server = createServer((req, res) => {
     res.writeHead(200, { 'content-type': TYPES[extname(raw)] || 'application/octet-stream' });
     return res.end(readFileSync(join(ROOT, raw)));
   }
+  // The website's own pages, for the live case studies (the Portal reads them same-origin).
+  // LIVE_FORM=1 serves them as stratosweb.hu does: `/munka-x` addresses, links
+  // rewritten without .html, attributes in single quotes.
+  const page = /^\/(index|munkaink|munka-[a-z0-9-]+)(\.html)?$/.exec(raw);
+  if (page && existsSync(join(ROOT, `/${page[1]}.html`))) {
+    let html = readFileSync(join(ROOT, `/${page[1]}.html`), 'utf8');
+    if (process.env.LIVE_FORM) html = html.replace(/<a class="flag" href="\/(munka-[a-z0-9-]+)\.html"/g, "<a class='flag' href='/$1'");
+    res.writeHead(200, { 'content-type': TYPES['.html'] });
+    return res.end(html);
+  }
   const p = raw.replace(/^\/portal/, '');
   const file = join(BUNDLE, p === '/' || p === '' ? 'index.html' : p);
   const target = existsSync(file) && extname(file) ? file : join(BUNDLE, 'index.html');
@@ -217,7 +227,7 @@ const tallShot = async (page, name) => {
 await check('the owner\'s sidebar: seven sections and Settings, in the reading order of the business', async () => {
   const { page, context, logs } = await open(browser);
   await page.goto(`${BASE}/`);
-  await page.locator('[data-dash-today]').waitFor();
+  await page.locator('[data-dash-traffic]').waitFor();
   const got = await sections(page);
   assert(JSON.stringify(got) === JSON.stringify(['Áttekintés', 'Teendők', 'Értékesítés', 'Ügyfelek', 'Projektek', 'Pénzügyek', 'Marketing', 'Beállítások']), `sections: ${got}`);
   assert(await page.locator('aside a[aria-current="page"]').innerText() === 'Áttekintés', 'the Dashboard is not marked');
@@ -283,9 +293,10 @@ await check('an admin who is not the owner: no Projects, no Finance; Settings wi
   assert(JSON.stringify(got) === JSON.stringify(['Áttekintés', 'Teendők', 'Értékesítés', 'Ügyfelek', 'Marketing', 'Beállítások']), `sections: ${got}`);
   assert(!(await tabs(page)).some((x) => x.startsWith('Súgóközpont')), 'Help centre shown to a non-owner');
   await page.goto(`${BASE}/`);
-  await page.locator('[data-dash-today]').waitFor();
+  await page.locator('[data-dash-traffic]').waitFor();
   await page.waitForTimeout(400);
   assert(await page.getByRole('region', { name: 'Pénz' }).count() === 0, 'the money is shown to a non-owner');
+  assert(await page.locator('[data-dash-invoicing]').count() === 0, 'the invoicing chart is shown to a non-owner');
   assert(!asked.some((p) => /portal_revenue_report|project_payment_overview|billing_invoices|impact_support_summary/.test(p)), `asked for the owner's money: ${asked.filter((p) => /rpc|billing/.test(p))}`);
   await context.close();
 });
@@ -297,25 +308,63 @@ await check('a team member: only the Dashboard and Case studies, under its own n
   await page.waitForTimeout(400);
   const got = await sections(page);
   assert(JSON.stringify(got) === JSON.stringify(['Áttekintés', 'Esettanulmányok']), `sections: ${got}`);
-  assert(await page.locator('[data-dash-today], [data-dash-calls]').count() === 0, 'the day is shown to a team member');
+  assert(await page.locator('[data-dash-invoicing], [data-dash-traffic]').count() === 0, 'traffic or invoicing shown to a team member');
   assert(!asked.some((p) => /note_items|bookings|time_entries|newsletter_subscribers|portal_revenue_report/.test(p)), `asked: ${asked.filter((p) => !/profiles|leads|is_owner/.test(p))}`);
   await context.close();
 });
 
-await check('Dashboard — the day: due and late in one list, meetings by the clock; the next calls, not the cancelled one', async () => {
+await check('Dashboard — traffic first where the day used to be, then this year\'s invoicing month by month, then the money', async () => {
   const { page, context, logs } = await open(browser);
   await page.goto(`${BASE}/`);
-  const todayBlock = page.locator('[data-dash-today]');
-  await todayBlock.locator('[data-due]').first().waitFor();
-  const kinds = await todayBlock.locator('[data-due]').evaluateAll((l) => l.map((x) => x.getAttribute('data-due')));
-  assert(JSON.stringify(kinds) === JSON.stringify(['m', 't', 'c', 't', 'f']), `order: ${kinds}`);
-  const head = flat(await todayBlock.locator('header').innerText());
-  assert(head.includes('5esedékes·2késik'), `header: ${head}`);
-  const first = flat(await todayBlock.locator('[data-due]').first().innerText());
-  assert(first.includes('Hetiegyeztetés') && first.includes('10:00'), `the meeting: ${first}`);
-  const calls = await page.locator('[data-dash-calls] [data-call]').evaluateAll((l) => l.map((x) => x.getAttribute('data-call')));
-  assert(JSON.stringify(calls) === JSON.stringify(['b1', 'b2', 'b4']), `calls: ${calls}`);
-  assert(flat(await page.locator('[data-call="b2"]').innerText()).includes('holnap11:00'), await page.locator('[data-call="b2"]').innerText());
+  const chart = page.locator('[data-dash-invoicing]');
+  await chart.locator('[data-columns]').waitFor();
+  assert(await page.locator('[data-dash-today], [data-dash-calls]').count() === 0, 'Today or Next calls is still on the Dashboard');
+  const top = async (sel) => (await page.locator(sel).first().boundingBox()).y;
+  const traffic = await top('[data-dash-traffic]');
+  const invoicing = await top('[data-dash-invoicing]');
+  const moneyStrip = (await page.getByRole('region', { name: 'Pénz' }).boundingBox()).y;
+  assert(traffic < invoicing && invoicing < moneyStrip, `order: traffic ${traffic}, invoicing ${invoicing}, money ${moneyStrip}`);
+  const months = await chart.locator('[role="group"] [aria-label]').evaluateAll((l) => l.map((x) => x.getAttribute('aria-label')));
+  assert(months.length === 12, `${months.length} months`);
+  // This month's columns: computed here from the same fixture.
+  const ym = day(0).slice(0, 7);
+  const invoiced = LEDGER.filter((i) => i.issued_on.startsWith(ym)).reduce((n, i) => n + i.gross, 0);
+  const arrived = LEDGER.flatMap((i) => i.payments).filter((p) => p.paid_on.startsWith(ym)).reduce((n, p) => n + p.amount, 0);
+  const mine = months[Number(ym.slice(5)) - 1].split(':').slice(1).join(':').split('·').map((x) => x.replace(/\D/g, ''));
+  assert(mine[0] === String(invoiced) && mine[1] === String(arrived), `this month: ${months[Number(ym.slice(5)) - 1]} (want ${invoiced} / ${arrived})`);
+  assert((await chart.locator('header').innerText()).includes(String(Number(ym.slice(0, 4)))), 'the year is not in the title');
+  assert(await chart.getByRole('link', { name: 'Számlázás' }).getAttribute('href') === '/portal/billing', 'no way to Invoicing');
+  assert(logs.length === 0, `script errors: ${logs.join(' | ')}`);
+  await context.close();
+});
+
+await check('Case studies: the live work page — every card in its order, with photo, logo, title and search snippet; the logo strip', async () => {
+  const { page, context, logs } = await open(browser);
+  await page.goto(`${BASE}/case-studies`);
+  const live = page.locator('[data-live-cases]');
+  await live.locator('[data-live-case]').first().waitFor();
+  // What the source page holds, read here independently.
+  const src = readFileSync(join(ROOT, 'munkaink.html'), 'utf8');
+  const want = [...src.matchAll(/<a class="flag" href="(\/munka-[a-z0-9-]+)\.html"/g)].map((m) => m[1]);
+  const got = await live.locator('[data-live-case]').evaluateAll((l) => l.map((x) => x.getAttribute('data-live-case')));
+  assert(JSON.stringify(got) === JSON.stringify(want), `order: ${got} want ${want}`);
+  const firstTitle = /<a class="flag"[\s\S]*?<h3>([^<]+)<\/h3>/.exec(src)[1].trim();
+  assert((await live.locator('[data-live-case] h3').first().innerText()).trim() === firstTitle, 'first title differs');
+  await page.waitForLoadState('networkidle');
+  const broken = await live.locator('img').evaluateAll((l) => l.filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute('src')));
+  assert(broken.length === 0, `images not loading: ${broken}`);
+  const kontyos = live.locator('[data-live-case="/munka-kontyos"]');
+  assert(await kontyos.locator('[data-case-logo] img').getAttribute('src') === '/assets/img/logo-kontyos.webp', 'Kontyos has no logo');
+  assert(await live.locator('[data-live-case="/munka-rapidkert"]').getByText('Nincs logó a sávban').count() === 1, 'Rapidkert: missing logo not said');
+  const seoTitle = /<title>([^<]+)<\/title>/.exec(readFileSync(join(ROOT, 'munka-kontyos.html'), 'utf8'))[1].trim();
+  assert((await kontyos.locator('[data-case-seo]').innerText()).includes(seoTitle), 'search title missing');
+  assert(await kontyos.getByRole('link', { name: 'Esettanulmány megnyitása' }).getAttribute('href') === 'https://stratosweb.hu/munka-kontyos', 'case link');
+  const strip = page.locator('[data-live-logos] [data-logo]');
+  const logosInHome = new Set([...readFileSync(join(ROOT, 'index.html'), 'utf8').matchAll(/src="(\/assets\/img\/logo-[\w-]+\.(?:png|webp|jpe?g|svg))"/g)].map((m) => m[1]).filter((x) => !/stratos/i.test(x))).size;
+  assert(await strip.count() === logosInHome, `${await strip.count()} logos, the home page has ${logosInHome}`);
+  const bad = await lowContrast(page);
+  assert(bad.length === 0, `contrast: ${JSON.stringify(bad.slice(0, 4))}`);
+  await tallShot(page, 'case-studies-live');
   assert(logs.length === 0, `script errors: ${logs.join(' | ')}`);
   await context.close();
 });

@@ -1,0 +1,54 @@
+{
+ "Client logos on the home page": {
+  "hu": "Ügyféllogók a főoldalon",
+  "de": "Kundenlogos auf der Startseite"
+ },
+ "In search results": {
+  "hu": "A keresőtalálatban",
+  "de": "Im Suchergebnis"
+ },
+ "Live on the website": {
+  "hu": "Élesben a weboldalon",
+  "de": "Live auf der Website"
+ },
+ "No case study found on the work page": {
+  "hu": "A Munkáink oldalon nincs esettanulmány",
+  "de": "Auf der Referenzseite ist keine Fallstudie"
+ },
+ "No logo in the strip": {
+  "hu": "Nincs logó a sávban",
+  "de": "Kein Logo in der Leiste"
+ },
+ "No photo": {
+  "hu": "Nincs kép",
+  "de": "Kein Bild"
+ },
+ "Open the case study": {
+  "hu": "Esettanulmány megnyitása",
+  "de": "Fallstudie öffnen"
+ },
+ "Open the work page": {
+  "hu": "Munkáink oldal megnyitása",
+  "de": "Referenzseite öffnen"
+ },
+ "Tags": {
+  "hu": "Címkék",
+  "de": "Schlagwörter"
+ },
+ "The live work page could not be read.": {
+  "hu": "Az élő Munkáink oldalt nem sikerült beolvasni.",
+  "de": "Die Live-Referenzseite konnte nicht gelesen werden."
+ },
+ "no case study": {
+  "hu": "nincs esettanulmány",
+  "de": "keine Fallstudie"
+ },
+ "{n} case studies on stratosweb.hu/munkaink.html, in their order there · read {when}": {
+  "hu": "{n} esettanulmány a stratosweb.hu/munkaink.html oldalon, az ottani sorrendben · beolvasva {when}",
+  "de": "{n} Fallstudien auf stratosweb.hu/munkaink.html, in der dortigen Reihenfolge · gelesen {when}"
+ },
+ "{n} logos · {m} of them with a case study": {
+  "hu": "{n} logó · ebből {m} esettanulmánnyal",
+  "de": "{n} Logos · davon {m} mit Fallstudie"
+ }
+}

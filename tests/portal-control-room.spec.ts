@@ -186,9 +186,9 @@ test.describe('the Dashboard hierarchy', () => {
   const dashboard = code('pages', 'dashboard.tsx');
 
   test('the six sections appear in the prescribed order', () => {
-    // 2026-12-18: the day, the money and the week come straight after the
-    // executive strip (features/dashboard/DayAndMoney.tsx).
-    const order = ['ExecutiveStrip', 'TodayBlock', 'UpcomingCalls', 'MoneyBlock', 'WeekStrip', 'TrafficPulse', 'LivePanel', 'ConversionPath', 'Acquisition',
+    // 2026-12-18: traffic straight after the executive strip (where Today and
+    // Next calls were briefly), then the year's invoicing and the money, then the week.
+    const order = ['ExecutiveStrip', 'TrafficPulse', 'LivePanel', 'MoneySection', 'WeekStrip', 'ConversionPath', 'Acquisition',
       'RecentLeads', 'Attention', 'SystemLine'];
     // Where each component is USED, not where it is defined.
     const render = dashboard.slice(

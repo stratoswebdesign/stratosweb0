@@ -68,7 +68,8 @@ export function ProjectsScreen() {
   const mayEdit = canAccess(profile, 'manage_projects');
 
   const requested = params.get('view');
-  const view: View = requested === 'closed' || requested === 'monthly' || requested === 'all' ? requested : 'active';
+  // All is the default (the owner's ask, 2026-12-18): /projects opens on it, Active is ?view=active.
+  const view: View = requested === 'closed' || requested === 'monthly' || requested === 'active' ? requested : 'all';
   const { rows, state, message, reload } = useProjects(reloadToken);
   const [query, setQuery] = useState('');
   const [flag, setFlag] = useState<Flag>('all');
@@ -76,7 +77,7 @@ export function ProjectsScreen() {
 
   const setView = (next: View) => {
     const updated = new URLSearchParams(params);
-    if (next === 'active') updated.delete('view'); else updated.set('view', next);
+    if (next === 'all') updated.delete('view'); else updated.set('view', next);
     setParams(updated, { replace: true });
   };
 

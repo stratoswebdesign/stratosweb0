@@ -5,6 +5,7 @@ import { useScope } from '@/lib/scope';
 import { ROLE_LABELS, type Role } from '@/lib/permissions';
 import { LanguageSwitch, useLanguage } from '@/features/i18n/LanguageGate';
 import { ThemeSwitch } from '@/components/ThemeSwitch';
+import { LiveCases } from '@/features/caseStudies/LiveCases';
 import { intlLocale, t, tc } from '@/lib/i18n';
 import { disablePush, enablePush, pushState, type PushState } from '@/lib/push';
 import { canAccess } from '@/lib/permissions';
@@ -115,8 +116,12 @@ export function CaseStudiesScreen() {
   );
   const { query, setQuery, filtered } = useSearch(rows, ['title', 'client_name']);
 
+  // What is up on the website now (2026-12-18), above the Portal's own records.
   return (
-    <DataPanel
+    <div className="grid gap-4">
+    <LiveCases reloadToken={reloadToken} />
+    {/* The Portal's own records, shown once there are any: the live page above is what is up. */}
+    {rows.length > 0 && <DataPanel
       title={t('All case studies')}
       state={state} message={message} count={filtered.length} reload={reload}
       search={{ value: query, onChange: setQuery, placeholder: t('Title or client…') }}
@@ -136,7 +141,8 @@ export function CaseStudiesScreen() {
           </Row>
         ))}
       </Table>
-    </DataPanel>
+    </DataPanel>}
+    </div>
   );
 }
 
