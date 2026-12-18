@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { NavLink, Outlet, useLocation, useMatch } from 'react-router-dom';
+import { Link, Outlet, useLocation, useMatch } from 'react-router-dom';
 import {
   Activity, Building2, CalendarCheck, CalendarClock, ChartLine, Clock, FileStack, FolderKanban, HeartHandshake, Image, Inbox, LayoutDashboard, LifeBuoy, LogOut,
   ArrowDownUp, Mail, Menu, NotebookPen, ReceiptText, RefreshCw, ScrollText, Settings, Sparkles, Target, Trash2, Users, Wallet, X,
@@ -10,6 +10,7 @@ import { LanguageSwitch } from '@/features/i18n/LanguageGate';
 import { can, canAccess, ROLE_LABELS, type Capability } from '@/lib/permissions';
 import { useScope } from '@/lib/scope';
 import { useHasIssuer } from '@/lib/billing';
+import { useTheme } from '@/lib/theme';
 import { supabase } from '@/lib/supabase';
 import { useHealth } from '@/lib/health';
 import { ENVIRONMENTS, RANGES } from '@/lib/analytics';
@@ -19,27 +20,13 @@ import { t } from '@/lib/i18n';
 /**
  * The Control Room shell.
  *
- * ## The two halves of the navigation, and why there are two
+ * ## The navigation: sections, and their screens as tabs
  *
- * The Portal has four PRODUCTS and a number of RECORDS, and before this they
- * were one flat list of nine equal items in which "Case studies" sat at the
- * same weight as "Leads". The four below answer four different questions and
- * that is the whole information architecture:
- *
- *     Dashboard   decisions      what is happening right now
- *     Analytics   analysis       what happened, and why
- *     Leads       work           who needs action
- *     System      diagnostics    is the infrastructure up
- *
- * Everything under the divider is a table of records that exists, works, and is
- * not one of those four questions. It is not hidden — removing a working screen
- * because its presentation changed would be the wrong trade — but it is drawn
- * quieter and lower, which is what "subordinate" means in a list.
- *
- * Clients is deliberately NOT a fifth product. `organizations` is a real table
- * with real policies, but an organisation list is not a client portal: there is
- * no client account, no client-facing surface and no client workflow yet. A
- * top-level Clients item today would be a promise the product cannot keep.
+ * Seven sections and one Settings below a divider (SECTIONS and ADMIN below,
+ * 2026-12-18). A section's sidebar link opens its first screen; its screens
+ * are a tab row at the top of each of them (SectionTabs), so the sidebar says
+ * which part of the business you are in and the tabs say which screen. Every
+ * screen keeps its own address.
  *
  * ## The command bar
  *
@@ -50,72 +37,95 @@ import { t } from '@/lib/i18n';
  */
 
 interface NavItem { to: string; label: string; icon: typeof LayoutDashboard; cap: Capability; /** Shown only to an account that invoices as somebody (billing_issuers). */ issuerOnly?: boolean }
+interface NavSection { label: string; icon: typeof LayoutDashboard; items: NavItem[] }
 
 /**
- * The products. Order is the reading order of the whole product, and it follows
- * the business rather than the alphabet:
+ * THE SECTIONS (2026-12-18 — the owner: "már el lehet tévedni a Portálban").
  *
- *     Dashboard   decisions      what is happening right now
- *     Analytics   analysis       what happened, and why
- *     Leads       work           who needs answering
- *     Sales       commerce       what is likely to close
- *     Clients     relationships  who we work for
- *     Projects    delivery       what we owe them
- *     System      diagnostics    is the infrastructure up
+ * The Portal had grown to 23 menu items — sixteen products and seven records —
+ * one per screen, in one long list. Now the sidebar holds seven SECTIONS and
+ * one Settings; a section's screens are its TABS, drawn at the top of each of
+ * them (SectionTabs). Every screen and every address stays as it was: nothing
+ * is removed, it moves under the question it answers.
  *
- * P2 promoted three of these. Clients and Projects were records — read-only
- * tables with no detail route — and P1's note said Clients was deliberately NOT
- * a product because "an organisation list is not a client portal: there is no
- * client account, no client-facing surface and no client workflow yet". Two of
- * those three are now true. A client has a relationship hub, a lifetime value
- * and contacts; a project has milestones, costs and a contribution figure. They
- * earn the promotion by having become answers to questions rather than lists of
- * rows — and this is still not a client portal, which stays out of scope.
+ *     Dashboard   what is happening right now
+ *     To do       what I do today     Today · Bookings · Notes · Hours
+ *     Sales       who could buy       Leads · Opportunities
+ *     Clients     who we work for
+ *     Projects    what we deliver     Projects · Impact · Documents
+ *     Finance     the money           Revenue · Invoicing
+ *     Marketing   who finds us        Analytics · Newsletter · Case studies
+ *     ─────
+ *     Settings    the Portal itself   Settings · Users · Activity · System ·
+ *                                     Help centre · Import & export · Trash
+ *
+ * A section shows only the tabs this account may open (the capability, and
+ * Invoicing only to an issuer); a section with none is not drawn; one with a
+ * single tab is drawn under that tab's own name and has no tab row. The
+ * sidebar link goes to the section's first tab that may be opened.
  */
-const PRIMARY: NavItem[] = [
-  { to: '/',          label: 'Dashboard', icon: LayoutDashboard, cap: 'view_dashboard' },
-  // What is due today or late: tasks, follow-ups, checkpoints, meetings.
-  { to: '/today',     label: 'Today',     icon: CalendarCheck,   cap: 'manage_clients' },
-  // Calls booked on the public page and by clients: Google Meet, in the owner's calendar.
-  { to: '/bookings',  label: 'Bookings',  icon: CalendarClock,   cap: 'manage_clients' },
-  { to: '/analytics', label: 'Analytics', icon: ChartLine,       cap: 'view_analytics' },
-  { to: '/leads',     label: 'Leads',     icon: Inbox,           cap: 'view_leads' },
-  // The double opt-in list and the campaigns sent to it. Admins only.
-  { to: '/newsletter', label: 'Newsletter', icon: Mail,          cap: 'manage_newsletter' },
-  { to: '/sales',     label: 'Sales',     icon: Target,          cap: 'view_sales' },
-  { to: '/clients',   label: 'Clients',   icon: Building2,       cap: 'view_clients' },
-  // Working notes and checklists, optionally about a client.
-  { to: '/notes',     label: 'Notes',     icon: NotebookPen,     cap: 'manage_clients' },
-  // Who worked how many hours, on what — everybody's week.
-  { to: '/hours',     label: 'Hours',     icon: Clock,           cap: 'manage_clients' },
-  { to: '/projects',  label: 'Projects',  icon: FolderKanban,    cap: 'view_projects' },
-  // What came in and what is coming: built from the payments, owner-only.
-  { to: '/revenue',   label: 'Revenue',   icon: Wallet,          cap: 'view_projects' },
-  // The invoices themselves, from Számlázz.hu: only for the account they are
-  // issued from — not the owner's delegates (supabase/BILLING.md).
-  { to: '/billing',   label: 'Invoicing', icon: ReceiptText,     cap: 'manage_settings', issuerOnly: true },
-  // The free programme: its own pipeline and its own projects. Owner-only,
-  // like Projects (see OWNER_CAPABILITIES).
-  { to: '/impact',    label: 'Impact',    icon: HeartHandshake,  cap: 'view_impact' },
-  // The private document library: every paid and Impact project's files.
-  // Owner-only (OWNER_CAPABILITIES).
-  { to: '/documents', label: 'Documents', icon: FileStack,       cap: 'view_documents' },
-  { to: '/system',    label: 'System',    icon: Activity,        cap: 'view_system' },
+const SECTIONS: NavSection[] = [
+  { label: 'Dashboard', icon: LayoutDashboard, items: [
+    { to: '/',          label: 'Dashboard', icon: LayoutDashboard, cap: 'view_dashboard' },
+  ] },
+  { label: 'To do', icon: CalendarCheck, items: [
+    // What is due today or late: tasks, follow-ups, checkpoints, meetings.
+    { to: '/today',     label: 'Today',     icon: CalendarCheck,   cap: 'manage_clients' },
+    // Calls booked on the public page and by clients: Google Meet, in the owner's calendar.
+    { to: '/bookings',  label: 'Bookings',  icon: CalendarClock,   cap: 'manage_clients' },
+    // Working notes and checklists, optionally about a client.
+    { to: '/notes',     label: 'Notes',     icon: NotebookPen,     cap: 'manage_clients' },
+    // Who worked how many hours, on what — everybody's week.
+    { to: '/hours',     label: 'Hours',     icon: Clock,           cap: 'manage_clients' },
+  ] },
+  { label: 'Sales', icon: Target, items: [
+    { to: '/leads',     label: 'Leads',     icon: Inbox,           cap: 'view_leads' },
+    // The pipeline: four views of one screen, in a query parameter.
+    { to: '/sales',     label: 'Opportunities', icon: Target,      cap: 'view_sales' },
+  ] },
+  { label: 'Clients', icon: Building2, items: [
+    { to: '/clients',   label: 'Clients',   icon: Building2,       cap: 'view_clients' },
+  ] },
+  { label: 'Projects', icon: FolderKanban, items: [
+    { to: '/projects',  label: 'Projects',  icon: FolderKanban,    cap: 'view_projects' },
+    // The free programme: its own pipeline and its own projects. Owner-only,
+    // like Projects (see OWNER_CAPABILITIES).
+    { to: '/impact',    label: 'Impact',    icon: HeartHandshake,  cap: 'view_impact' },
+    // The private document library: every paid and Impact project's files.
+    // Owner-only (OWNER_CAPABILITIES).
+    { to: '/documents', label: 'Documents', icon: FileStack,       cap: 'view_documents' },
+  ] },
+  { label: 'Finance', icon: Wallet, items: [
+    // What came in and what is coming: built from the payments, owner-only.
+    { to: '/revenue',   label: 'Revenue',   icon: Wallet,          cap: 'view_projects' },
+    // The invoices themselves, from Számlázz.hu: only for the account they are
+    // issued from — not the owner's delegates (supabase/BILLING.md).
+    { to: '/billing',   label: 'Invoicing', icon: ReceiptText,     cap: 'manage_settings', issuerOnly: true },
+  ] },
+  { label: 'Marketing', icon: ChartLine, items: [
+    { to: '/analytics', label: 'Analytics', icon: ChartLine,       cap: 'view_analytics' },
+    // The double opt-in list and the campaigns sent to it. Admins only.
+    { to: '/newsletter', label: 'Newsletter', icon: Mail,          cap: 'manage_newsletter' },
+    { to: '/case-studies', label: 'Case studies', icon: Image,     cap: 'view_case_studies' },
+  ] },
 ];
 
-/** Records and administration. Real screens, subordinate weight. */
-const SECONDARY: NavItem[] = [
-  { to: '/case-studies', label: 'Case studies', icon: Image,      cap: 'view_case_studies' },
-  // The client help centre's knowledge base. Owner-only (OWNER_CAPABILITIES).
-  { to: '/help',         label: 'Help centre',  icon: LifeBuoy,   cap: 'manage_help' },
+/** The Portal itself — below the divider, quieter: one item, its screens as tabs. */
+const ADMIN: NavSection = { label: 'Settings', icon: Settings, items: [
+  { to: '/settings',     label: 'Settings',     icon: Settings,   cap: 'manage_settings' },
   { to: '/users',        label: 'Users',        icon: Users,      cap: 'manage_users' },
   { to: '/activity',     label: 'Activity',     icon: ScrollText, cap: 'view_activity' },
+  { to: '/system',       label: 'System',       icon: Activity,   cap: 'view_system' },
+  // The client help centre's knowledge base. Owner-only (OWNER_CAPABILITIES).
+  { to: '/help',         label: 'Help centre',  icon: LifeBuoy,   cap: 'manage_help' },
   // CSV export of every list; clients and leads imported from CSV.
   { to: '/data',         label: 'Import & export', icon: ArrowDownUp, cap: 'manage_clients' },
-  { to: '/settings',     label: 'Settings',     icon: Settings,   cap: 'manage_settings' },
   // Projects, clients and leads moved to the Trash: restore or delete for good.
   { to: '/trash',        label: 'Trash',        icon: Trash2,     cap: 'manage_leads' },
-];
+] };
+
+/** Whether a screen's address is this item's (its detail and sub-screens included). */
+const owns = (item: NavItem, path: string) => (item.to === '/' ? path === '/' : path === item.to || path.startsWith(`${item.to}/`));
 
 /**
  * What the command bar calls the screen you are on.
@@ -128,7 +138,7 @@ const TITLES: { path: string; title: string }[] = [
   { path: '/analytics', title: 'Analytics' },
   { path: '/leads', title: 'Leads' },
   { path: '/newsletter', title: 'Newsletter' },
-  { path: '/sales', title: 'Sales' },
+  { path: '/sales', title: 'Opportunities' },
   { path: '/system', title: 'System' },
   { path: '/projects', title: 'Projects' },
   { path: '/revenue', title: 'Revenue' },
@@ -162,6 +172,9 @@ const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userA
 
 export function PortalShell() {
   const { profile, signOut } = useAuth();
+  // Keeps "System" following the device live on every screen: the theme
+  // switch that used to do it from the sidebar now lives on Settings.
+  useTheme();
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -211,8 +224,11 @@ export function PortalShell() {
   }, [jarvis, toggleJarvis]);
 
   const invoices = useHasIssuer(canAccess(profile, 'manage_settings'));
-  const primary = PRIMARY.filter((n) => canAccess(profile, n.cap) && (!n.issuerOnly || invoices));
-  const secondary = SECONDARY.filter((n) => canAccess(profile, n.cap));
+  const allowed = (n: NavItem) => canAccess(profile, n.cap) && (!n.issuerOnly || invoices);
+  const narrow = (x: NavSection): NavSection => ({ ...x, items: x.items.filter(allowed) });
+  const sections = SECTIONS.map(narrow).filter((x) => x.items.length > 0);
+  const admin = narrow(ADMIN);
+  const here = [...sections, admin].find((x) => x.items.some((i) => owns(i, location.pathname)));
 
   const title = leadDetail ? t('Lead')
     : dealDetail ? t('Opportunity')
@@ -244,11 +260,10 @@ export function PortalShell() {
 
   const nav = (
     <div className="grid gap-5">
-      <NavGroup items={primary} label={t('Portal sections')} />
-      {secondary.length > 0 && (
+      <NavGroup sections={sections} path={location.pathname} label={t('Portal sections')} />
+      {admin.items.length > 0 && (
         <div className="border-t border-hairline pt-4">
-          <p className="t-section mb-1.5 px-2.5 text-haze">{t('Records')}</p>
-          <NavGroup items={secondary} label={t('Records and administration')} subdued />
+          <NavGroup sections={[admin]} path={location.pathname} label={t('The Portal\'s settings')} subdued />
         </div>
       )}
     </div>
@@ -320,6 +335,7 @@ export function PortalShell() {
           {/* One boundary for every split route (see App.tsx). A reserved block
               rather than a spinner: the shell is already drawn, and the thing
               arriving is a screen, so the layout should not jump when it does. */}
+          <SectionTabs section={here} path={location.pathname} />
           <Suspense fallback={<Skeleton className="h-[60dvh] w-full" />}>
             <Outlet />
           </Suspense>
@@ -384,45 +400,79 @@ function Lockup() {
 
 /* ============================================================= navigation == */
 
-function NavGroup({ items, label, subdued = false }: { items: NavItem[]; label: string; subdued?: boolean }) {
+function NavGroup({ sections, path, label, subdued = false }: { sections: NavSection[]; path: string; label: string; subdued?: boolean }) {
   return (
     <nav aria-label={label} className="grid gap-0.5">
-      {items.map(({ to, label: text, icon: Icon }) => (
-        <NavLink
-          key={to}
-          to={to}
-          end={to === '/'}
-          className={({ isActive }) => cn(
-            'group relative flex items-center gap-2.5 rounded-sm py-[7px] pl-3 pr-2 transition-colors',
-            subdued ? 'text-[13px]' : 'text-[13.5px]',
-            isActive
-              ? 'bg-flare font-[520] text-paper'
-              : cn('hover:bg-flare hover:text-paper', subdued ? 'text-haze' : 'text-haze'),
-          )}
-        >
-          {({ isActive }) => (
-            <>
-              {/* The active marker: a 2px rule at the leading edge. The one
-                  piece of yellow in the sidebar, and it is here because "which
-                  section am I in" is the question the sidebar exists to answer. */}
-              <span
-                className={cn(
-                  'absolute inset-y-2 left-1 w-[3px] rounded-full',
-                  isActive ? 'bg-signal' : 'bg-transparent',
-                )}
-                aria-hidden="true"
-              />
-              <Icon
-                size={subdued ? 13 : 14}
-                strokeWidth={1.75}
-                className={isActive ? 'text-paper' : 'text-haze'}
-                aria-hidden="true"
-              />
-              <span className="truncate">{t(text)}</span>
-            </>
-          )}
-        </NavLink>
-      ))}
+      {sections.map((section) => {
+        const first = section.items[0];
+        // One screen only: the section goes by that screen's own name.
+        const { label: text, icon: Icon } = section.items.length > 1 ? section : first;
+        const isActive = section.items.some((i) => owns(i, path));
+        return (
+          <Link
+            key={section.label}
+            to={first.to}
+            aria-current={isActive ? 'page' : undefined}
+            data-nav-section={section.label}
+            className={cn(
+              'group relative flex items-center gap-2.5 rounded-sm py-[7px] pl-3 pr-2 transition-colors',
+              subdued ? 'text-[13px]' : 'text-[13.5px]',
+              isActive ? 'bg-flare font-[520] text-paper' : 'text-haze hover:bg-flare hover:text-paper',
+            )}
+          >
+            {/* The active marker: a 2px rule at the leading edge. The one
+                piece of yellow in the sidebar, and it is here because "which
+                section am I in" is the question the sidebar exists to answer. */}
+            <span
+              className={cn(
+                'absolute inset-y-2 left-1 w-[3px] rounded-full',
+                isActive ? 'bg-signal' : 'bg-transparent',
+              )}
+              aria-hidden="true"
+            />
+            <Icon
+              size={subdued ? 13 : 14}
+              strokeWidth={1.75}
+              className={isActive ? 'text-paper' : 'text-haze'}
+              aria-hidden="true"
+            />
+            <span className="truncate">{t(text)}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+/**
+ * The section's screens, at the top of each of them: where you are within the
+ * section, and one click to its other screens. Not drawn for a section with
+ * one screen. Scrolls sideways on a phone rather than wrapping.
+ */
+function SectionTabs({ section, path }: { section: NavSection | undefined; path: string }) {
+  if (!section || section.items.length < 2) return null;
+  return (
+    <nav aria-label={t('{section}: pages', { section: t(section.label) })} className="-mx-4 mb-4 overflow-x-auto px-4 sm:-mx-5 sm:px-5 lg:mx-0 lg:px-0" data-section-tabs={section.label}>
+      <div className="flex w-max gap-0.5 rounded-sm border border-hair p-0.5">
+        {section.items.map(({ to, label, icon: Icon }) => {
+          const active = owns({ to } as NavItem, path);
+          return (
+            <Link
+              key={to}
+              to={to}
+              aria-current={active ? 'page' : undefined}
+              className={cn(
+                'flex items-center gap-1.5 whitespace-nowrap rounded-[7px] px-3 py-1.5 text-[12.5px] font-[520] transition-colors',
+                'focus-visible:outline-2 focus-visible:outline-signal',
+                active ? 'bg-flare text-paper' : 'text-haze hover:text-paper',
+              )}
+            >
+              <Icon size={12} strokeWidth={1.75} aria-hidden="true" />
+              {t(label)}
+            </Link>
+          );
+        })}
+      </div>
     </nav>
   );
 }
@@ -460,8 +510,14 @@ function SidebarFooter({
       )}
       <p className="truncate text-[12px] text-paper">{profile?.full_name || profile?.email || '—'}</p>
       <p className="t-note mb-2 truncate">{profile ? t(ROLE_LABELS[profile.role]) : '—'}</p>
-      <ThemeSwitch className="mb-2 w-full" dense />
-      <LanguageSwitch className="mb-2" />
+      {/* Appearance and language are on Settings (2026-12-18); an account
+          that cannot open Settings keeps them here. */}
+      {!canAccess(profile, 'manage_settings') && (
+        <>
+          <ThemeSwitch className="mb-2 w-full" dense />
+          <LanguageSwitch className="mb-2" />
+        </>
+      )}
       <Button size="sm" variant="quiet" className="-ml-2 w-[calc(100%+0.5rem)] justify-start" onClick={onSignOut}>
         <LogOut size={12} aria-hidden="true" /> {t('Sign out')}
       </Button>

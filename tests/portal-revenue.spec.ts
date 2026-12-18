@@ -663,11 +663,13 @@ test.describe('the P2 modules', () => {
   test('the navigation gains Sales, Clients and Projects as products', () => {
     // §45 — restrained, and no deep nesting for small features.
     const shell = code('components', 'shell', 'PortalShell.tsx');
-    const primary = /const PRIMARY: NavItem\[\] = \[([\s\S]*?)\];/.exec(shell);
-    const labels = [...primary![1].matchAll(/label: '([^']+)'/g)].map((m) => m[1]);
-    expect(labels).toEqual([
-      'Dashboard', 'Today', 'Bookings', 'Analytics', 'Leads', 'Newsletter', 'Sales', 'Clients', 'Notes', 'Hours', 'Projects', 'Revenue', 'Invoicing', 'Impact', 'Documents', 'System',
-    ]);
+    // Since 2026-12-18 they are sections (portal-control-room.spec.ts has the
+    // whole list): Sales holds Leads and the Opportunities screen; Clients and
+    // Projects are sections of their own.
+    const sections = /const SECTIONS: NavSection\[\] = \[([\s\S]*?)\n\];/.exec(shell);
+    const labels = [...sections![1].matchAll(/\{ label: '([^']+)', icon: \w+, items:/g)].map((m) => m[1]);
+    expect(labels).toEqual(['Dashboard', 'To do', 'Sales', 'Clients', 'Projects', 'Finance', 'Marketing']);
+    expect(shell).toMatch(/\{ to: '\/sales',\s+label: 'Opportunities'/);
 
     // Sales does NOT get four sidebar children. Its four views are one screen
     // and live in a query parameter.

@@ -37,6 +37,7 @@
     "check:jarvis:ui": "node scripts/portal-jarvis-check.mjs",
     "test:billing": "STRATOS_GATE_SERVER=1 playwright test tests/portal-billing-db.spec.ts tests/szamlazz.spec.ts tests/szamlazz-issue.spec.ts tests/billing-stats.spec.ts tests/billing-match.spec.ts --project=node",
     "check:billing:ui": "node scripts/portal-billing-check.mjs",
+    "check:dashboard:ui": "node scripts/portal-dashboard-check.mjs",
     "test:payments": "playwright test tests/portal-payments.spec.ts tests/portal-payments-db.spec.ts --project=node",
     "check:pg:integration": "node scripts/pg-integration-check.mjs",
     "check:release:local": "node scripts/local-supabase-release.mjs",

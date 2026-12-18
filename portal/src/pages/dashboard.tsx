@@ -26,6 +26,8 @@ import {
   statusTone, today, type Lead,
 } from '@/lib/leads';
 import { intlLocale, t } from '@/lib/i18n';
+import { useHasIssuer } from '@/lib/billing';
+import { MoneyBlock, TodayBlock, UpcomingCalls, WeekStrip } from '@/features/dashboard/DayAndMoney';
 
 /**
  * THE DASHBOARD — decisions.
@@ -44,6 +46,9 @@ import { intlLocale, t } from '@/lib/i18n';
  * The order is fixed and is not a taste:
  *
  *   01  executive summary      what the business is doing
+ *   01b today + next calls     what I do today (2026-12-18)
+ *   01c money                  what came in, what is owed (owner; invoices: the issuer)
+ *   01d this week              hours, calls, subscribers, Impact
  *   02  traffic + live         what the website is doing
  *   03  pipeline + conversion  what is likely to close, and what converts
  *   04  acquisition + revenue  where it comes from, and what it is worth
@@ -93,6 +98,9 @@ export function DashboardScreen() {
   const maySystem = can(profile?.role, 'view_system');
   const maySales = can(profile?.role, 'view_sales');
   const mayProjects = canAccess(profile, 'view_projects');
+  // The day, the money and the week (features/dashboard/DayAndMoney.tsx).
+  const mayDay = canAccess(profile, 'manage_clients');
+  const issuer = useHasIssuer(canAccess(profile, 'manage_settings'));
 
   const leads = useRows<Lead>('leads', LEAD_COLUMNS, 'created_at', reloadToken, 'trashed_at');
   const { state: analytics } = useAnalytics(range, environment, mayAnalytics, reloadToken);
@@ -127,6 +135,23 @@ export function DashboardScreen() {
         summary={summary}
         compare={compare}
       />
+
+      {/* 01b — the day: what is due, and the next calls */}
+      {mayDay && (
+        <Grid>
+          <TodayBlock maySales={maySales} mayProjects={mayProjects} reloadToken={reloadToken} />
+          <UpcomingCalls reloadToken={reloadToken} />
+        </Grid>
+      )}
+
+      {/* 01c — the money: the owner's, and the invoices only the issuer's */}
+      {mayProjects && <MoneyBlock reloadToken={reloadToken} invoices={issuer} />}
+
+      {/* 01d — the week */}
+      <WeekStrip reloadToken={reloadToken} may={{
+        hours: mayDay, bookings: mayDay,
+        newsletter: canAccess(profile, 'manage_newsletter'), impact: canAccess(profile, 'view_impact'),
+      }} />
 
       {/* 02 */}
       {mayAnalytics && (

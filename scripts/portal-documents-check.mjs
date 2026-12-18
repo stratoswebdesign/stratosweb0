@@ -360,9 +360,12 @@ await check('a non-owner has no Documents navigation, is redirected, and sends n
 });
 
 await check('owner: every project is a folder — paid, Impact, and closed/archived ones on request', async () => {
-  const { page, context } = await open(browser);
+  const { page, context, logs } = await open(browser);
   await page.goto(`${BASE}/`);
-  await page.getByRole('link', { name: 'Documents' }).first().click();
+  // Documents is a tab of the Projects section (2026-12-18).
+  await page.getByRole('link', { name: 'Dashboard' }).first().waitFor();
+  await page.locator('aside [data-nav-section="Projects"]').click();
+  await page.locator('[data-section-tabs]').getByRole('link', { name: 'Documents' }).click();
   await page.getByRole('link', { name: 'Rapidkert website' }).waitFor();
   assert(await page.getByRole('link', { name: 'Tanoda website' }).count() === 1, 'Impact project missing');
   assert(await page.getByRole('link', { name: 'Old brochure' }).count() === 0, 'archived project shown among open ones');
