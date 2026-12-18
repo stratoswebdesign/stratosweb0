@@ -183,5 +183,9 @@
  "System follows the light or dark setting of this device. The choice is kept in this browser.": {
   "hu": "A Rendszer ennek az eszköznek a világos vagy sötét beállítását követi. A választást ez a böngésző jegyzi meg.",
   "de": "System folgt der hellen oder dunklen Einstellung dieses Geräts. Die Wahl wird in diesem Browser gespeichert."
+ },
+ "Invoicing in {year}": {
+  "hu": "Számlázás, {year}",
+  "de": "Rechnungen {year}"
  }
 }

@@ -601,7 +601,7 @@ const browser = await chromium.launch();
 
 await check('owner: Projects is in the navigation and the list shows the three signals separately', async () => {
   const { page, context } = await open(browser);
-  await page.goto(`${BASE}/projects`);
+  await page.goto(`${BASE}/projects?view=active`);
   await page.getByRole('link', { name: 'Projects' }).first().waitFor();
   await page.locator('tbody').getByText('Late website').waitFor();
   const signal = async (name) => page.locator('tr', { hasText: name }).locator('[data-signal]').evaluateAll((els) => els.map((e) => e.dataset.signal));
@@ -615,9 +615,22 @@ await check('owner: Projects is in the navigation and the list shows the three s
   await context.close();
 });
 
-await check('owner: the filter isolates late, waiting and blocked; search reaches the closed view', async () => {
+await check('owner: Projects opens on All (the owner\'s choice, 2026-12-18); Active is a click away', async () => {
   const { page, context } = await open(browser);
   await page.goto(`${BASE}/projects`);
+  const views = page.getByRole('navigation', { name: 'Project views' });
+  await views.locator('[aria-current="page"]').waitFor();
+  assert((await views.locator('[aria-current="page"]').innerText()).startsWith('All'), `opened on ${await views.locator('[aria-current="page"]').innerText()}`);
+  await views.getByRole('button', { name: /^Active/ }).click();
+  await page.waitForURL(/view=active$/);
+  await views.getByRole('button', { name: /^All/ }).click();
+  await page.waitForURL(/\/projects$/);
+  await context.close();
+});
+
+await check('owner: the filter isolates late, waiting and blocked; search reaches the closed view', async () => {
+  const { page, context } = await open(browser);
+  await page.goto(`${BASE}/projects?view=active`);
   await page.locator('tbody').getByText('Late website').waitFor();
   await page.selectOption('#project-flag', 'blocked');
   assert(await page.locator('tbody tr').count() === 1 && await page.getByText('Blocked hosting').isVisible(), 'blocked filter');
@@ -829,7 +842,7 @@ await check('impact: owner sees the nav item, counters computed from the project
 
 await check('impact: the paid Projects list does not contain Impact projects', async () => {
   const { page, context } = await open(browser);
-  await page.goto(`${BASE}/projects`);
+  await page.goto(`${BASE}/projects?view=active`);
   await page.locator('tbody').getByText('Late website').waitFor();
   assert(await page.getByText('Tanoda website').count() === 0, 'Impact project in the paid list');
   await context.close();
@@ -1152,7 +1165,7 @@ await check('payments: phone width — no horizontal scroll on the project and t
 
 await check('monthly: a view of its own, with the running fees per currency; Active and Closed exclude it', async () => {
   const { page, context } = await open(browser);
-  await page.goto(`${BASE}/projects`);
+  await page.goto(`${BASE}/projects?view=active`);
   await page.getByRole('link', { name: 'Ready to close' }).waitFor();
   assert(!(await page.getByText('Website care').isVisible()), 'a monthly contract is listed under Active');
   await page.getByRole('button', { name: 'Monthly contracts (2)' }).click();
@@ -2040,7 +2053,7 @@ await check('owner: Appearance on Settings — System follows the device, Light/
   for (const scheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme: scheme });
     await page.waitForFunction((t) => document.documentElement.dataset.theme === t, scheme);
-    for (const path of ['/', '/today', '/bookings', '/notes', '/hours', '/projects', '/projects?view=all', '/projects/p-late', '/projects?view=monthly', '/projects/m-care', '/trash', '/sales?view=table', '/sales/deal-1', '/leads/l-new', '/impact', '/help', `/clients/${ORG.id}`]) {
+    for (const path of ['/', '/today', '/bookings', '/notes', '/hours', '/projects', '/projects?view=active', '/projects/p-late', '/projects?view=monthly', '/projects/m-care', '/trash', '/sales?view=table', '/sales/deal-1', '/leads/l-new', '/impact', '/help', `/clients/${ORG.id}`]) {
       await page.goto(`${BASE}${path}`);
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(150);

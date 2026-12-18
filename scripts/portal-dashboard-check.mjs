@@ -217,7 +217,7 @@ const tallShot = async (page, name) => {
 await check('the owner\'s sidebar: seven sections and Settings, in the reading order of the business', async () => {
   const { page, context, logs } = await open(browser);
   await page.goto(`${BASE}/`);
-  await page.locator('[data-dash-today]').waitFor();
+  await page.locator('[data-dash-traffic]').waitFor();
   const got = await sections(page);
   assert(JSON.stringify(got) === JSON.stringify(['Áttekintés', 'Teendők', 'Értékesítés', 'Ügyfelek', 'Projektek', 'Pénzügyek', 'Marketing', 'Beállítások']), `sections: ${got}`);
   assert(await page.locator('aside a[aria-current="page"]').innerText() === 'Áttekintés', 'the Dashboard is not marked');
@@ -283,9 +283,10 @@ await check('an admin who is not the owner: no Projects, no Finance; Settings wi
   assert(JSON.stringify(got) === JSON.stringify(['Áttekintés', 'Teendők', 'Értékesítés', 'Ügyfelek', 'Marketing', 'Beállítások']), `sections: ${got}`);
   assert(!(await tabs(page)).some((x) => x.startsWith('Súgóközpont')), 'Help centre shown to a non-owner');
   await page.goto(`${BASE}/`);
-  await page.locator('[data-dash-today]').waitFor();
+  await page.locator('[data-dash-traffic]').waitFor();
   await page.waitForTimeout(400);
   assert(await page.getByRole('region', { name: 'Pénz' }).count() === 0, 'the money is shown to a non-owner');
+  assert(await page.locator('[data-dash-invoicing]').count() === 0, 'the invoicing chart is shown to a non-owner');
   assert(!asked.some((p) => /portal_revenue_report|project_payment_overview|billing_invoices|impact_support_summary/.test(p)), `asked for the owner's money: ${asked.filter((p) => /rpc|billing/.test(p))}`);
   await context.close();
 });
@@ -297,25 +298,32 @@ await check('a team member: only the Dashboard and Case studies, under its own n
   await page.waitForTimeout(400);
   const got = await sections(page);
   assert(JSON.stringify(got) === JSON.stringify(['Áttekintés', 'Esettanulmányok']), `sections: ${got}`);
-  assert(await page.locator('[data-dash-today], [data-dash-calls]').count() === 0, 'the day is shown to a team member');
+  assert(await page.locator('[data-dash-invoicing], [data-dash-traffic]').count() === 0, 'traffic or invoicing shown to a team member');
   assert(!asked.some((p) => /note_items|bookings|time_entries|newsletter_subscribers|portal_revenue_report/.test(p)), `asked: ${asked.filter((p) => !/profiles|leads|is_owner/.test(p))}`);
   await context.close();
 });
 
-await check('Dashboard — the day: due and late in one list, meetings by the clock; the next calls, not the cancelled one', async () => {
+await check('Dashboard — traffic first where the day used to be, then this year\'s invoicing month by month, then the money', async () => {
   const { page, context, logs } = await open(browser);
   await page.goto(`${BASE}/`);
-  const todayBlock = page.locator('[data-dash-today]');
-  await todayBlock.locator('[data-due]').first().waitFor();
-  const kinds = await todayBlock.locator('[data-due]').evaluateAll((l) => l.map((x) => x.getAttribute('data-due')));
-  assert(JSON.stringify(kinds) === JSON.stringify(['m', 't', 'c', 't', 'f']), `order: ${kinds}`);
-  const head = flat(await todayBlock.locator('header').innerText());
-  assert(head.includes('5esedékes·2késik'), `header: ${head}`);
-  const first = flat(await todayBlock.locator('[data-due]').first().innerText());
-  assert(first.includes('Hetiegyeztetés') && first.includes('10:00'), `the meeting: ${first}`);
-  const calls = await page.locator('[data-dash-calls] [data-call]').evaluateAll((l) => l.map((x) => x.getAttribute('data-call')));
-  assert(JSON.stringify(calls) === JSON.stringify(['b1', 'b2', 'b4']), `calls: ${calls}`);
-  assert(flat(await page.locator('[data-call="b2"]').innerText()).includes('holnap11:00'), await page.locator('[data-call="b2"]').innerText());
+  const chart = page.locator('[data-dash-invoicing]');
+  await chart.locator('[data-columns]').waitFor();
+  assert(await page.locator('[data-dash-today], [data-dash-calls]').count() === 0, 'Today or Next calls is still on the Dashboard');
+  const top = async (sel) => (await page.locator(sel).first().boundingBox()).y;
+  const traffic = await top('[data-dash-traffic]');
+  const invoicing = await top('[data-dash-invoicing]');
+  const moneyStrip = (await page.getByRole('region', { name: 'Pénz' }).boundingBox()).y;
+  assert(traffic < invoicing && invoicing < moneyStrip, `order: traffic ${traffic}, invoicing ${invoicing}, money ${moneyStrip}`);
+  const months = await chart.locator('[role="group"] [aria-label]').evaluateAll((l) => l.map((x) => x.getAttribute('aria-label')));
+  assert(months.length === 12, `${months.length} months`);
+  // This month's columns: computed here from the same fixture.
+  const ym = day(0).slice(0, 7);
+  const invoiced = LEDGER.filter((i) => i.issued_on.startsWith(ym)).reduce((n, i) => n + i.gross, 0);
+  const arrived = LEDGER.flatMap((i) => i.payments).filter((p) => p.paid_on.startsWith(ym)).reduce((n, p) => n + p.amount, 0);
+  const mine = months[Number(ym.slice(5)) - 1].split(':').slice(1).join(':').split('·').map((x) => x.replace(/\D/g, ''));
+  assert(mine[0] === String(invoiced) && mine[1] === String(arrived), `this month: ${months[Number(ym.slice(5)) - 1]} (want ${invoiced} / ${arrived})`);
+  assert((await chart.locator('header').innerText()).includes(String(Number(ym.slice(0, 4)))), 'the year is not in the title');
+  assert(await chart.getByRole('link', { name: 'Számlázás' }).getAttribute('href') === '/portal/billing', 'no way to Invoicing');
   assert(logs.length === 0, `script errors: ${logs.join(' | ')}`);
   await context.close();
 });
