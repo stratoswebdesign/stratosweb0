@@ -138,7 +138,7 @@ const LEDGER = [
   inv('LA-2026-15', 'Rapidkert Kft.', day(-40), day(-32), 450000, 450000, 'paid'),
 ];
 const RICH_PROJECTS = [];
-// RICH=1: a fuller year, for the side-by-side pictures of the two layouts (COMPARE=1).
+// RICH=1: a fuller year, for fuller pictures (SHOTS=…).
 if (process.env.RICH) {
   const wave = (i) => Math.round((620 + 380 * Math.sin(i * 1.3) + 90 * (i % 4)) / 10) * 10000;
   for (let o = -23; o <= -1; o += 1) if (o !== -12 && o !== -1) REVENUE.push({ section: 'collected', month: month(o), key: null, label: null, currency: 'HUF', amount: wave(o + 30) });
@@ -250,27 +250,10 @@ const tallShot = async (page, name) => {
 };
 
 
-// COMPARE=1 (with RICH=1 SHOTS=…): the two Dashboard layouts with the same data —
-// one screen (1440×900, what is seen without scrolling) and the whole page each.
-if (process.env.COMPARE) {
-  for (const [name, path, ready] of [['forgalom', '/', '[data-dash-traffic]'], ['teendo', '/?layout=action', '[data-dash-revenue-year] [data-columns]']]) {
-    const { page, context, logs } = await open(browser);
-    await page.goto(`${BASE}${path}`);
-    await page.locator(ready).first().waitFor();
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: join(SHOTS, `CMP-${name}-kepernyo.png`) });
-    await tallShot(page, `CMP-${name}-teljes`.replace(/^/, ''));
-    if (logs.length) console.log(name, 'errors:', logs.join(' | '));
-    await context.close();
-  }
-  await browser.close(); server.close(); process.exit(0);
-}
-
 await check('the owner\'s sidebar: seven sections and Settings, in the reading order of the business', async () => {
   const { page, context, logs } = await open(browser);
   await page.goto(`${BASE}/`);
-  await page.locator('[data-dash-traffic]').waitFor();
+  await page.locator('[data-dash-attention]').waitFor();
   const got = await sections(page);
   assert(JSON.stringify(got) === JSON.stringify(['Áttekintés', 'Teendők', 'Értékesítés', 'Ügyfelek', 'Projektek', 'Pénzügyek', 'Marketing', 'Beállítások']), `sections: ${got}`);
   assert(await page.locator('aside a[aria-current="page"]').innerText() === 'Áttekintés', 'the Dashboard is not marked');
@@ -336,10 +319,10 @@ await check('an admin who is not the owner: no Projects, no Finance; Settings wi
   assert(JSON.stringify(got) === JSON.stringify(['Áttekintés', 'Teendők', 'Értékesítés', 'Ügyfelek', 'Marketing', 'Beállítások']), `sections: ${got}`);
   assert(!(await tabs(page)).some((x) => x.startsWith('Súgóközpont')), 'Help centre shown to a non-owner');
   await page.goto(`${BASE}/`);
-  await page.locator('[data-dash-traffic]').waitFor();
+  await page.locator('[data-dash-attention]').waitFor();
   await page.waitForTimeout(400);
-  assert(await page.getByRole('region', { name: 'Pénz' }).count() === 0, 'the money is shown to a non-owner');
-  assert(await page.locator('[data-dash-invoicing]').count() === 0, 'the invoicing chart is shown to a non-owner');
+  assert(await page.getByText('Befolyt ebben a hónapban', { exact: true }).count() === 0, 'the money is shown to a non-owner');
+  assert(await page.locator('[data-dash-revenue-year]').count() === 0, 'the money chart is shown to a non-owner');
   assert(!asked.some((p) => /portal_revenue_report|project_payment_overview|billing_invoices|impact_support_summary/.test(p)), `asked for the owner's money: ${asked.filter((p) => /rpc|billing/.test(p))}`);
   await context.close();
 });
@@ -351,32 +334,53 @@ await check('a team member: only the Dashboard and Case studies, under its own n
   await page.waitForTimeout(400);
   const got = await sections(page);
   assert(JSON.stringify(got) === JSON.stringify(['Áttekintés', 'Esettanulmányok']), `sections: ${got}`);
-  assert(await page.locator('[data-dash-invoicing], [data-dash-traffic]').count() === 0, 'traffic or invoicing shown to a team member');
+  assert(await page.locator('[data-dash-revenue-year], [data-dash-today], [data-dash-calls]').count() === 0, 'the money or the day shown to a team member');
   assert(!asked.some((p) => /note_items|bookings|time_entries|newsletter_subscribers|portal_revenue_report/.test(p)), `asked: ${asked.filter((p) => !/profiles|leads|is_owner/.test(p))}`);
   await context.close();
 });
 
-await check('Dashboard — traffic first where the day used to be, then this year\'s invoicing month by month, then the money', async () => {
+await check('Dashboard — action first: what needs doing, the figures, the day and the projects, money by month against last year, then the leads', async () => {
   const { page, context, logs } = await open(browser);
   await page.goto(`${BASE}/`);
-  const chart = page.locator('[data-dash-invoicing]');
+  const chart = page.locator('[data-dash-revenue-year]');
   await chart.locator('[data-columns]').waitFor();
-  assert(await page.locator('[data-dash-today], [data-dash-calls]').count() === 0, 'Today or Next calls is still on the Dashboard');
-  const top = async (sel) => (await page.locator(sel).first().boundingBox()).y;
-  const traffic = await top('[data-dash-traffic]');
-  const invoicing = await top('[data-dash-invoicing]');
-  const moneyStrip = (await page.getByRole('region', { name: 'Pénz' }).boundingBox()).y;
-  assert(traffic < invoicing && invoicing < moneyStrip, `order: traffic ${traffic}, invoicing ${invoicing}, money ${moneyStrip}`);
+  await page.locator('[data-dash-today]').waitFor();
+  assert(await page.locator('[data-dash-traffic], [data-dash-invoicing], [data-live-panel]').count() === 0, 'a website figure is still on the Dashboard');
+  assert(!page.url().includes('layout='), 'the layout switch is back');
+  const top = async (loc) => (await loc.first().boundingBox()).y;
+  const ys = [
+    ['attention', await top(page.locator('[data-dash-attention]'))],
+    ['figures', await top(page.getByRole('region', { name: 'Fő számok' }))],
+    ['today', await top(page.locator('[data-dash-today]'))],
+    ['money by month', await top(chart)],
+    ['recent leads', await top(page.getByRole('heading', { name: 'Legutóbbi leadek' }))],
+  ];
+  assert(ys.every(([, y], i) => i === 0 || y > ys[i - 1][1]), `order: ${ys.map(([n, y]) => `${n} ${Math.round(y)}`).join(', ')}`);
+  // On a laptop screen the first two rows are seen without scrolling.
+  assert(ys[1][1] < 900, `the figures start at ${ys[1][1]}`);
   const months = await chart.locator('[role="group"] [aria-label]').evaluateAll((l) => l.map((x) => x.getAttribute('aria-label')));
   assert(months.length === 12, `${months.length} months`);
-  // This month's columns: computed here from the same fixture.
+  // This month against the same month last year: the same figures as the strip.
   const ym = day(0).slice(0, 7);
-  const invoiced = LEDGER.filter((i) => i.issued_on.startsWith(ym)).reduce((n, i) => n + i.gross, 0);
-  const arrived = LEDGER.flatMap((i) => i.payments).filter((p) => p.paid_on.startsWith(ym)).reduce((n, p) => n + p.amount, 0);
-  const mine = months[Number(ym.slice(5)) - 1].split(':').slice(1).join(':').split('·').map((x) => x.replace(/\D/g, ''));
-  assert(mine[0] === String(invoiced) && mine[1] === String(arrived), `this month: ${months[Number(ym.slice(5)) - 1]} (want ${invoiced} / ${arrived})`);
-  assert((await chart.locator('header').innerText()).includes(String(Number(ym.slice(0, 4)))), 'the year is not in the title');
-  assert(await chart.getByRole('link', { name: 'Számlázás' }).getAttribute('href') === '/portal/billing', 'no way to Invoicing');
+  const mine = months[Number(ym.slice(5)) - 1].split(':').slice(1).join(':').split('·').map((x) => x.replace(/^\s*\d{4}\s/, '').replace(/\D/g, ''));
+  assert(mine[0] === '850000' && mine[1] === '620000', `this month: ${months[Number(ym.slice(5)) - 1]}`);
+  assert((await chart.locator('header').innerText()).includes(ym.slice(0, 4)), 'the year is not in the title');
+  assert(await chart.getByRole('link', { name: 'Bevétel' }).getAttribute('href') === '/portal/revenue', 'no way to Revenue');
+  assert(logs.length === 0, `script errors: ${logs.join(' | ')}`);
+  await context.close();
+});
+
+await check('Analytics carries the live panel now, as its own section', async () => {
+  const { page, context, logs } = await open(browser);
+  await page.goto(`${BASE}/analytics`);
+  const live = page.locator('#live [data-live-panel]');
+  await live.waitFor();
+  assert(flat(await live.innerText()).includes('4'), 'the live count is missing');
+  assert(await page.locator('nav a[href="#live"]').count() === 1, 'no jump link to the live section');
+  const overview = await page.locator('#overview').boundingBox();
+  const traffic = await page.locator('#traffic').boundingBox();
+  const at = (await page.locator('#live').boundingBox()).y;
+  assert(overview.y < at && at < traffic.y, 'the live section is not between Overview and Traffic');
   assert(logs.length === 0, `script errors: ${logs.join(' | ')}`);
   await context.close();
 });
@@ -412,36 +416,32 @@ await check('Case studies: the live work page — every card in its order, with 
   await context.close();
 });
 
-await check('Dashboard — the money: this month against last year, the year, fees, overdue instalments and unpaid invoices, and who owes', async () => {
+await check('Dashboard — the figures: this month against last year, unpaid invoices, leads, fees; overdue invoices and instalments on the attention list', async () => {
   const { page, context, logs } = await open(browser);
   await page.goto(`${BASE}/`);
-  const strip = page.getByRole('region', { name: 'Pénz' });
-  await strip.waitFor();
-  await page.locator('[data-dash-owed]').waitFor();
-  const text = flat(await strip.innerText());
-  assert(text.includes('BEFOLYTEBBENAHÓNAPBAN850kFt') || text.toLowerCase().includes('befolytebbenahónapban850kft'), `this month: ${text}`);
-  assert(text.toLowerCase().includes('tavalyugyanebbenahónapban:620kft'), `a year ago: ${text}`);
-  assert(text.toLowerCase().includes('lejártrészletek500kft2projekt'), `overdue instalments (the archived project left out): ${text}`);
-  assert(text.toLowerCase().includes('kifizetetlenszámlák600kft2lejárt·500kft'), `unpaid invoices: ${text}`);
-  const late = await page.locator('[data-dash-late] li').evaluateAll((l) => l.map((x) => x.textContent));
-  assert(late.length === 2 && late[0].includes('HoneyGarden'), `late: ${late}`);
-  const owed = await page.locator('[data-dash-owed] [data-owed]').evaluateAll((l) => l.map((x) => x.getAttribute('data-owed')));
-  assert(JSON.stringify(owed) === JSON.stringify(['LA-2026-17', 'LA-2026-18', 'LA-2026-16']), `owed: ${owed}`);
-  const week = flat(await page.getByRole('region', { name: 'Ez a hét' }).innerText()).toLowerCase();
-  assert(week.includes('10,5óra') || week.includes('10.5óra'), `hours: ${week}`);
-  assert(week.includes('212') && week.includes('+6ebbenahónapban·4megerősítésrevár'), `subscribers: ${week}`);
-  assert(week.includes('hívásokakövetkező7napban2'), `calls: ${week}`);
+  const strip = page.getByRole('region', { name: 'Fő számok' });
+  await page.locator('[data-dash-revenue-year] [data-columns]').waitFor();
+  const text = flat(await strip.innerText()).toLowerCase();
+  assert(text.includes('befolytebbenahónapban850kft'), `this month: ${text}`);
+  assert(text.includes('tavalyugyanebbenahónapban:620kft'), `a year ago: ${text}`);
+  assert(text.includes('kifizetetlenszámlák600kft2lejárt·500kft'), `unpaid invoices: ${text}`);
+  assert(text.includes('újleadekebbenahónapban'), `leads: ${text}`);
+  const attention = flat(await page.locator('[data-dash-attention]').innerText());
+  for (const want of ['LA-2026-17', 'LA-2026-18', 'HoneyGarden']) {
+    assert(attention.includes(want), `${want} is not on the attention list: ${attention.slice(0, 300)}`);
+  }
+  assert(!attention.includes('LA-2026-16'), 'an invoice that is not overdue is on the attention list');
   await tallShot(page, 'dashboard-owner');
   assert(logs.length === 0, `script errors: ${logs.join(' | ')}`);
   await context.close();
 });
 
-await check('Dashboard — an owner with no Számlázz.hu: four money figures, the invoices never asked for', async () => {
+await check('Dashboard — an owner with no Számlázz.hu: overdue instalments instead of unpaid invoices, the invoices never asked for', async () => {
   const { page, context, asked } = await open(browser, { issuer: false });
   await page.goto(`${BASE}/`);
-  const strip = page.getByRole('region', { name: 'Pénz' });
-  await page.locator('[data-dash-late]').waitFor();
-  assert(!flat(await strip.innerText()).toLowerCase().includes('kifizetetlen'), 'an unpaid-invoices figure without an issuer');
+  await page.locator('[data-dash-revenue-year] [data-columns]').waitFor();
+  const text = flat(await page.getByRole('region', { name: 'Fő számok' }).innerText()).toLowerCase();
+  assert(!text.includes('kifizetetlen') && text.includes('lejártrészletek500kft'), `figures: ${text}`);
   assert(!asked.some((p) => p.includes('billing_invoices')), 'the invoices were read without an issuer');
   await context.close();
 });
@@ -450,7 +450,7 @@ for (const scheme of ['dark', 'light']) {
   await check(`contrast holds in the ${scheme} theme — Dashboard and a tab row`, async () => {
     const { page, context } = await open(browser, { colorScheme: scheme });
     await page.goto(`${BASE}/`);
-    await page.locator('[data-dash-owed]').waitFor();
+    await page.locator('[data-dash-revenue-year] [data-columns]').waitFor();
     const bad = await lowContrast(page);
     assert(bad.length === 0, `low contrast: ${JSON.stringify(bad.slice(0, 4))}`);
     if (scheme === 'light') await tallShot(page, 'dashboard-owner-light');
@@ -466,7 +466,7 @@ for (const scheme of ['dark', 'light']) {
 await check('at phone width: the menu lists the sections, the tab row scrolls inside itself, the page never sideways', async () => {
   const { page, context, logs } = await open(browser, { viewport: { width: 390, height: 844 } });
   await page.goto(`${BASE}/`);
-  await page.locator('[data-dash-owed]').waitFor();
+  await page.locator('[data-dash-revenue-year] [data-columns]').waitFor();
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the Dashboard scrolls sideways');
   await tallShot(page, 'dashboard-phone');
   await page.locator('button[aria-controls="portal-drawer"]').click({ timeout: 5000 });

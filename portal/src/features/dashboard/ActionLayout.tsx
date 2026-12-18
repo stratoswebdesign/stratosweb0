@@ -15,8 +15,8 @@ import { useBillingLedger } from '@/lib/billing';
 import { headline, unpaid } from '@/lib/billingStats';
 
 /**
- * PROTOTYPE (2026-12-18) — the action-first Dashboard, shown at `/?layout=action`
- * so the owner can compare it with the traffic-first one before choosing.
+ * The Dashboard's day and money blocks (the action-first layout the owner
+ * chose on 2026-12-18; the order and the reasons are in pages/dashboard.tsx).
  *
  * Built from the dashboard research (SAP Fiori My Home / Overview Page,
  * Salesforce and HubSpot home, Productive.io; Microsoft and NN/g guidance):
@@ -194,7 +194,9 @@ export function RevenueByMonth({ money: m }: { money: ReturnType<typeof useActio
       <SectionHeader title={t('Money in by month, {year}', { year })}
         note={m.state === 'ready' ? t('{amount} so far · same months last year: {before}', { amount: moneyCompact(sum(months.slice(0, upTo)), m.currency) ?? '—', before: moneyCompact(sum(before.slice(0, upTo)), m.currency) ?? '—' }) : undefined}
         action={<More to="/revenue">{t('Revenue')}</More>} />
-      {m.state === 'loading' ? <div className="p-4"><Skeleton className="h-[200px] w-full" /></div> : (
+      {m.state === 'loading' ? <div className="p-4"><Skeleton className="h-[200px] w-full" /></div>
+        : m.state !== 'ready' ? <DataState kind={m.state === 'error' ? 'unavailable' : 'unconfigured'} title={t('Unavailable')} body={t('The revenue report could not be read.')} />
+        : (
         <Columns label={t('Money in by month, {year}, against {before}', { year, before: year - 1 })}
           ticks={months.map((x) => name(x, 'short'))} titles={months.map((x) => name(x, 'long'))}
           series={[

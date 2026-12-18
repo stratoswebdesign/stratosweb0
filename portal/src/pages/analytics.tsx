@@ -17,6 +17,7 @@ import {
   useAttribution, type AttributionDimension, type AttributionRow,
 } from '@/lib/business';
 import { intlLocale, t, tc } from '@/lib/i18n';
+import { LivePanel } from '@/features/analytics/LivePanel';
 
 /**
  * ANALYTICS — analysis.
@@ -29,9 +30,10 @@ import { intlLocale, t, tc } from '@/lib/i18n';
  * figures and one chart because it is read in ten seconds, and this shows six
  * sections because it is read when somebody has a question.
  *
- * Realtime is deliberately NOT here. "Is anyone on the site right now" is a
- * decision-making question, it lives on the Dashboard, and duplicating it here
- * would be the third place the same number appeared.
+ * Realtime IS here since 2026-12-18. It used to live on the Dashboard; when the
+ * owner chose the action-first Dashboard, every website figure moved to this
+ * screen, the live panel with them (`features/analytics/LivePanel.tsx`). It is
+ * the only place in the Portal that number appears.
  *
  * ## One request, six sections
  *
@@ -53,6 +55,7 @@ import { intlLocale, t, tc } from '@/lib/i18n';
 // English source text; translated where it is rendered (`t(s.label)`).
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
+  { id: 'live', label: 'Right now' },
   { id: 'traffic', label: 'Traffic' },
   { id: 'acquisition', label: 'Acquisition' },
   { id: 'content', label: 'Content' },
@@ -143,7 +146,7 @@ function Screen({
     );
   }
 
-  return <Report_ data={state.data} cached={state.cached} compare={compare} maySales={maySales} />;
+  return <Report_ state={state} data={state.data} cached={state.cached} compare={compare} maySales={maySales} />;
 }
 
 /**
@@ -195,12 +198,16 @@ function NotConnected({ missing, propertyConfigured }: { missing: string[]; prop
 /* ================================================================ the page */
 
 function Report_({
-  data, cached, compare, maySales,
-}: { data: Report; cached: boolean; compare: boolean; maySales: boolean }) {
+  state, data, cached, compare, maySales,
+}: { state: AnalyticsState; data: Report; cached: boolean; compare: boolean; maySales: boolean }) {
   return (
     <div className="grid gap-6">
       <Section id="overview" title={t('Overview')}>
         <Overview data={data} compare={compare} />
+      </Section>
+
+      <Section id="live" title={t('Right now')}>
+        <Grid><LivePanel analytics={state} traffic={data} className="lg:col-span-12" /></Grid>
       </Section>
 
       <Section id="traffic" title={t('Traffic')}>
