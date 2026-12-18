@@ -582,12 +582,20 @@ async function open(browser, { owner = true, reducedMotion = 'no-preference', st
 
 const results = [];
 async function check(name, fn) {
+  // ONLY=<part of a name> runs just the matching checks (debugging).
+  if (process.env.ONLY && !name.includes(process.env.ONLY)) return;
   try { await fn(); results.push({ name, ok: true }); console.log(`  ok   ${name}`); }
   catch (e) { results.push({ name, ok: false, error: e.message }); console.log(`  FAIL ${name}\n       ${e.message.split('\n')[0]}`); if (process.env.DEBUG_CHECK) console.log(e.stack); }
 }
 const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
 const celebrations = (page) => page.evaluate(() => window.__celebrations);
 const settle = (page, ms = 600) => page.waitForTimeout(ms);
+
+/** The sidebar holds sections (2026-12-18); a section's screens are tabs at the top of each. */
+async function viaMenu(page, section, tab = null) {
+  await page.locator(`aside [data-nav-section="${section}"]`).click();
+  if (tab) await page.locator('[data-section-tabs]').getByRole('link', { name: tab, exact: true }).click();
+}
 
 const browser = await chromium.launch();
 
@@ -1239,7 +1247,7 @@ await check('trash: a project moved to the Trash leaves Projects; Restore brings
   await page.waitForURL(/\/projects$/);
   await page.getByRole('link', { name: 'Late website' }).first().waitFor();
   assert(!(await page.getByRole('link', { name: 'Ready to close' }).isVisible()), 'a trashed project is still listed');
-  await page.getByRole('link', { name: 'Trash' }).click();
+  await viaMenu(page, 'Settings', 'Trash');
   const section = page.getByRole('region', { name: 'Trash: Projects' });
   await section.getByRole('link', { name: 'Ready to close' }).waitFor();
   await shot(page, 'trash');
@@ -1487,11 +1495,14 @@ await check('help centre: an article takes English and German; a half-filled lan
   await context.close();
 });
 
-await check('language: Magyar in the sidebar turns the owner portal Hungarian and saves it on the account', async () => {
+await check('language: Magyar on Settings turns the owner portal Hungarian and saves it on the account', async () => {
   const state = freshState();
   const { page, context } = await open(browser, { state });
+  // On Settings since 2026-12-18, not in the sidebar.
   await page.goto(`${BASE}/projects`);
   await page.getByRole('link', { name: 'Late website' }).first().waitFor();
+  assert(await page.locator('aside').getByRole('radio', { name: 'Magyar' }).count() === 0, 'the language switch is still in the sidebar');
+  await viaMenu(page, 'Settings');
   await page.getByRole('radio', { name: 'Magyar' }).first().click();
   await page.getByRole('link', { name: 'Projektek' }).first().waitFor();
   const patch = state.writes.find((w) => w.table === 'profiles');
@@ -1860,7 +1871,7 @@ await check('revenue: owner sees collected, monthly fees, where it came from and
   ];
   const { page, context } = await open(browser, { state });
   await page.goto(`${BASE}/`);
-  await page.getByRole('link', { name: 'Revenue' }).first().click();
+  await viaMenu(page, 'Finance');
   await page.waitForURL(/\/revenue$/);
   await page.getByRole('region', { name: 'Key figures' }).getByText('Monthly fees now').waitFor();
   const where = page.getByRole('region', { name: 'Where it came from' });
@@ -1889,7 +1900,7 @@ await check('import & export: a client list downloads as an Excel-ready CSV; an 
   const state = freshState();
   const { page, context } = await open(browser, { state });
   await page.goto(`${BASE}/`);
-  await page.getByRole('link', { name: 'Import & export' }).first().click();
+  await viaMenu(page, 'Settings', 'Import & export');
   await page.waitForURL(/\/data$/);
   const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-export="clients"]').click()]);
   const csv = await (await import('node:fs/promises')).readFile(await download.path(), 'utf8');
@@ -1967,7 +1978,7 @@ await check('bookings: whether the page takes bookings, the diary with its links
   await google.locator('[data-google-freebusy="missing"]').waitFor();
   assert(await google.getByRole('button', { name: 'Connect Google' }).count() === 1, 'no reconnect button');
 
-  await page.getByRole('link', { name: 'Bookings' }).first().click();
+  await viaMenu(page, 'To do', 'Bookings');
   await page.locator('[data-booking-ready="ready"]').getByText('Taking bookings: 3 free times in the coming weeks.').waitFor();
   assert(state.bookingCalls.some((c) => c.method === 'GET'), 'the page was not asked');
   const upcoming = page.locator('[data-bookings-upcoming]');
@@ -2012,9 +2023,10 @@ await check('bookings: whether the page takes bookings, the diary with its links
 
 /* ============================================================ theme === */
 
-await check('owner: Appearance in the sidebar — System follows the device, Light/Dark stick; every owner screen reads at 4.5:1 in both', async () => {
+await check('owner: Appearance on Settings — System follows the device, Light/Dark stick; every owner screen reads at 4.5:1 in both', async () => {
   const { page, context } = await open(browser, { colorScheme: 'light' });
-  await page.goto(`${BASE}/`);
+  // On Settings since 2026-12-18, not in the sidebar.
+  await page.goto(`${BASE}/settings`);
   const sw = page.getByRole('radiogroup', { name: 'Appearance' }).first();
   await sw.waitFor();
   assert(await page.evaluate(() => document.documentElement.dataset.theme) === 'light', 'system light not applied');

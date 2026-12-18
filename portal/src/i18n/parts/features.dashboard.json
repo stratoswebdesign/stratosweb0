@@ -1,0 +1,187 @@
+{
+ "+{month} this month · {pending} waiting to confirm": {
+  "hu": "+{month} ebben a hónapban · {pending} megerősítésre vár",
+  "de": "+{month} diesen Monat · {pending} warten auf Bestätigung"
+ },
+ "All to-dos": {
+  "hu": "Összes teendő",
+  "de": "Alle Aufgaben"
+ },
+ "Booking is not installed on the database yet.": {
+  "hu": "A foglalás még nincs telepítve az adatbázison.",
+  "de": "Die Terminbuchung ist in der Datenbank noch nicht installiert."
+ },
+ "Calls booked on the website and by clients appear here.": {
+  "hu": "Itt jelennek meg a weboldalon és az ügyfelek által foglalt hívások.",
+  "de": "Hier erscheinen die auf der Website und von Kunden gebuchten Gespräche."
+ },
+ "Calls in the next 7 days": {
+  "hu": "Hívások a következő 7 napban",
+  "de": "Gespräche in den nächsten 7 Tagen"
+ },
+ "Came in this month": {
+  "hu": "Befolyt ebben a hónapban",
+  "de": "Eingegangen diesen Monat"
+ },
+ "Follow-up": {
+  "hu": "Követés",
+  "de": "Nachfassen"
+ },
+ "Hours this week": {
+  "hu": "Munkaidő ezen a héten",
+  "de": "Stunden diese Woche"
+ },
+ "Money": {
+  "hu": "Pénz",
+  "de": "Geld"
+ },
+ "Newsletter subscribers": {
+  "hu": "Hírlevél-feliratkozók",
+  "de": "Newsletter-Abonnenten"
+ },
+ "Next calls": {
+  "hu": "Következő hívások",
+  "de": "Nächste Gespräche"
+ },
+ "No call booked": {
+  "hu": "Nincs foglalt hívás",
+  "de": "Kein Gespräch gebucht"
+ },
+ "Overdue instalments": {
+  "hu": "Lejárt részletek",
+  "de": "Überfällige Raten"
+ },
+ "The Impact summary could not be read": {
+  "hu": "Az Impact összesítője nem olvasható",
+  "de": "Die Impact-Übersicht konnte nicht gelesen werden"
+ },
+ "The Portal's settings": {
+  "hu": "A Portál beállításai",
+  "de": "Einstellungen des Portals"
+ },
+ "The hours could not be read": {
+  "hu": "A munkaidő nem olvasható",
+  "de": "Die Stunden konnten nicht gelesen werden"
+ },
+ "The invoices could not be read": {
+  "hu": "A számlák nem olvashatók",
+  "de": "Die Rechnungen konnten nicht gelesen werden"
+ },
+ "The payment schedules could not be read": {
+  "hu": "A fizetési ütemtervek nem olvashatók",
+  "de": "Die Zahlungspläne konnten nicht gelesen werden"
+ },
+ "The revenue report could not be read": {
+  "hu": "A bevételi kimutatás nem olvasható",
+  "de": "Der Einnahmenbericht konnte nicht gelesen werden"
+ },
+ "The subscribers could not be read": {
+  "hu": "A feliratkozók nem olvashatók",
+  "de": "Die Abonnenten konnten nicht gelesen werden"
+ },
+ "booked on the website and by clients": {
+  "hu": "a weboldalon és az ügyfelek által foglalva",
+  "de": "auf der Website und von Kunden gebucht"
+ },
+ "client": {
+  "hu": "ügyfél",
+  "de": "Kunde"
+ },
+ "first call": {
+  "hu": "első hívás",
+  "de": "Erstgespräch"
+ },
+ "from Számlázz.hu, the longest overdue first": {
+  "hu": "a Számlázz.hu-ból, a legrégebben lejárt elöl",
+  "en": "from Számlázz.hu, the longest overdue first",
+  "de": "aus Számlázz.hu, die am längsten überfälligen zuerst"
+ },
+ "from the payment schedules": {
+  "hu": "a fizetési ütemtervekből",
+  "de": "aus den Zahlungsplänen"
+ },
+ "nothing logged yet": {
+  "hu": "még nincs rögzítve",
+  "de": "noch nichts erfasst"
+ },
+ "nothing overdue": {
+  "hu": "semmi nem járt le",
+  "de": "nichts überfällig"
+ },
+ "payments recorded in the schedules": {
+  "hu": "az ütemtervekben rögzített befizetések",
+  "de": "in den Zahlungsplänen erfasste Zahlungen"
+ },
+ "same month last year: {amount}": {
+  "hu": "tavaly ugyanebben a hónapban: {amount}",
+  "de": "gleicher Monat im Vorjahr: {amount}"
+ },
+ "today {time}": {
+  "hu": "ma {time}",
+  "de": "heute {time}"
+ },
+ "tomorrow {time}": {
+  "hu": "holnap {time}",
+  "de": "morgen {time}"
+ },
+ "{n} delivered · {amount} given": {
+  "hu": "{n} átadva · {amount} értékben",
+  "de": "{n} übergeben · im Wert von {amount}"
+ },
+ "{n} due · {late} late": {
+  "hu": "{n} esedékes · {late} késik",
+  "de": "{n} fällig · {late} überfällig"
+ },
+ "{n} due": {
+  "hu": "{n} esedékes",
+  "de": "{n} fällig"
+ },
+ "{n} h": {
+  "hu": "{n} óra",
+  "de": "{n} Std."
+ },
+ "{n} invoices · none overdue": {
+  "hu": "{n} számla · egyik sem járt le",
+  "de": "{n} Rechnungen · keine überfällig"
+ },
+ "{n} more": {
+  "hu": "még {n}",
+  "de": "{n} weitere"
+ },
+ "{n} overdue · {amount}": {
+  "hu": "{n} lejárt · {amount}",
+  "de": "{n} überfällig · {amount}"
+ },
+ "{n} people · from {date}": {
+  "hu": "{n} fő · {date} óta",
+  "de": "{n} Personen · seit {date}"
+ },
+ "{section}: pages": {
+  "hu": "{section}: oldalak",
+  "de": "{section}: Seiten"
+ },
+ "To do": {
+  "hu": "Teendők",
+  "de": "Aufgaben"
+ },
+ "Finance": {
+  "hu": "Pénzügyek",
+  "de": "Finanzen"
+ },
+ "Marketing": {
+  "hu": "Marketing",
+  "de": "Marketing"
+ },
+ "Appearance and language": {
+  "hu": "Megjelenés és nyelv",
+  "de": "Darstellung und Sprache"
+ },
+ "Appearance": {
+  "hu": "Megjelenés",
+  "de": "Darstellung"
+ },
+ "System follows the light or dark setting of this device. The choice is kept in this browser.": {
+  "hu": "A Rendszer ennek az eszköznek a világos vagy sötét beállítását követi. A választást ez a böngésző jegyzi meg.",
+  "de": "System folgt der hellen oder dunklen Einstellung dieses Geräts. Die Wahl wird in diesem Browser gespeichert."
+ }
+}

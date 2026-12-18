@@ -337,15 +337,16 @@ await check('the conversation survives moving to another screen; the record cont
   await page.locator('#jarvis-input').fill('Első');
   await page.keyboard.press('Enter');
   await page.locator('[data-jarvis-log]').getByText('Megvan.').waitFor();
+  // The Sales section opens its first screen, Leads (2026-12-18).
   await page.getByRole('navigation', { name: 'Portal sections' }).getByRole('link', { name: 'Sales' }).click();
-  await page.waitForURL(/\/portal\/sales$/);
+  await page.waitForURL(/\/portal\/leads$/);
   await page.locator('[data-jarvis-log]').getByText('Megvan.').waitFor();
   assert(await page.locator('[data-jarvis-context]').count() === 0, 'a list screen shows a record context');
   state.replies.push(answer('Itt is.'));
   await page.locator('#jarvis-input').fill('Második');
   await page.keyboard.press('Enter');
   await page.locator('[data-jarvis-log]').getByText('Itt is.').waitFor();
-  assert(JSON.stringify(state.jarvis[1].body.context) === JSON.stringify({ route: '/portal/sales' }), `context: ${JSON.stringify(state.jarvis[1].body.context)}`);
+  assert(JSON.stringify(state.jarvis[1].body.context) === JSON.stringify({ route: '/portal/leads' }), `context: ${JSON.stringify(state.jarvis[1].body.context)}`);
   await context.close();
 });
 

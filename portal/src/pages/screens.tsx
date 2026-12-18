@@ -4,6 +4,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { useScope } from '@/lib/scope';
 import { ROLE_LABELS, type Role } from '@/lib/permissions';
 import { LanguageSwitch, useLanguage } from '@/features/i18n/LanguageGate';
+import { ThemeSwitch } from '@/components/ThemeSwitch';
 import { intlLocale, t, tc } from '@/lib/i18n';
 import { disablePush, enablePush, pushState, type PushState } from '@/lib/push';
 import { canAccess } from '@/lib/permissions';
@@ -470,12 +471,24 @@ function AutomationSettingsPanel() {
  * the account to every device. Clients choose theirs in the client portal's
  * header; nobody chooses for anybody else.
  */
+/**
+ * Appearance and language. Since 2026-12-18 they live here and not in the
+ * sidebar's footer (the owner asked for it): for every account that can open
+ * Settings. An account that cannot (a team member) keeps both in the footer,
+ * or it could not change them at all.
+ */
 function LanguageSettings() {
   const { lang } = useLanguage();
   return (
-    <Panel aria-label={t('Language')}>
-      <SectionHeader title={t('Language')} />
+    <Panel aria-label={t('Appearance and language')} data-appearance-settings>
+      <SectionHeader title={t('Appearance and language')} />
+      <div className="grid gap-2 border-b border-hairline px-4 py-3">
+        <p className="label">{t('Appearance')}</p>
+        <ThemeSwitch className="justify-self-start" />
+        <p className="t-note">{t('System follows the light or dark setting of this device. The choice is kept in this browser.')}</p>
+      </div>
       <div className="grid gap-2 px-4 py-3">
+        <p className="label">{t('Language')}</p>
         <LanguageSwitch className="justify-self-start" />
         <p className="t-note">
           {lang

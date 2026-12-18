@@ -368,7 +368,9 @@ const listed = (page) => page.locator('[data-invoice-row]').evaluateAll((rows) =
 await check('Számlázás: in the menu for the issuer; months, clients and pay days computed from the ledger', async () => {
   const { page, context, logs } = await open(browser, { issuers: [{ ...connectedIssuer }], invoices: LEDGER });
   await page.goto(`${BASE}/`);
-  await page.getByRole('link', { name: 'Számlázás' }).click();
+  // Invoicing is a tab of the Finance section (2026-12-18).
+  await page.locator('aside [data-nav-section="Finance"]').click();
+  await page.locator('[data-section-tabs]').getByRole('link', { name: 'Számlázás' }).click();
   await dash(page).waitFor();
   const row = async (m) => flat(await page.locator(`[data-month="${m}"]`).innerText());
   assert((await row('2026-03')).includes('2980000Ft980000Ft'), `March: ${await row('2026-03')}`);

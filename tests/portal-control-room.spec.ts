@@ -45,68 +45,59 @@ const code = (...parts: string[]) =>
 /* ========================================================= navigation === */
 
 test.describe('the shell', () => {
-  test('the primary navigation is the products, in order', () => {
-    const shell = code('components', 'shell', 'PortalShell.tsx');
-    const primary = /const PRIMARY: NavItem\[\] = \[([\s\S]*?)\];/.exec(shell);
-    expect(primary, 'PRIMARY must exist').not.toBeNull();
+  // 2026-12-18 — the owner: "már el lehet tévedni a Portálban". The sidebar
+  // went from 23 items (sixteen products, seven records) to seven SECTIONS and
+  // one Settings; a section's screens are tabs at the top of each of them.
+  const sectionsOf = (shell: string) => {
+    const block = /const SECTIONS: NavSection\[\] = \[([\s\S]*?)\n\];/.exec(shell);
+    expect(block, 'SECTIONS must exist').not.toBeNull();
+    return [...block![1].matchAll(/\{ label: '([^']+)', icon: \w+, items: \[([\s\S]*?)\] \}/g)]
+      .map((m) => ({ label: m[1], items: [...m[2].matchAll(/label: '([^']+)'/g)].map((x) => x[1]) }));
+  };
+  const adminOf = (shell: string) => {
+    const block = /const ADMIN: NavSection = \{ label: '([^']+)', icon: \w+, items: \[([\s\S]*?)\] \};/.exec(shell);
+    expect(block, 'ADMIN must exist').not.toBeNull();
+    return { label: block![1], items: [...block![2].matchAll(/label: '([^']+)'/g)].map((x) => x[1]) };
+  };
 
-    // P1 fixed this at four. Phase P2 promoted Clients and Projects and added
-    // Sales, and the promotion is the thing the assertion now records: P1's own
-    // note said Clients was deliberately NOT a product because "an organisation
-    // list is not a client portal: there is no client account, no client-facing
-    // surface and no client workflow yet". Two of those three are now answered —
-    // a client has a relationship hub and a won value, a project has milestones
-    // and a contribution figure — and it is still not a client portal.
-    //
-    // The order is still the reading order of the business: decide, analyse,
-    // answer, sell, serve, deliver, give (the free Impact Program, owner-only),
-    // file (the owner's document library, phase 3), diagnose.
-    const labels = [...primary![1].matchAll(/label: '([^']+)'/g)].map((m) => m[1]);
-    // Today (what is due now) sits under the Dashboard, and Bookings (the calls
-    // booked from the public page and by clients, 20261018000100) under Today;
-    // Notes beside Clients, whose meetings they are mostly written in; the
-    // Newsletter (20261019000100) after Leads, the website's other sign-ups;
-    // Invoicing (Számlázz.hu, phase 3) after Revenue, and only for an account
-    // that has an issuer of its own.
-    expect(labels).toEqual([
-      'Dashboard', 'Today', 'Bookings', 'Analytics', 'Leads', 'Newsletter', 'Sales', 'Clients', 'Notes', 'Hours', 'Projects', 'Revenue', 'Invoicing', 'Impact', 'Documents', 'System',
+  test('the sidebar is seven sections, in the reading order of the business, each with its screens', () => {
+    const shell = code('components', 'shell', 'PortalShell.tsx');
+    expect(sectionsOf(shell)).toEqual([
+      { label: 'Dashboard', items: ['Dashboard'] },
+      { label: 'To do', items: ['Today', 'Bookings', 'Notes', 'Hours'] },
+      { label: 'Sales', items: ['Leads', 'Opportunities'] },
+      { label: 'Clients', items: ['Clients'] },
+      { label: 'Projects', items: ['Projects', 'Impact', 'Documents'] },
+      { label: 'Finance', items: ['Revenue', 'Invoicing'] },
+      { label: 'Marketing', items: ['Analytics', 'Newsletter', 'Case studies'] },
     ]);
   });
 
-  test('records are a separate, subordinate group', () => {
+  test("the Portal's own screens are one Settings item below the divider, drawn quieter", () => {
     const shell = code('components', 'shell', 'PortalShell.tsx');
-    const secondary = /const SECONDARY: NavItem\[\] = \[([\s\S]*?)\];/.exec(shell);
-    const primary = /const PRIMARY: NavItem\[\] = \[([\s\S]*?)\];/.exec(shell);
-    expect(secondary, 'SECONDARY must exist').not.toBeNull();
+    expect(adminOf(shell)).toEqual({ label: 'Settings', items: ['Settings', 'Users', 'Activity', 'System', 'Help centre', 'Import & export', 'Trash'] });
+    expect(shell, 'the settings group must be marked subdued').toMatch(/<NavGroup sections=\{\[admin\]\}[^>]*subdued/);
 
-    // THE contract, and it did not change in P2: every working screen stays
-    // reachable. Removing one from the product because its presentation changed
-    // is the failure this asserts against — so the check is that each label is
-    // in the navigation SOMEWHERE, not that it is in a particular half of it.
-    //
-    // Projects and Clients moved from Records to the products in P2. That is a
-    // promotion, which this test must permit; disappearing is what it must not.
-    const all = [...primary![1].matchAll(/label: '([^']+)'/g)].map((m) => m[1])
-      .concat([...secondary![1].matchAll(/label: '([^']+)'/g)].map((m) => m[1]));
-    for (const expected of ['Projects', 'Clients', 'Case studies', 'Users', 'Activity', 'Settings']) {
+    // THE contract, unchanged since P1: every working screen stays reachable.
+    // Nothing went in the regrouping; each screen is a section's tab.
+    const all = sectionsOf(shell).flatMap((x) => x.items).concat(adminOf(shell).items);
+    for (const expected of ['Dashboard', 'Today', 'Bookings', 'Notes', 'Hours', 'Leads', 'Opportunities', 'Clients', 'Projects', 'Impact', 'Documents',
+      'Revenue', 'Invoicing', 'Analytics', 'Newsletter', 'Case studies', 'Settings', 'Users', 'Activity', 'System', 'Help centre', 'Import & export', 'Trash']) {
       expect(all, `${expected} must remain reachable`).toContain(expected);
     }
-
-    // The records group still exists and is still the quieter half.
-    const records = [...secondary![1].matchAll(/label: '([^']+)'/g)].map((m) => m[1]);
-    expect(records.length, 'Records must not be emptied out').toBeGreaterThanOrEqual(4);
-    expect(shell, 'the records group must be marked subdued').toMatch(/label="Records[^"]*"\s+subdued/);
+    expect(all.length, 'one place per screen').toBe(new Set(all).size);
   });
 
   test('every navigation item is capability-guarded', () => {
     const shell = code('components', 'shell', 'PortalShell.tsx');
     const items = [...shell.matchAll(/\{ to: '[^']+',\s*label: '[^']+',\s*icon: \w+,\s*cap: '(\w+)'(?:, issuerOnly: true)? \}/g)];
-    expect(items.length, 'every nav item declares a capability').toBeGreaterThanOrEqual(10);
+    expect(items.length, 'every nav item declares a capability').toBe(23);
     // `canAccess`, not `can`: it is the role matrix for every capability except
     // the owner-only project ones, which follow `is_owner()` instead.
-    // An issuer-only item (Invoicing) is narrowed further, never widened.
-    expect(shell).toMatch(/PRIMARY\.filter\(\(n\) => canAccess\(profile, n\.cap\) && \(!n\.issuerOnly \|\| invoices\)\)/);
-    expect(shell).toMatch(/SECONDARY\.filter\(\(n\) => canAccess\(profile, n\.cap\)\)/);
+    // An issuer-only item (Invoicing) is narrowed further, never widened, and a
+    // section shows only the screens its account may open.
+    expect(shell).toMatch(/const allowed = \(n: NavItem\) => canAccess\(profile, n\.cap\) && \(!n\.issuerOnly \|\| invoices\);/);
+    expect(shell).toMatch(/SECTIONS\.map\(narrow\)\.filter\(\(x\) => x\.items\.length > 0\)/);
   });
 
   test('the active route is marked by state, not only by colour', () => {
@@ -195,7 +186,9 @@ test.describe('the Dashboard hierarchy', () => {
   const dashboard = code('pages', 'dashboard.tsx');
 
   test('the six sections appear in the prescribed order', () => {
-    const order = ['ExecutiveStrip', 'TrafficPulse', 'LivePanel', 'ConversionPath', 'Acquisition',
+    // 2026-12-18: the day, the money and the week come straight after the
+    // executive strip (features/dashboard/DayAndMoney.tsx).
+    const order = ['ExecutiveStrip', 'TodayBlock', 'UpcomingCalls', 'MoneyBlock', 'WeekStrip', 'TrafficPulse', 'LivePanel', 'ConversionPath', 'Acquisition',
       'RecentLeads', 'Attention', 'SystemLine'];
     // Where each component is USED, not where it is defined.
     const render = dashboard.slice(
