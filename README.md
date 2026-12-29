@@ -1,4 +1,4 @@
-# Stratos Media
+# Stratos Webdesign
 
 The public site is a quiet, light, typography-led argument for the work. The
 portal is the instrument panel behind it.

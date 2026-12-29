@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Stratos Media — static trilingual public site plus the private React portal.",
+  "description": "Stratos Webdesign — static trilingual public site plus the private React portal.",
   "scripts": {
     "postinstall": "npm ci --prefix portal",
     "generate": "python3 _build/build.py",

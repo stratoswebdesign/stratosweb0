@@ -760,7 +760,7 @@ const TOOLS = [
 const BY_NAME = new Map(TOOLS.map((t) => [t.name, t]));
 
 const INSTRUCTIONS = [
-  'The Stratos Portal: the internal system of Stratos Media, a Hungarian web studio — leads from the website forms, sales',
+  'The Stratos Portal: the internal system of Stratos Webdesign, a Hungarian web studio — leads from the website forms, sales',
   'opportunities, clients (organizations, contacts, client-portal accounts), projects with checkpoints, payments, costs and',
   'documents, notes and tasks, hours worked, bookings and meetings, the Impact Program, the newsletter. Most text is Hungarian.',
   '',
